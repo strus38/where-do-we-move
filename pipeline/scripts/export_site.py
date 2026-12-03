@@ -37,6 +37,35 @@ def r(v, n=1):
     return None if v is None else round(v, n)
 
 
+def arrondir(coords, n=3):
+    """Arrondit un anneau ou une liste d'anneaux en supprimant les points répétés."""
+    if coords and isinstance(coords[0], (int, float)):
+        return [round(coords[0], n), round(coords[1], n)]
+    out = [arrondir(c, n) for c in coords]
+    if out and isinstance(out[0], list) and out[0] and isinstance(out[0][0], (int, float)):
+        out = [p for i, p in enumerate(out) if i == 0 or p != out[i - 1]]
+    return out
+
+
+def exporter_contours(sortie):
+    """Contours simplifiés des communes et limites départementales, pour la carte du site."""
+    reg, _ = charger("base/regions.json", None)
+    feats, lignes = [], []
+    for r in (reg.get("regions") or {}).values():
+        for f in r["communes"]["features"]:
+            g = f["geometry"]
+            feats.append({"type": "Feature", "properties": {"c": f["properties"]["c"]},
+                          "geometry": {"type": g["type"], "coordinates": arrondir(g["coordinates"])}})
+        dl = r.get("depLines")
+        if dl:
+            lignes.extend(dl["features"] if isinstance(dl, dict) else dl)
+    geo = {"communes": {"type": "FeatureCollection", "features": feats},
+           "deps": {"type": "FeatureCollection", "features": lignes}}
+    with open(sortie, "w", encoding="utf-8") as fh:
+        json.dump(geo, fh, ensure_ascii=False, separators=(",", ":"))
+    print(sortie, len(feats), "contours,", os.path.getsize(sortie) // 1024, "Ko")
+
+
 def main():
     alti, _ = charger("base/alti.json", None)
     pts = {}
@@ -123,6 +152,7 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"meta": meta, "communes": lignes}, f, ensure_ascii=False, separators=(",", ":"))
     print(OUT, len(lignes), "communes,", os.path.getsize(OUT) // 1024, "Ko")
+    exporter_contours(os.path.join(os.path.dirname(OUT), "contours.json"))
 
 
 if __name__ == "__main__":

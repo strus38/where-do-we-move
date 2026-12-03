@@ -5,6 +5,8 @@ selon des critères que chacun peut ajouter, supprimer et régler : prix des mai
 services (commerces, médecins, écoles…), fibre, risques naturels, climat, ski et soleil d'été en montagne.
 Toutes les données viennent de sources publiques citées ci-dessous.
 
+- L'interface est une carte plein écran : chaque commune est colorée selon vos règles (or = meilleur 10 %),
+  un classement et une fiche par commune (jauges par règle, badges ❤️ 🔍 😐 ❌, carnet de notes).
 - Tout se passe dans le navigateur : critères et notes (❤️ / 🔍 / 😐 / ❌ + commentaire) sont gardés
   dans le `localStorage`. Rien n'est envoyé à un serveur.
 - Un jeu de critères se partage par lien (`#criteres=…` dans l'adresse).
@@ -14,7 +16,7 @@ Toutes les données viennent de sources publiques citées ci-dessous.
 
 | Dossier | Contenu |
 |---|---|
-| `site/` | Le site publié sur GitHub Pages : `index.html`, `style.css`, `js/engine.js` (moteur de critères, sans DOM), `js/app.js` (interface), `data/communes.json` (indicateurs bruts par commune) |
+| `site/` | Le site publié sur GitHub Pages : `index.html`, `style.css`, `js/engine.js` (moteur de critères, sans DOM), `js/app.js` (interface), `js/carte.js` (carte MapLibre), `data/communes.json` (indicateurs bruts par commune), `data/contours.json` (contours simplifiés) |
 | `pipeline/` | Calcul des indicateurs (Python) : `scripts/`, résultats intermédiaires dans `data/`, un `*_README.md` par thème (méthode, validation, limites) |
 | `tests/` | Tests du moteur (`node --test`), lancés par la CI avant chaque publication |
 | `.github/workflows/pages.yml` | Tests puis publication de `site/` sur GitHub Pages |
@@ -27,6 +29,10 @@ npm test                                        # tests du moteur (Node ≥ 20, 
 ```
 
 La page doit être servie en HTTP (elle charge `data/communes.json`) : l'ouvrir comme fichier ne marche pas.
+
+Seules dépendances externes, chargées par le navigateur : MapLibre GL JS 5.24.1 (unpkg.com, version figée avec
+contrôle d'intégrité SRI) et le fond de carte OpenFreeMap (style « dark », sans clé). Sans elles, le classement et
+les fiches restent utilisables ; seule la carte manque.
 
 ## Publier sur GitHub Pages
 
@@ -100,3 +106,5 @@ ODbL :
 - © contributeurs OpenStreetMap, OpenSkiMap — stations de ski ; temps de route calculés avec OSRM.
 
 Domaine public : OurAirports — coordonnées des aéroports.
+
+Fond de carte : OpenFreeMap, © OpenMapTiles, © contributeurs OpenStreetMap.

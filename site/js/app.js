@@ -2,13 +2,17 @@ import {
   METRICS, METRIC, SCOPES, MISSING, PRESETS, newCriterion, sanitizeCriteria, encodeCriteria, decodeCriteria,
   evaluateAll, formatValue, describeRule, toPlain,
 } from "./engine.js";
+import {creerCarte} from "./carte.js";
 
 const CLE_CRITERES = "communes:criteres:v1";
 const CLE_AVIS = "communes:avis:v1";
-const NOTES = {1: "❤️ coup de cœur", 2: "🔍 à creuser", 3: "😐 bof", 4: "❌ non"};
+const BADGES = {1: ["❤️", "Coup de cœur"], 2: ["🔍", "À creuser"], 3: ["😐", "Bof"], 4: ["❌", "Non"]};
 const DEPN = {"22": "Côtes-d'Armor", "29": "Finistère", "35": "Ille-et-Vilaine", "56": "Morbihan", "85": "Vendée", "38": "Isère"};
 const SYM = {ideal: "⭐", ok: "✅", limite: "⚠️", ko: "❌", inconnu: "❔"};
-const PAGE = 60;
+const STATUT = {eligible: "éligible", limite: "à vérifier", exclue: "exclue"};
+const PAGE = 50;
+const REDUIT = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MOBILE = () => matchMedia("(max-width: 760px)").matches;
 
 const $ = s => document.querySelector(s);
 const el = (tag, attrs = {}, ...enfants) => {
@@ -21,16 +25,19 @@ const el = (tag, attrs = {}, ...enfants) => {
 };
 const lireJSON = (cle, defaut) => { try { return JSON.parse(localStorage.getItem(cle)) ?? defaut; } catch { return defaut; } };
 const ecrireJSON = (cle, v) => { try { localStorage.setItem(cle, JSON.stringify(v)); } catch { /* stockage plein ou interdit */ } };
+const nombre = (v, dec = 0) => v.toLocaleString("fr-FR", {maximumFractionDigits: dec});
 
-let DATA = [];
+let DATA = [], PAR_CODE = new Map();
 let criteres = [];
 let depuisLien = false;
 let eval_ = {results: new Map(), stats: {}};
+let rangs = new Map(), nbEligibles = 0;
 let avis = lireJSON(CLE_AVIS, {});
-const filtre = {z: "", s: "eligible", m: "", a: ""};
-let montrees = PAGE, courant = [];
+const filtre = {z: "", s: new Set(["eligible", "limite"]), m: "", a: ""};
+let montrees = PAGE, courant = [], ficheCode = null;
+let carte = null;
 
-// ---------- Critères : chargement et sauvegarde ----------
+// ---------- Règles : chargement et sauvegarde ----------
 function chargerCriteres() {
   const m = location.hash.match(/[#&]criteres=([\w-]+)/);
   if (m) {
@@ -43,7 +50,7 @@ function chargerCriteres() {
 
 function criteresModifies() {
   ecrireJSON(CLE_CRITERES, toPlain(criteres));
-  if (depuisLien) {  // les critères du lien deviennent les miens : on retire le lien de l'adresse
+  if (depuisLien) {  // les règles du lien deviennent les miennes : on retire le lien de l'adresse
     depuisLien = false;
     history.replaceState(null, "", location.pathname + location.search);
     $("#partage").hidden = true;
@@ -51,7 +58,7 @@ function criteresModifies() {
   recalculer();
 }
 
-// ---------- Éditeur de critères ----------
+// ---------- Éditeur de règles ----------
 function optionsIndicateurs(select, choisi) {
   select.replaceChildren();
   const groupes = {};
@@ -71,7 +78,7 @@ function dessinerCriteres() {
   const boite = $("#criteres");
   const ouverts = new Set([...boite.querySelectorAll(".critere-form:not([hidden])")].map(f => f.closest(".critere").dataset.id));
   boite.replaceChildren();
-  if (!criteres.length) boite.append(el("p", {class: "aide", text: "Aucun critère : toutes les communes sont éligibles. Ajoutez-en un ci-dessous ou chargez un jeu prédéfini."}));
+  if (!criteres.length) boite.append(el("p", {class: "aide", text: "Aucune règle : toutes les communes sont éligibles. Ajoutez-en une ci-dessous ou chargez un jeu prédéfini."}));
   for (const c of criteres) boite.append(carteCritere(c, ouverts.has(c.id)));
   majComptes();
 }
@@ -83,11 +90,12 @@ function carteCritere(c, ouvert) {
   const tete = () => {
     n.querySelector(".critere-nom").textContent = c.label || METRIC[c.metric].label;
     n.querySelector(".critere-regle").textContent =
-      `${METRIC[c.metric].label}${c.param != null && METRIC[c.metric].param ? ` (${c.param} m²)` : ""} : ${describeRule(c)}` +
+      `${describeRule(c)}${c.param != null && METRIC[c.metric].param ? ` · ${c.param} m²` : ""}` +
       (c.scope !== "all" ? ` · ${SCOPES[c.scope].toLowerCase()}` : "");
     const t = n.querySelector(".critere-type");
-    t.textContent = c.required ? "éliminatoire" : `bonus · poids ${c.weight}`;
+    t.textContent = c.required ? "éliminatoire" : `bonus ×${c.weight}`;
     t.className = "critere-type " + (c.required ? "elim" : "bonus");
+    n.classList.toggle("est-bonus", !c.required);
   };
   tete();
   form.hidden = !ouvert;
@@ -160,37 +168,51 @@ function verifier(c) {
   return "";
 }
 
+// Compteurs : barre tenu / à vérifier / non tenu sous chaque règle, et gemmes du bandeau.
 function majComptes() {
   for (const n of document.querySelectorAll("#criteres .critere")) {
-    const s = eval_.stats[n.dataset.id];
-    n.querySelector(".critere-compte").textContent = s
-      ? `${s.ok} ok · ${s.limite + s.inconnu} à vérifier · ${s.ko} non tenus` : "";
+    const s = eval_.stats[n.dataset.id], b = n.querySelector(".critere-compte");
+    if (!s) { b.hidden = true; continue; }
+    const tot = s.ok + s.limite + s.inconnu + s.ko || 1;
+    b.hidden = false;
+    b.title = `${s.ok} tenue(s) · ${s.limite + s.inconnu} à vérifier · ${s.ko} non tenue(s)`;
+    b.children[0].style.width = (100 * s.ok / tot) + "%";
+    b.children[1].style.width = (100 * (s.limite + s.inconnu) / tot) + "%";
+    b.children[2].style.width = (100 * s.ko / tot) + "%";
   }
-  const st = $("#stats"), parZone = {};
-  for (const d of DATA) {
-    const r = eval_.results.get(d.c);
-    if (!r) continue;
-    (parZone[d.z] ??= {eligible: 0, limite: 0, exclue: 0})[r.status]++;
-  }
-  st.replaceChildren(...Object.entries(parZone).map(([z, v]) =>
-    el("span", {text: `${z} : ${v.eligible} éligibles · ${v.limite} à vérifier · ${v.exclue} exclues`})));
+  const n = {eligible: 0, limite: 0, exclue: 0};
+  for (const d of DATA) if (!filtre.z || d.z === filtre.z) n[eval_.results.get(d.c).status]++;
+  for (const [k, v] of Object.entries(n)) compter($("#n-" + k), v);
 }
 
-// ---------- Liste des communes ----------
+function compter(b, cible) {
+  const depart = +(b.dataset.v ?? 0);
+  b.dataset.v = cible;
+  if (REDUIT || depart === cible) { b.textContent = nombre(cible); return; }
+  const t0 = performance.now(), duree = 600;
+  b.classList.remove("pulse"); void b.offsetWidth; b.classList.add("pulse");
+  const pas = t => {
+    if (b.dataset.v != cible) return;
+    const k = Math.min(1, (t - t0) / duree), e = 1 - (1 - k) ** 3;
+    b.textContent = nombre(Math.round(depart + (cible - depart) * e));
+    if (k < 1) requestAnimationFrame(pas);
+  };
+  requestAnimationFrame(pas);
+}
+
+// ---------- Filtres, classement ----------
 const sansAccent = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
-function correspond(d) {
+function visible(d) {
   const r = eval_.results.get(d.c);
-  if (filtre.z && d.z !== filtre.z) return false;
-  if (filtre.s === "ok" ? r.status === "exclue" : (filtre.s && r.status !== filtre.s)) return false;
+  if (!filtre.s.has(r.status)) return false;
   if (filtre.m && String(d.m) !== filtre.m) return false;
   if (filtre.a) {
     const a = avis[d.c];
     if (filtre.a === "avec") { if (!a || !a.commentaire) return false; }
     else if (!a || String(a.note) !== filtre.a) return false;
   }
-  const q = sansAccent($("#q").value.trim());
-  return !q || d._q.includes(q);
+  return true;
 }
 
 function trier(l) {
@@ -206,151 +228,242 @@ function trier(l) {
   return l.sort(f);
 }
 
-const marqueAvis = a => (a ? (a.note ? NOTES[a.note].split(" ")[0] : "") + (a.commentaire ? " 💬" : "") : "");
+const marqueAvis = a => (a ? (a.note ? BADGES[a.note][0] : "") + (a.commentaire ? "💬" : "") : "");
+const MEDAILLES = ["🥇", "🥈", "🥉"];
 
-function ligne(d) {
-  const r = eval_.results.get(d.c);
-  const det = el("details", {class: "commune", id: "c-" + d.c});
-  const puces = el("span", {class: "puces"});
-  for (const x of r.res) {
-    puces.append(el("span", {class: "puce l-" + x.l, title: `${x.c.label} : ${describeRule(x.c)}`,
-      text: `${x.c.label} ${x.v == null ? "?" : formatValue(x.c, x.v)}`}));
-  }
-  const statutTxt = {eligible: "éligible", limite: "à vérifier", exclue: "exclue"}[r.status];
-  det.append(el("summary", {},
-    el("span", {class: "nom", text: d.n}),
-    el("span", {class: "dep", text: `${DEPN[d.d]}${d.pop ? " · " + d.pop.toLocaleString("fr-FR") + " hab." : ""} · ${d.alt} m${d.m ? " · montagne" : d.zm ? " · zone de montagne (vallée)" : ""}`}),
-    el("span", {class: "statut s-" + r.status, text: statutTxt}),
-    el("span", {class: "score", text: `score ${r.score.toLocaleString("fr-FR")}`}),
-    puces, el("span", {class: "marque", text: marqueAvis(avis[d.c])})));
-  det.addEventListener("toggle", () => { if (det.open && !det._rempli) remplir(det, d); });
-  return det;
-}
-
-function remplir(det, d) {
-  det._rempli = true;
-  const r = eval_.results.get(d.c);
-  const corps = el("div", {class: "corps"});
-  const ul = el("ul");
-  for (const x of r.res) {
-    const m = METRIC[x.c.metric];
-    const ctx = x.v != null && m.ctx ? m.ctx(d) : "";
-    ul.append(el("li", {}, el("b", {text: `${SYM[x.l]} ${x.c.label}`}),
-      ` ${formatValue(x.c, x.v)}${ctx ? ` (${ctx})` : ""} — ${describeRule(x.c)}${x.c.required ? "" : " (bonus)"}`));
-  }
-  if (!r.res.length) ul.append(el("li", {text: "Aucun critère ne s'applique à cette commune."}));
-  corps.append(ul);
-  if (d.notes) for (const t of d.notes) corps.append(el("p", {class: "notes-commune", text: "⚠ " + t}));
-
-  const utilises = new Set(r.res.map(x => x.c.metric));
-  const table = el("table");
-  for (const m of METRICS) {
-    if (utilises.has(m.id) || m.param) continue;
-    const v = d[m.id];
-    if (typeof v !== "number") continue;
-    table.append(el("tr", {}, el("td", {text: m.label}), el("td", {text: m.fmt(v) + (m.ctx && m.ctx(d) ? ` (${m.ctx(d)})` : "")})));
-  }
-  corps.append(el("details", {class: "donnees"}, el("summary", {text: "Autres données de la commune"}), table));
-
-  const enc = encodeURIComponent;
-  corps.append(el("div", {class: "liens"},
-    el("a", {href: `https://www.openstreetmap.org/?mlat=${d.lat}&mlon=${d.lon}#map=13/${d.lat}/${d.lon}`, target: "_blank", rel: "noopener", text: "Carte"}),
-    el("a", {href: `https://fr.wikipedia.org/wiki/Special:Search?search=${enc(d.n + " commune " + DEPN[d.d])}`, target: "_blank", rel: "noopener", text: "Wikipédia"})));
-
-  const boite = el("div", {class: "avis"});
-  const notes = el("div", {class: "notes", role: "group", "aria-label": "Ma note"});
-  for (const n of [1, 2, 3, 4]) notes.append(el("button", {type: "button", class: "note", "data-note": n, "aria-pressed": "false", text: NOTES[n]}));
-  const ta = el("textarea", {class: "commentaire", maxlength: "5000", placeholder: "Votre commentaire (enregistré dans ce navigateur)…"});
-  const etat = el("div", {class: "etat", "aria-live": "polite"});
-  boite.append(notes, ta, etat);
-  corps.append(boite);
-  det.append(corps);
-
-  const a = avis[d.c];
-  let note = a ? a.note : null;
-  ta.value = a ? a.commentaire || "" : "";
-  const peindre = () => { for (const b of notes.children) { const on = +b.dataset.note === note; b.classList.toggle("choisie", on); b.setAttribute("aria-pressed", String(on)); } };
-  peindre();
-  const enregistrer = () => {
-    const commentaire = ta.value.trim();
-    if (note == null && !commentaire) delete avis[d.c];
-    else avis[d.c] = {note, commentaire, maj: new Date().toISOString(), nom: d.n};
-    ecrireJSON(CLE_AVIS, avis);
-    det.querySelector(".marque").textContent = marqueAvis(avis[d.c]);
-    etat.textContent = "Enregistré ✓";
-    clearTimeout(etat._t); etat._t = setTimeout(() => (etat.textContent = ""), 2000);
-    dessinerCartes();
-  };
-  for (const b of notes.children) b.addEventListener("click", () => { const n = +b.dataset.note; note = note === n ? null : n; peindre(); enregistrer(); });
-  let minuteur;
-  ta.addEventListener("input", () => { clearTimeout(minuteur); minuteur = setTimeout(enregistrer, 600); });
-  ta.addEventListener("blur", () => { clearTimeout(minuteur); enregistrer(); });
+function ligne(d, i) {
+  const r = eval_.results.get(d.c), rang = rangs.get(d.c);
+  const b = el("button", {type: "button", class: "ligne s-" + r.status, "data-c": d.c},
+    el("span", {class: "rang", text: rang ? (rang <= 3 ? MEDAILLES[rang - 1] : "#" + rang) : "·"}),
+    el("span", {class: "ligne-nom"}, el("b", {text: d.n}), el("small", {text: `${DEPN[d.d]}${d.m ? " · 🏔️" : ""}`})),
+    el("span", {class: "ligne-score"}, el("i", {style: `width:${r.score}%`}), el("em", {text: nombre(r.score)})),
+    el("span", {class: "marque", text: marqueAvis(avis[d.c])}));
+  b.addEventListener("click", () => ouvrirFiche(d, true));
+  b.addEventListener("mouseenter", () => carte?.map && carte.maj([[d.c, {hov: true}]]));
+  b.addEventListener("mouseleave", () => carte?.map && carte.maj([[d.c, {hov: false}]]));
+  return el("li", {}, b);
 }
 
 function rendre(remettre = true) {
   if (remettre) montrees = PAGE;
-  courant = trier(DATA.filter(correspond));
+  courant = trier(DATA.filter(d => (!filtre.z || d.z === filtre.z) && visible(d)));
   $("#liste").replaceChildren(...courant.slice(0, montrees).map(ligne));
+  if (!courant.length) $("#liste").append(el("li", {class: "vide", text: "Aucune commune ne correspond. Assouplissez une règle ou réaffichez les statuts masqués."}));
   $("#plus").hidden = courant.length <= montrees;
   $("#plus").textContent = `Afficher plus (${courant.length - montrees} restantes)`;
-  $("#nb").textContent = `${courant.length} commune${courant.length > 1 ? "s" : ""}`;
-  dessinerCartes();
+  $("#nb").textContent = `${nombre(courant.length)} commune${courant.length > 1 ? "s" : ""}${filtre.z ? " en " + filtre.z : ""}`;
+  majCarte();
+}
+
+function majCarte() {
+  if (!carte) return;
+  carte.maj(DATA.map(d => {
+    const r = eval_.results.get(d.c);
+    const rang = rangs.get(d.c);  // couleur selon le rang : le top 10 % brille en or
+    return [d.c, {st: r.status, pc: rang ? 1 - (rang - 1) / nbEligibles : 0, vis: visible(d)}];
+  }));
+  carte.avis(Object.entries(avis).filter(([c, a]) => a.note && PAR_CODE.has(c)).map(([c, a]) => [PAR_CODE.get(c), a.note]));
 }
 
 function recalculer() {
   eval_ = evaluateAll(DATA, criteres);
+  const elig = DATA.filter(d => eval_.results.get(d.c).status === "eligible")
+    .sort((a, b) => eval_.results.get(b.c).score - eval_.results.get(a.c).score);
+  rangs = new Map(elig.map((d, i) => [d.c, i + 1]));
+  nbEligibles = elig.length;
   majComptes();
   rendre();
+  if (ficheCode) dessinerFiche(PAR_CODE.get(ficheCode));
+  majBadges();
 }
 
-// ---------- Cartes ----------
-const BOITES = {
-  "geo-ouest": {zones: ["Bretagne", "Vendée"], lon: [-5.2, -0.9], lat: [46.2, 48.95], w: 600, h: 420},
-  "geo-isere": {zones: ["Isère"], lon: [4.7, 6.4], lat: [44.65, 45.9], w: 400, h: 420},
-};
-const SVG = "http://www.w3.org/2000/svg";
-function dessinerCartes() {
-  const visibles = new Set(courant.map(d => d.c));
-  for (const [id, b] of Object.entries(BOITES)) {
-    const svg = document.getElementById(id);
-    const kx = Math.cos((b.lat[0] + b.lat[1]) / 2 * Math.PI / 180);
-    const sx = (b.lon[1] - b.lon[0]) * kx, sy = b.lat[1] - b.lat[0];
-    const s = Math.min(b.w / sx, b.h / sy);
-    const ox = (b.w - sx * s) / 2, oy = (b.h - sy * s) / 2;
-    const frag = document.createDocumentFragment(), dessus = [];
-    for (const d of DATA) {
-      if (!b.zones.includes(d.z)) continue;
-      const x = ox + (d.lon - b.lon[0]) * kx * s, y = oy + (b.lat[1] - d.lat) * s;
-      const vis = visibles.has(d.c), a = avis[d.c], st = eval_.results.get(d.c).status;
-      const c = document.createElementNS(SVG, "circle");
-      c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1));
-      c.setAttribute("r", vis ? 3.2 : 2);
-      c.setAttribute("fill", !vis ? "#cbd5e1" : st === "eligible" ? "#15803d" : st === "limite" ? "#d97706" : "#ef4444");
-      c.setAttribute("opacity", vis ? 0.9 : 0.6);
-      const t = document.createElementNS(SVG, "title");
-      t.textContent = d.n + (a && a.note ? " — " + NOTES[a.note] : "");
-      c.append(t);
-      c.addEventListener("click", () => ouvrir(d));
-      if (vis) dessus.push(c); else frag.append(c);
-      if (a && a.note && a.note <= 2) {
-        const m = document.createElementNS(SVG, "text");
-        m.setAttribute("x", (x + 4).toFixed(1)); m.setAttribute("y", (y - 3).toFixed(1));
-        m.setAttribute("font-size", "11"); m.textContent = a.note === 1 ? "❤️" : "🔍";
-        dessus.push(m);
-      }
-    }
-    for (const c of dessus) frag.append(c);
-    svg.replaceChildren(frag);
+// ---------- Panneaux ----------
+function ouvrirPanneau(id, ouvert = true) {
+  const p = document.getElementById(id);
+  if (MOBILE() && ouvert) {  // sur mobile, une seule feuille ouverte à la fois
+    for (const x of document.querySelectorAll(".panneau:not(.fiche)")) if (x !== p) x.classList.add("ferme");
+    fermerFiche(false);
   }
-}
-function ouvrir(d) {
-  let det = document.getElementById("c-" + d.c);
-  if (!det) { det = ligne(d); $("#liste").prepend(det); }
-  det.open = true;
-  det.scrollIntoView({behavior: "smooth", block: "start"});
+  p.classList.toggle("ferme", !ouvert);
+  if (id === "panneau-classement" && ouvert) fermerFiche(false);
+  for (const b of document.querySelectorAll(`[data-ouvrir="${id}"]`)) b.classList.toggle("actif", ouvert);
+  document.body.classList.toggle("regles-ouvertes", !$("#panneau-regles").classList.contains("ferme"));
+  document.body.classList.toggle("droite-ouverte", !$("#panneau-classement").classList.contains("ferme") || !$("#fiche").hidden);
 }
 
-// ---------- Notes : export / import ----------
+function paddingCarte() {
+  const haut = $("#hud").getBoundingClientRect().bottom + 16;
+  if (MOBILE()) {  // la feuille ouverte cache le bas de l'écran
+    const feuille = [...document.querySelectorAll(".panneau")].find(x => !x.hidden && !x.classList.contains("ferme"));
+    return {top: haut, bottom: feuille ? feuille.getBoundingClientRect().height + 10 : 80, left: 20, right: 20};
+  }
+  const largeur = $("#panneau-regles").getBoundingClientRect().width + 40;
+  let left = $("#panneau-regles").classList.contains("ferme") ? 40 : largeur;
+  let right = $("#panneau-classement").classList.contains("ferme") && $("#fiche").hidden ? 40 : largeur;
+  const libre = innerWidth - left - right, minimum = Math.min(420, innerWidth * 0.45);
+  if (libre < minimum) { const k = (innerWidth - minimum) / (left + right); left *= k; right *= k; }
+  return {top: haut, bottom: 70, left, right};
+}
+
+// ---------- Fiche commune ----------
+function ouvrirFiche(d, voler) {
+  ficheCode = d.c;
+  $("#panneau-classement").classList.add("ferme");
+  if (MOBILE()) $("#panneau-regles").classList.add("ferme");
+  $("#fiche").hidden = false;
+  $("#fiche").classList.remove("ferme");
+  document.body.classList.add("droite-ouverte");
+  dessinerFiche(d, true);
+  carte?.choisir(d.c);
+  if (voler) carte?.voler(d);
+}
+
+function fermerFiche(retourClassement = true) {
+  if ($("#fiche").hidden) return;
+  $("#fiche").hidden = true;
+  ficheCode = null;
+  carte?.choisir(null);
+  if (retourClassement) ouvrirPanneau("panneau-classement");
+}
+
+function anneau(score, statut) {
+  const r = 30, L = 2 * Math.PI * r;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 76 76");
+  svg.setAttribute("class", "anneau a-" + statut);
+  svg.innerHTML = `<circle cx="38" cy="38" r="${r}" class="fond"/><circle cx="38" cy="38" r="${r}" class="val"
+    stroke-dasharray="${L}" stroke-dashoffset="${L}" transform="rotate(-90 38 38)"/>
+    <text x="38" y="43" text-anchor="middle">${Math.round(score)}</text>`;
+  const val = svg.querySelector(".val");
+  requestAnimationFrame(() => requestAnimationFrame(() => val.setAttribute("stroke-dashoffset", String(L * (1 - score / 100)))));
+  return svg;
+}
+
+function dessinerFiche(d, neuve = false) {
+  const r = eval_.results.get(d.c), rang = rangs.get(d.c);
+  const corps = $("#fiche-corps");
+  corps.replaceChildren();
+  if (neuve) corps.scrollTop = 0;
+  corps.classList.toggle("entree", neuve && !REDUIT);
+
+  const tags = [DEPN[d.d], d.pop ? nombre(d.pop) + " hab." : null, `${d.alt} m`,
+    d.m ? "🏔️ montagne" : d.zm ? "⛰️ vallée (zone montagne)" : null, d.ile ? "⛴️ île" : null].filter(Boolean);
+  corps.append(el("div", {class: "fiche-tete"},
+    anneau(r.score, r.status),
+    el("div", {},
+      el("h2", {id: "fiche-nom", text: d.n}),
+      el("p", {class: "tags", text: tags.join(" · ")}),
+      el("p", {class: "titre-statut s-" + r.status},
+        el("span", {class: "statut", text: STATUT[r.status]}),
+        rang ? el("span", {class: "rang-txt", text: ` ${rang <= 3 ? MEDAILLES[rang - 1] : "#" + rang} sur ${nombre(nbEligibles)} éligibles`}) : null))));
+
+  // Badges
+  const a = avis[d.c];
+  let note = a ? a.note : null;
+  const badges = el("div", {class: "badges", role: "group", "aria-label": "Mon badge"});
+  for (const n of [1, 2, 3, 4]) {
+    badges.append(el("button", {type: "button", class: "badge b" + n, "data-note": n, "aria-pressed": String(note === n)},
+      el("span", {class: "badge-icone", text: BADGES[n][0]}), el("span", {text: BADGES[n][1]})));
+  }
+  corps.append(badges);
+
+  // Règles : une barre par règle
+  const stats = el("ul", {class: "stats"});
+  for (const x of r.res) {
+    const m = METRIC[x.c.metric];
+    const ctx = x.v != null && m.ctx ? m.ctx(d) : "";
+    stats.append(el("li", {class: "stat l-" + x.l, title: describeRule(x.c)},
+      el("div", {class: "stat-tete"},
+        el("span", {text: `${SYM[x.l]} ${x.c.label}`}),
+        el("b", {text: formatValue(x.c, x.v)})),
+      el("div", {class: "jauge"}, el("i", {style: `width:${Math.round(100 * x.s)}%`})),
+      el("small", {text: (ctx ? ctx + " · " : "") + describeRule(x.c) + (x.c.required ? "" : " · bonus")})));
+  }
+  if (!r.res.length) stats.append(el("li", {class: "aide", text: "Aucune règle ne s'applique à cette commune."}));
+  corps.append(el("h3", {text: "Vos règles"}), stats);
+  if (d.notes) for (const t of d.notes) corps.append(el("p", {class: "alerte", text: "⚠ " + t}));
+
+  // Autres données, par thème
+  const utilises = new Set(r.res.map(x => x.c.metric));
+  const parGroupe = {};
+  for (const m of METRICS) {
+    if (utilises.has(m.id) || m.param) continue;
+    const v = d[m.id];
+    if (typeof v !== "number") continue;
+    const ctx = m.ctx && m.ctx(d);
+    (parGroupe[m.group] ??= []).push(el("tr", {}, el("td", {text: m.label}), el("td", {text: m.fmt(v) + (ctx ? ` (${ctx})` : "")})));
+  }
+  const ICONES = {Prix: "💶", "Accès": "🚄", Services: "🏪", Risques: "🌧️", Montagne: "🎿", Climat: "☀️", Commune: "📍"};
+  corps.append(el("h3", {text: "Tout savoir"}));
+  for (const [g, lignes] of Object.entries(parGroupe)) {
+    corps.append(el("details", {class: "donnees"}, el("summary", {text: `${ICONES[g] || ""} ${g}`}), el("table", {}, ...lignes)));
+  }
+
+  // Commentaire, liens
+  const ta = el("textarea", {class: "commentaire", maxlength: "5000", placeholder: "Votre carnet de route (gardé dans ce navigateur)…", "aria-label": "Commentaire"});
+  ta.value = a ? a.commentaire || "" : "";
+  const etat = el("div", {class: "etat", "aria-live": "polite"});
+  corps.append(el("h3", {text: "Carnet"}), ta, etat);
+  const enc = encodeURIComponent;
+  corps.append(el("div", {class: "liens"},
+    el("a", {href: `https://www.openstreetmap.org/?mlat=${d.lat}&mlon=${d.lon}#map=13/${d.lat}/${d.lon}`, target: "_blank", rel: "noopener", text: "🗺️ OpenStreetMap"}),
+    el("a", {href: `https://fr.wikipedia.org/wiki/Special:Search?search=${enc(d.n + " commune " + DEPN[d.d])}`, target: "_blank", rel: "noopener", text: "📖 Wikipédia"})));
+
+  const enregistrer = (nouvelle) => {
+    const commentaire = ta.value.trim();
+    if (note == null && !commentaire) delete avis[d.c];
+    else avis[d.c] = {note, commentaire, maj: new Date().toISOString(), nom: d.n};
+    ecrireJSON(CLE_AVIS, avis);
+    etat.textContent = "Enregistré ✓";
+    clearTimeout(etat._t); etat._t = setTimeout(() => (etat.textContent = ""), 1800);
+    const li = document.querySelector(`#liste [data-c="${d.c}"] .marque`);
+    if (li) li.textContent = marqueAvis(avis[d.c]);
+    majCarte();
+    majBadges();
+    if (nouvelle) {
+      const nb = Object.values(avis).filter(x => x.note === nouvelle).length;
+      toast(`${BADGES[nouvelle][0]} ${BADGES[nouvelle][1]} : ${d.n}`, `${nb} commune${nb > 1 ? "s" : ""} dans cette collection`);
+    }
+  };
+  for (const b of badges.children) b.addEventListener("click", () => {
+    const n = +b.dataset.note;
+    note = note === n ? null : n;
+    for (const x of badges.children) x.setAttribute("aria-pressed", String(+x.dataset.note === note));
+    if (note && !REDUIT) { b.classList.remove("gagne"); void b.offsetWidth; b.classList.add("gagne"); }
+    enregistrer(note);
+  });
+  let minuteur;
+  ta.addEventListener("input", () => { clearTimeout(minuteur); minuteur = setTimeout(() => enregistrer(null), 600); });
+  ta.addEventListener("blur", () => { clearTimeout(minuteur); enregistrer(null); });
+}
+
+// ---------- Badges : collection, export / import ----------
+function majBadges() {
+  $("#nb-badges").textContent = Object.values(avis).filter(a => a.note === 1 || a.note === 2).length;
+  if ($("#collection").open) dessinerCollection();
+}
+
+function dessinerCollection() {
+  const corps = $("#collection-corps");
+  corps.replaceChildren();
+  let total = 0;
+  for (const n of [1, 2, 3, 4]) {
+    const liste = Object.entries(avis).filter(([c, a]) => a.note === n && PAR_CODE.has(c)).map(([c]) => PAR_CODE.get(c))
+      .sort((a, b) => a.n.localeCompare(b.n, "fr"));
+    total += liste.length;
+    const ul = el("ul", {class: "collection-liste"});
+    for (const d of liste) {
+      const b = el("button", {type: "button", text: `${d.n} `}, el("small", {text: DEPN[d.d]}));
+      b.addEventListener("click", () => { $("#collection").close(); ouvrirFiche(d, true); });
+      ul.append(el("li", {}, b));
+    }
+    if (!liste.length) ul.append(el("li", {class: "vide", text: "Aucune pour l'instant."}));
+    corps.append(el("section", {class: "collection-groupe b" + n},
+      el("h3", {text: `${BADGES[n][0]} ${BADGES[n][1]} (${liste.length})`}), ul));
+  }
+  if (!total) corps.prepend(el("p", {class: "aide", text: "Ouvrez la fiche d'une commune sur la carte et donnez-lui un badge pour commencer votre collection."}));
+}
+
 function exporterAvis() {
   const blob = new Blob([JSON.stringify({version: 1, avis}, null, 1)], {type: "application/json"});
   const a = el("a", {href: URL.createObjectURL(blob), download: `mes-notes-communes-${new Date().toISOString().slice(0, 10)}.json`});
@@ -364,34 +477,79 @@ async function importerAvis(fichier) {
     const j = JSON.parse(await fichier.text());
     const src = j && typeof j.avis === "object" ? j.avis : null;
     if (!src) throw new Error("format inconnu");
-    const codes = new Set(DATA.map(d => d.c));
     let n = 0;
     for (const [code, a] of Object.entries(src)) {
-      if (!codes.has(code) || !a || typeof a !== "object") continue;
+      if (!PAR_CODE.has(code) || !a || typeof a !== "object") continue;
       const note = [1, 2, 3, 4].includes(a.note) ? a.note : null;
       const commentaire = typeof a.commentaire === "string" ? a.commentaire.slice(0, 5000) : "";
       const maj = typeof a.maj === "string" ? a.maj : new Date().toISOString();
       if (note == null && !commentaire) continue;
       if (avis[code] && avis[code].maj > maj) continue;  // la note locale la plus récente gagne
-      avis[code] = {note, commentaire, maj, nom: DATA.find(d => d.c === code).n};
+      avis[code] = {note, commentaire, maj, nom: PAR_CODE.get(code).n};
       n++;
     }
     ecrireJSON(CLE_AVIS, avis);
     etat.textContent = `${n} note(s) importée(s).`;
     rendre(false);
+    majBadges();
   } catch (e) {
     etat.textContent = "Import impossible : " + e.message;
   }
 }
 
+// ---------- Petites choses ----------
+function toast(titre, texte = "") {
+  const t = el("div", {class: "toast"}, el("b", {text: titre}), texte ? el("span", {text: texte}) : null);
+  $("#toasts").append(t);
+  setTimeout(() => t.classList.add("sort"), 3200);
+  setTimeout(() => t.remove(), 3800);
+}
+
+function infobulle(code, point) {
+  const ib = $("#infobulle");
+  if (!code || MOBILE()) { ib.hidden = true; return; }
+  const d = PAR_CODE.get(code), r = eval_.results.get(code), rang = rangs.get(code);
+  ib.replaceChildren(el("b", {text: d.n}),
+    el("span", {class: "s-" + r.status, text: `${STATUT[r.status]} · score ${nombre(r.score)}${rang ? ` · #${rang}` : ""}`}),
+    avis[code]?.note ? el("span", {text: BADGES[avis[code].note].join(" ")}) : null);
+  ib.hidden = false;
+  ib.style.transform = `translate(${point.x + 14}px, ${point.y + 14}px)`;
+}
+
+function recherche() {
+  const q = sansAccent($("#q").value.trim());
+  const ul = $("#suggestions");
+  if (q.length < 2) { ul.hidden = true; $("#q").setAttribute("aria-expanded", "false"); return; }
+  const res = DATA.filter(d => d._q.includes(q))
+    .sort((a, b) => (a._q.startsWith(q) ? 0 : 1) - (b._q.startsWith(q) ? 0 : 1) || (b.pop ?? 0) - (a.pop ?? 0)).slice(0, 8);
+  ul.replaceChildren(...res.map((d, i) => {
+    const r = eval_.results.get(d.c);
+    const li = el("li", {role: "option", id: "sug-" + i, "aria-selected": "false", "data-c": d.c},
+      el("b", {text: d.n}), el("small", {class: "s-" + r.status, text: ` ${DEPN[d.d]} · ${STATUT[r.status]}`}));
+    li.addEventListener("mousedown", e => { e.preventDefault(); choisirSuggestion(d); });
+    return li;
+  }));
+  if (!res.length) ul.append(el("li", {class: "vide", text: "Aucune commune trouvée"}));
+  ul.hidden = false;
+  $("#q").setAttribute("aria-expanded", "true");
+}
+
+function choisirSuggestion(d) {
+  $("#q").value = "";
+  $("#suggestions").hidden = true;
+  $("#q").setAttribute("aria-expanded", "false");
+  $("#q").blur();
+  ouvrirFiche(d, true);
+}
+
 // ---------- Démarrage ----------
 async function demarrer() {
-  const r = await fetch("data/communes.json");
-  if (!r.ok) throw new Error("HTTP " + r.status);
-  const j = await r.json();
+  const [rd, rc] = await Promise.all([fetch("data/communes.json"), fetch("data/contours.json")]);
+  if (!rd.ok) throw new Error("HTTP " + rd.status);
+  const j = await rd.json();
   DATA = j.communes;
-  for (const d of DATA) d._q = sansAccent(d.n + " " + d.c);
-  $("#nb-total").textContent = DATA.length.toLocaleString("fr-FR");
+  for (const d of DATA) { d._q = sansAccent(d.n + " " + d.c); PAR_CODE.set(d.c, d); }
+  $("#nb-total").textContent = nombre(DATA.length);
 
   criteres = chargerCriteres();
   $("#partage").hidden = !depuisLien;
@@ -406,16 +564,14 @@ async function demarrer() {
 
   for (const [k, p] of Object.entries(PRESETS)) $("#preset").append(el("option", {value: k, text: p.label}));
   $("#appliquer-preset").addEventListener("click", () => {
-    if (criteres.length && !confirm("Remplacer vos critères actuels par ce jeu prédéfini ?")) return;
+    if (criteres.length && !confirm("Remplacer vos règles actuelles par ce jeu prédéfini ?")) return;
     criteres = PRESETS[$("#preset").value].criteria();
     dessinerCriteres(); criteresModifies();
   });
   $("#copier-lien").addEventListener("click", async () => {
     const url = location.origin + location.pathname + "#criteres=" + encodeCriteria(criteres);
-    const b = $("#copier-lien");
-    try { await navigator.clipboard.writeText(url); b.textContent = "✓ Lien copié"; }
+    try { await navigator.clipboard.writeText(url); toast("🔗 Lien copié", "Il contient vos règles, pas vos badges."); }
     catch { prompt("Copiez ce lien :", url); }
-    setTimeout(() => (b.textContent = "🔗 Copier le lien"), 2000);
   });
   optionsIndicateurs($("#nouvel-indicateur"), "prix_maison");
   $("#ajouter").addEventListener("click", () => {
@@ -430,23 +586,102 @@ async function demarrer() {
     criteresModifies();
   });
 
+  // Gemmes : montrer / masquer un statut
+  for (const g of document.querySelectorAll(".gemme")) {
+    g.addEventListener("click", () => {
+      const s = g.dataset.s;
+      if (filtre.s.has(s)) filtre.s.delete(s); else filtre.s.add(s);
+      g.setAttribute("aria-pressed", String(filtre.s.has(s)));
+      rendre();
+    });
+  }
+  // Zones : voyage de la caméra et filtre du classement
+  for (const b of document.querySelectorAll(".zones button")) {
+    b.addEventListener("click", () => {
+      filtre.z = b.dataset.z;
+      for (const x of document.querySelectorAll(".zones button")) x.classList.toggle("actif", x === b);
+      carte?.allerA(filtre.z);
+      majComptes(); rendre();
+    });
+  }
   for (const g of document.querySelectorAll(".groupe")) {
     const cle = g.dataset.g;
     const maj = () => { for (const b of g.querySelectorAll("button")) b.classList.toggle("actif", b.dataset.v === filtre[cle]); };
     for (const b of g.querySelectorAll("button")) b.addEventListener("click", () => { filtre[cle] = b.dataset.v; maj(); rendre(); });
     maj();
   }
-  let tq; $("#q").addEventListener("input", () => { clearTimeout(tq); tq = setTimeout(() => rendre(), 200); });
   $("#tri").addEventListener("change", () => rendre());
   $("#plus").addEventListener("click", () => { montrees += PAGE; rendre(false); });
+
+  // Recherche avec suggestions (flèches, Entrée, Échap)
+  let tq, actif = -1;
+  $("#q").addEventListener("input", () => { actif = -1; clearTimeout(tq); tq = setTimeout(recherche, 120); });
+  $("#q").addEventListener("keydown", e => {
+    const items = [...$("#suggestions").querySelectorAll("li[data-c]")];
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!items.length) return;
+      actif = (actif + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+      items.forEach((li, i) => li.setAttribute("aria-selected", String(i === actif)));
+      $("#q").setAttribute("aria-activedescendant", items[actif].id);
+    } else if (e.key === "Enter" && items.length) {
+      choisirSuggestion(PAR_CODE.get(items[Math.max(0, actif)].dataset.c));
+    } else if (e.key === "Escape") {
+      $("#suggestions").hidden = true;
+    }
+  });
+  $("#q").addEventListener("blur", () => setTimeout(() => ($("#suggestions").hidden = true), 150));
+
+  // Panneaux et dialogues
+  for (const b of document.querySelectorAll("[data-ouvrir]")) {
+    b.addEventListener("click", () => {
+      const id = b.dataset.ouvrir, p = document.getElementById(id);
+      const ouvert = id === "panneau-classement" && !$("#fiche").hidden ? true : p.classList.contains("ferme");
+      ouvrirPanneau(id, ouvert);
+    });
+  }
+  for (const b of document.querySelectorAll("[data-fermer]")) b.addEventListener("click", () => ouvrirPanneau(b.dataset.fermer, false));
+  $("#retour").addEventListener("click", () => fermerFiche(true));
+  $("#fermer-fiche").addEventListener("click", () => { fermerFiche(false); document.body.classList.remove("droite-ouverte"); });
+  $("#ouvrir-collection").addEventListener("click", () => { dessinerCollection(); $("#collection").showModal(); });
+  $("#ouvrir-aide").addEventListener("click", () => $("#aide").showModal());
+  for (const b of document.querySelectorAll("[data-fermer-dialog]")) b.addEventListener("click", () => b.closest("dialog").close());
+  for (const dlg of document.querySelectorAll("dialog")) dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !document.querySelector("dialog[open]") && document.activeElement !== $("#q")) fermerFiche(true);
+  });
   $("#exporter-avis").addEventListener("click", exporterAvis);
   $("#importer-avis").addEventListener("change", e => { if (e.target.files[0]) importerAvis(e.target.files[0]); e.target.value = ""; });
 
+  // Hauteur réelle du bandeau (il passe sur deux lignes sur les écrans étroits)
+  new ResizeObserver(() => document.documentElement.style.setProperty("--haut-hud", $("#hud").getBoundingClientRect().bottom + "px")).observe($("#hud"));
+  if (MOBILE()) { $("#panneau-regles").classList.add("ferme"); $("#panneau-classement").classList.add("ferme"); }
+  ouvrirPanneau("panneau-regles", innerWidth >= 1200);
+  ouvrirPanneau("panneau-classement", !MOBILE());
+
   eval_ = evaluateAll(DATA, criteres);
   dessinerCriteres();
-  rendre();
+  recalculer();
+  if (depuisLien) toast("🔗 Règles partagées chargées", "Vos propres règles restent enregistrées.");
+
+  // Carte (après la liste : la page reste utilisable si la carte ne se charge pas)
+  try {
+    if (!rc.ok) throw new Error("contours HTTP " + rc.status);
+    const contours = await rc.json();
+    await new Promise(ok => (window.maplibregl ? ok() : window.addEventListener("load", ok, {once: true})));
+    carte = await creerCarte({
+      conteneur: "carte", contours, reduit: REDUIT, padding: paddingCarte,
+      surSurvol: infobulle,
+      surClic: code => ouvrirFiche(PAR_CODE.get(code), false),
+    });
+    majCarte();
+    carte.allerA(filtre.z);
+    addEventListener("resize", () => carte.redimensionner());
+  } catch (e) {
+    $("#carte").append(el("p", {class: "carte-erreur", text: `Carte indisponible (${e.message}). Le classement et les fiches restent utilisables.`}));
+  }
 }
 
 demarrer().catch(e => {
-  $("#liste").replaceChildren(el("p", {class: "chargement", text: "Impossible de charger les données (" + e.message + "). La page doit être servie par HTTP, pas ouverte comme fichier."}));
+  $("#liste").replaceChildren(el("li", {class: "chargement", text: "Impossible de charger les données (" + e.message + "). La page doit être servie par HTTP, pas ouverte comme fichier."}));
 });

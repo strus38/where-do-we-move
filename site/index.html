@@ -2,100 +2,151 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Où chercher une maison ? Communes et critères</title>
-<meta name="description" content="Classez 1 967 communes de Bretagne, Vendée et Isère selon vos propres critères : prix, accès à Paris, services, fibre, risques, climat, ski, soleil.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Où poser nos valises ? Communes et critères</title>
+<meta name="description" content="Explorez sur une carte 1 967 communes de Bretagne, Vendée et Isère selon vos propres critères : prix, accès à Paris, services, fibre, risques, climat, ski, soleil.">
+<meta name="theme-color" content="#0b1020">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css"
+ integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
 <link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"
+ integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous" defer></script>
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
-<header>
- <h1>🏡 Où chercher une maison ?</h1>
- <div class="meta">Bretagne, Vendée, Isère · <span id="nb-total">…</span> communes · vos critères, vos notes (gardées dans ce navigateur)</div>
+<div id="carte" role="region" aria-label="Carte des communes"></div>
+<div id="infobulle" hidden></div>
+
+<header class="hud" id="hud">
+ <div class="logo">
+  <span class="logo-icone" aria-hidden="true">🏡</span>
+  <div><h1>Où poser nos valises&nbsp;?</h1><small><span id="nb-total">…</span> communes · Bretagne · Vendée · Isère</small></div>
+ </div>
+ <div class="gemmes" role="group" aria-label="Statuts affichés (cliquer pour masquer ou montrer)">
+  <button type="button" class="gemme g-eligible" data-s="eligible" aria-pressed="true"><b id="n-eligible">0</b><span>éligibles</span></button>
+  <button type="button" class="gemme g-limite" data-s="limite" aria-pressed="true"><b id="n-limite">0</b><span>à vérifier</span></button>
+  <button type="button" class="gemme g-exclue" data-s="exclue" aria-pressed="false"><b id="n-exclue">0</b><span>exclues</span></button>
+ </div>
+ <div class="recherche">
+  <input id="q" type="search" placeholder="🔎 Aller à une commune…" aria-label="Aller à une commune" autocomplete="off"
+   role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list">
+  <ul id="suggestions" role="listbox" hidden></ul>
+ </div>
+ <nav class="zones" aria-label="Voyager vers une zone">
+  <button type="button" data-z="" class="actif">🗺️ Tout</button>
+  <button type="button" data-z="Bretagne">⚓ Bretagne</button>
+  <button type="button" data-z="Vendée">🌊 Vendée</button>
+  <button type="button" data-z="Isère">🏔️ Isère</button>
+ </nav>
 </header>
-<main>
 
-<section class="bloc" id="partage" hidden>
- Critères chargés depuis un lien partagé. Vos modifications les enregistreront comme vos critères.
- <button type="button" id="revenir">Revenir à mes critères</button>
-</section>
-
-<section class="bloc criteres-bloc">
- <div class="titre-ligne">
-  <h2>Critères</h2>
+<aside class="panneau gauche" id="panneau-regles" aria-labelledby="titre-regles">
+ <div class="panneau-tete">
+  <h2 id="titre-regles">⚙️ Vos règles</h2>
+  <button type="button" class="fermer" data-fermer="panneau-regles" aria-label="Fermer le panneau des règles">✕</button>
+ </div>
+ <div class="panneau-corps">
+  <div id="partage" class="bandeau" hidden>
+   Règles chargées depuis un lien partagé. Les modifier les enregistre comme les vôtres.
+   <button type="button" id="revenir">Revenir à mes règles</button>
+  </div>
   <div class="actions">
-   <select id="preset" aria-label="Jeu de critères prédéfini"></select>
+   <select id="preset" aria-label="Jeu de règles prédéfini"></select>
    <button type="button" id="appliquer-preset">Charger</button>
-   <button type="button" id="copier-lien">🔗 Copier le lien</button>
+   <button type="button" id="copier-lien" title="Copier un lien qui contient vos règles">🔗 Partager</button>
+  </div>
+  <p class="aide"><b>Éliminatoire</b> : non tenu, la commune est exclue (zone limite : « à vérifier »).
+   <b>Bonus</b> : ne compte que dans le score, sur 100.</p>
+  <div id="criteres"></div>
+  <div class="ajout">
+   <select id="nouvel-indicateur" aria-label="Indicateur de la nouvelle règle"></select>
+   <button type="button" id="ajouter" class="primaire">＋ Ajouter</button>
   </div>
  </div>
- <p class="aide">Un critère <b>éliminatoire</b> exclut la commune s'il n'est pas tenu, et la marque « à vérifier » s'il est dans la zone limite.
-  Un critère <b>bonus</b> ne fait que modifier le score. Le score (0 à 100) combine tous les critères selon leur poids.</p>
- <div id="criteres"></div>
- <div class="ajout">
-  <select id="nouvel-indicateur" aria-label="Indicateur du nouveau critère"></select>
-  <button type="button" id="ajouter">+ Ajouter un critère</button>
+</aside>
+
+<aside class="panneau droite" id="panneau-classement" aria-labelledby="titre-classement">
+ <div class="panneau-tete">
+  <h2 id="titre-classement">🏆 Classement</h2>
+  <button type="button" class="fermer" data-fermer="panneau-classement" aria-label="Fermer le classement">✕</button>
  </div>
- <div class="stats" id="stats"></div>
-</section>
-
-<section class="bloc">
- <div class="filtres">
-  <div class="groupe" data-g="z"><small>Zone</small>
-   <button data-v="">Toutes</button><button data-v="Bretagne">Bretagne</button><button data-v="Vendée">Vendée</button><button data-v="Isère">Isère</button></div>
-  <div class="groupe" data-g="s"><small>Statut</small>
-   <button data-v="eligible">Éligibles</button><button data-v="limite">À vérifier</button><button data-v="ok">Éligibles + à vérifier</button><button data-v="exclue">Exclues</button><button data-v="">Toutes</button></div>
-  <div class="groupe" data-g="m"><small>Relief</small>
-   <button data-v="">Tout</button><button data-v="1">Montagne</button><button data-v="0">Hors montagne</button></div>
-  <div class="groupe" data-g="a"><small>Mes notes</small>
-   <button data-v="">Toutes</button><button data-v="1">❤️</button><button data-v="2">🔍</button><button data-v="3">😐</button><button data-v="4">❌</button><button data-v="avec">Commentées</button></div>
-  <input id="q" type="search" placeholder="Rechercher une commune…" aria-label="Rechercher une commune">
-  <select id="tri" aria-label="Trier">
-   <option value="sc">Tri : meilleur score</option><option value="prix">Tri : prix au m²</option>
-   <option value="pap">Tri : temps vers Paris</option><option value="n">Tri : nom</option><option value="pop">Tri : population</option></select>
-  <span id="nb"></span>
+ <div class="panneau-corps">
+  <div class="filtres">
+   <div class="groupe" data-g="m" role="group" aria-label="Relief">
+    <button data-v="">Tout relief</button><button data-v="1">🏔️ Montagne</button><button data-v="0">Plaine et côte</button></div>
+   <div class="groupe" data-g="a" role="group" aria-label="Mes badges">
+    <button data-v="">Tous</button><button data-v="1" title="Coups de cœur">❤️</button><button data-v="2" title="À creuser">🔍</button><button data-v="3" title="Bof">😐</button><button data-v="4" title="Non">❌</button><button data-v="avec" title="Avec commentaire">💬</button></div>
+   <select id="tri" aria-label="Trier">
+    <option value="sc">Meilleur score</option><option value="prix">Prix au m²</option>
+    <option value="pap">Temps vers Paris</option><option value="n">Nom</option><option value="pop">Population</option></select>
+  </div>
+  <p class="nb" id="nb"></p>
+  <ol id="liste" class="classement"><li class="chargement">Chargement des données…</li></ol>
+  <button type="button" id="plus" hidden>Afficher plus</button>
  </div>
-</section>
+</aside>
 
-<section class="cartes">
- <div class="bloc carte-geo"><h3>Bretagne et Vendée</h3><svg id="geo-ouest" viewBox="0 0 600 420" role="img" aria-label="Carte Bretagne et Vendée"></svg></div>
- <div class="bloc carte-geo"><h3>Isère</h3><svg id="geo-isere" viewBox="0 0 400 420" role="img" aria-label="Carte de l'Isère"></svg>
-  <div class="legende"><span><i class="pt" style="background:#15803d"></i>éligible</span><span><i class="pt" style="background:#d97706"></i>à vérifier</span><span><i class="pt" style="background:#ef4444"></i>exclue</span><span><i class="pt" style="background:#cbd5e1"></i>filtrée</span><span>❤️🔍 = vos notes</span></div></div>
-</section>
+<aside class="panneau droite fiche" id="fiche" hidden aria-labelledby="fiche-nom">
+ <div class="panneau-tete">
+  <button type="button" id="retour" class="retour" aria-label="Retour au classement">← Classement</button>
+  <button type="button" class="fermer" id="fermer-fiche" aria-label="Fermer la fiche">✕</button>
+ </div>
+ <div class="panneau-corps" id="fiche-corps"></div>
+</aside>
 
-<div id="liste"><p class="chargement">Chargement des données…</p></div>
-<button id="plus" hidden>Afficher plus</button>
+<nav class="dock" aria-label="Panneaux">
+ <button type="button" data-ouvrir="panneau-regles">⚙️<span>Règles</span></button>
+ <button type="button" data-ouvrir="panneau-classement">🏆<span>Classement</span></button>
+ <button type="button" id="ouvrir-collection">🎖️<span>Mes badges <b id="nb-badges">0</b></span></button>
+ <button type="button" id="ouvrir-aide">❔<span>Méthode</span></button>
+</nav>
 
-<section class="bloc avis-bloc">
- <h2>Mes notes</h2>
- <p class="aide">Vos notes et commentaires restent dans ce navigateur (rien n'est envoyé). Exportez-les pour les sauvegarder ou les passer sur un autre appareil.</p>
- <button type="button" id="exporter-avis">⬇ Exporter mes notes</button>
- <label class="bouton">⬆ Importer<input type="file" id="importer-avis" accept="application/json,.json" hidden></label>
- <span id="etat-avis" class="etat" aria-live="polite"></span>
-</section>
+<div class="legende" aria-hidden="true">
+ <span><i style="background:#facc15"></i>top</span><span><i style="background:#22c55e"></i>éligible</span>
+ <span><i style="background:#ea580c"></i>à vérifier</span><span><i style="background:#b91c1c"></i>exclue</span>
+ <span><i class="rond" style="background:#f472b6"></i>❤️</span><span><i class="rond" style="background:#38bdf8"></i>🔍</span>
+</div>
 
-<section class="bloc methode"><details><summary>Méthode, sources, limites et licences</summary><ul>
- <li><b>À lire d'abord</b> : tout est calculé à l'échelle de la commune, au point de la mairie. C'est une aide pour repérer où chercher, pas un avis sur un bien.</li>
- <li><b>Prix</b> : DVF (ventes notariées) 2022-2025, maisons seules ; médiane €/m². Lissé sur les communes voisines quand moins de 5 ventes. Un €/m² médian appliqué à une grande surface surestime souvent le prix.</li>
- <li><b>Accès</b> : temps de route OSRM sur les données OpenStreetMap, en circulation fluide (souvent 10 à 25 % trop optimistes). Gares : au moins un train direct par jour vers Paris dans les horaires SNCF (GTFS, déc. 2026-mai 2027). Aéroports : trafic toute l'année et ≥ 50 000 passagers (DGAC 2025). Îles sans pont : accès non calculé.</li>
- <li><b>Ski et soleil</b> : Isère uniquement. Montagne = zone loi Montagne (DGALN) et mairie ≥ 600 m. Stations OpenSkiMap / OpenStreetMap ; certaines petites stations ferment faute de neige. Soleil : horizon calculé sur le relief IGN RGE ALTI (grille 55 m), sans arbres, bâtiments ni nuages.</li>
- <li><b>Climat</b> : Météo-France, données mensuelles 2011-2025, interpolées avec correction d'altitude. Le modèle ignore la distance à la mer : prudence sur le littoral.</li>
- <li><b>Services et risques</b> : distances à vol d'oiseau aux équipements (Insee BPE 2025) ; fibre (Arcep, 2026 T2) ; accès aux médecins (APL Drees 2024) ; arrêtés de catastrophe naturelle (GASPAR), qui comptent des sinistres reconnus et non l'exposition d'un terrain : consulter Géorisques pour un bien précis.</li>
- <li><b>Sources et licences</b> : Licence Ouverte Etalab 2.0 pour DVF (DGFiP / Etalab), Météo-France, RGE ALTI (IGN), geo.api.gouv.fr, DGAC, DGALN, Insee, Arcep, Drees et la base GASPAR ;
-  ODbL pour les horaires SNCF (GTFS) et les données © contributeurs OpenStreetMap / OpenSkiMap (stations de ski, temps de route OSRM) ; domaine public pour OurAirports.</li>
- <li>Méthode détaillée et scripts : dossier <code>pipeline/</code> du dépôt (un README par thème).</li>
-</ul></details></section>
-</main>
+<div id="toasts" aria-live="polite"></div>
+
+<dialog id="collection" aria-labelledby="titre-collection">
+ <div class="dialog-tete"><h2 id="titre-collection">🎖️ Mes badges</h2><button type="button" class="fermer" data-fermer-dialog aria-label="Fermer">✕</button></div>
+ <p class="aide">Vos badges et commentaires restent dans ce navigateur : rien n'est envoyé. Exportez-les pour les sauvegarder ou les passer sur un autre appareil.</p>
+ <div id="collection-corps"></div>
+ <div class="actions">
+  <button type="button" id="exporter-avis">⬇ Exporter</button>
+  <label class="bouton">⬆ Importer<input type="file" id="importer-avis" accept="application/json,.json" hidden></label>
+  <span id="etat-avis" class="etat" aria-live="polite"></span>
+ </div>
+</dialog>
+
+<dialog id="aide" aria-labelledby="titre-aide">
+ <div class="dialog-tete"><h2 id="titre-aide">❔ Méthode, sources et limites</h2><button type="button" class="fermer" data-fermer-dialog aria-label="Fermer">✕</button></div>
+ <ul class="methode">
+  <li><b>Comment jouer</b> : réglez vos règles à gauche ; la carte et le classement se mettent à jour. Cliquez une commune pour voir sa fiche et lui donner un badge (❤️ coup de cœur, 🔍 à creuser, 😐 bof, ❌ non). Vos règles se partagent par lien.</li>
+  <li><b>À lire d'abord</b> : tout est calculé à l'échelle de la commune, au point de la mairie. C'est une aide pour repérer où chercher, pas un avis sur un bien.</li>
+  <li><b>Prix</b> : DVF (ventes notariées) 2022-2025, maisons seules ; médiane €/m². Lissé sur les communes voisines quand moins de 5 ventes. Un €/m² médian appliqué à une grande surface surestime souvent le prix.</li>
+  <li><b>Accès</b> : temps de route OSRM sur les données OpenStreetMap, en circulation fluide (souvent 10 à 25 % trop optimistes). Gares : au moins un train direct par jour vers Paris dans les horaires SNCF (GTFS, déc. 2026-mai 2027). Aéroports : trafic toute l'année et ≥ 50 000 passagers (DGAC 2025). Îles sans pont : accès non calculé.</li>
+  <li><b>Ski et soleil</b> : Isère uniquement. Montagne = zone loi Montagne (DGALN) et mairie ≥ 600 m. Stations OpenSkiMap / OpenStreetMap ; certaines petites stations ferment faute de neige. Soleil : horizon calculé sur le relief IGN RGE ALTI (grille 55 m), sans arbres, bâtiments ni nuages.</li>
+  <li><b>Climat</b> : Météo-France, données mensuelles 2011-2025, interpolées avec correction d'altitude. Le modèle ignore la distance à la mer : prudence sur le littoral.</li>
+  <li><b>Services et risques</b> : distances à vol d'oiseau aux équipements (Insee BPE 2025) ; fibre (Arcep, 2026 T2) ; accès aux médecins (APL Drees 2024) ; arrêtés de catastrophe naturelle (GASPAR), qui comptent des sinistres reconnus et non l'exposition d'un terrain : consulter Géorisques pour un bien précis.</li>
+  <li><b>Sources et licences</b> : Licence Ouverte Etalab 2.0 pour DVF (DGFiP / Etalab), Météo-France, RGE ALTI (IGN), geo.api.gouv.fr, DGAC, DGALN, Insee, Arcep, Drees et la base GASPAR ;
+   ODbL pour les horaires SNCF (GTFS) et les données © contributeurs OpenStreetMap / OpenSkiMap (stations de ski, temps de route OSRM) ; domaine public pour OurAirports.
+   Fond de carte : OpenFreeMap, © OpenMapTiles, © contributeurs OpenStreetMap. Bibliothèque de carte : MapLibre GL JS.</li>
+  <li><b>Vie privée</b> : aucune donnée personnelle n'est envoyée. Le fond de carte et la bibliothèque sont chargés depuis unpkg.com et tiles.openfreemap.org.</li>
+  <li>Méthode détaillée et scripts : dossier <code>pipeline/</code> du dépôt (un README par thème).</li>
+ </ul>
+</dialog>
 
 <template id="tpl-critere">
  <div class="critere">
   <div class="critere-tete">
    <span class="critere-nom"></span>
-   <span class="critere-regle"></span>
    <span class="critere-type"></span>
-   <span class="critere-compte"></span>
-   <button type="button" class="modifier" aria-expanded="false">Modifier</button>
-   <button type="button" class="supprimer" aria-label="Supprimer ce critère">✕</button>
+   <button type="button" class="modifier" aria-expanded="false" aria-label="Modifier la règle">✎</button>
+   <button type="button" class="supprimer" aria-label="Supprimer cette règle">✕</button>
+   <span class="critere-regle"></span>
+   <span class="critere-compte"><i class="barre-ok"></i><i class="barre-limite"></i><i class="barre-ko"></i></span>
   </div>
   <div class="critere-form" hidden>
    <label>Nom <input name="label" maxlength="80"></label>
