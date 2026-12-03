@@ -8,6 +8,10 @@ export const VUES = {
   "Vendée": [[-2.6, 46.25], [-0.5, 47.1]],
   "Isère": [[4.72, 44.68], [6.38, 45.9]],
 };
+// Écran étroit en portrait : tout montrer rendrait les communes minuscules (la largeur Bretagne-Isère limite le zoom).
+// « Tout » y cadre l'ouest (Bretagne et Vendée) ; l'Isère reste à un appui.
+const OUEST = [[-5.15, 46.25], [-0.5, 48.92]];
+const ETROIT = () => matchMedia("(max-width: 760px) and (orientation: portrait)").matches;
 
 const ST = ["feature-state", "st"];
 const PC = ["coalesce", ["feature-state", "pc"], 0];
@@ -103,7 +107,7 @@ export async function creerCarte({conteneur, contours, padding, surSurvol, surCl
       map.setFilter("communes-sel", ["==", ["get", "c"], code || ""]);
     },
     allerA(zone) {
-      map.fitBounds(VUES[zone] ?? VUES[""], {padding: pad(), duration: reduit ? 0 : 2200, essential: true});
+      map.fitBounds(VUES[zone] && zone ? VUES[zone] : ETROIT() ? OUEST : VUES[""], {padding: pad(), duration: reduit ? 0 : 2200, essential: true});
     },
     voler(d) {
       map.flyTo({center: [d.lon, d.lat], zoom: Math.max(map.getZoom(), 10.2), padding: pad(),

@@ -26,6 +26,7 @@ GROUPES = {
     "boulangerie": ("Boulangerie", {"B207"}),
     "medecin": ("Médecin généraliste", {"D265"}),
     "pharmacie": ("Pharmacie", {"D307"}),
+    "hopital": ("Hôpital ou clinique de soins de courte durée (médecine, chirurgie, obstétrique)", {"D101"}),
     "urgences": ("Service d'urgences", {"D106"}),
     "maternite": ("Maternité", {"D107"}),
     "ecole": ("École maternelle ou élémentaire", {"C107", "C108", "C109"}),

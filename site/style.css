@@ -250,6 +250,11 @@ span.s-eligible, small.s-eligible { color: #4ade80; } span.s-limite, small.s-lim
 .toast span { color: var(--doux); font-size: 12px; }
 .toast.sort { opacity: 0; transform: translateY(-10px); transition: .5s; }
 @keyframes toast { from { opacity: 0; transform: translateY(-16px) scale(.9); } }
+/* Mobile : les volets occupent le bas et le milieu, le toast passe sur le bandeau du haut. */
+@media (max-width: 760px) {
+  #toasts { top: max(8px, env(safe-area-inset-top)); width: calc(100vw - 24px); z-index: 60; }
+  .toast { max-width: 100%; text-align: center; }
+}
 
 /* ---------- Dialogues ---------- */
 dialog { border: 0; padding: 0; width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 48px); color: var(--texte);

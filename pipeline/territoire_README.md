@@ -16,6 +16,7 @@ proche (`<groupe>_km`, dans ou hors de la commune) et nombre dans la commune (`<
 | boulangerie | B207 |
 | medecin | D265 |
 | pharmacie | D307 |
+| hopital | D101 (soins de courte durée : médecine, chirurgie, obstétrique) |
 | urgences | D106 |
 | maternite | D107 |
 | ecole | C107, C108, C109 |

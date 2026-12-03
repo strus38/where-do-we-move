@@ -17,7 +17,7 @@ DATA = (sys.argv[1] if len(sys.argv) > 1 else None) or os.environ.get("ETUDE_DAT
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(
     os.path.dirname(os.path.dirname(HERE)), "site", "data", "communes.json")
 
-SERVICES = ("supermarche", "alimentation", "boulangerie", "medecin", "pharmacie", "urgences", "maternite",
+SERVICES = ("supermarche", "alimentation", "boulangerie", "medecin", "pharmacie", "hopital", "urgences", "maternite",
             "ecole", "college", "lycee", "poste", "gare", "piscine", "cinema")
 DEPS = ("22", "29", "35", "56", "85", "38", "44", "53", "50")
 RISQUES = ("ppri", "azi", "pprmt", "rq_inond", "rq_crue", "rq_crue_rapide", "rq_ruissellement", "rq_nappe",

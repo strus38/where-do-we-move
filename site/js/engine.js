@@ -54,6 +54,7 @@ export const METRICS = [
   {id: "apl", group: "Services", label: "Accès aux médecins généralistes (APL)", unit: "consult./an/hab.", op: "ge",
    fmt: v => `${num(v, 1)} consult./an/hab.`, desc: "Accessibilité potentielle localisée 2024 (Drees) : offre de médecins généralistes à proximité rapportée à la demande. Moins de 2,5 = zone sous-dotée."},
   {id: "s_pharmacie", group: "Services", label: "Pharmacie", unit: "km", op: "le", fmt: v => `${num(v, 1)} km`, desc: BPE},
+  {id: "s_hopital", group: "Services", label: "Hôpital ou clinique", unit: "km", op: "le", fmt: v => `${num(v, 1)} km`, desc: `Établissement de soins de courte durée (médecine, chirurgie, obstétrique), public ou privé. ${BPE}`},
   {id: "s_urgences", group: "Services", label: "Service d'urgences", unit: "km", op: "le", fmt: v => `${num(v, 1)} km`, desc: BPE},
   {id: "s_maternite", group: "Services", label: "Maternité", unit: "km", op: "le", fmt: v => `${num(v, 1)} km`, desc: BPE},
   {id: "s_ecole", group: "Services", label: "École maternelle ou élémentaire", unit: "km", op: "le", fmt: v => `${num(v, 1)} km`, desc: BPE},
