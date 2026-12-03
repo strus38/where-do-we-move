@@ -70,8 +70,21 @@ function criteresModifies() {
     history.replaceState(null, "", location.pathname + location.search);
     $("#partage").hidden = true;
   }
+  // Retour visible : le volet des règles cache souvent la liste et la carte. Un seul message par salve de
+  // modifications, comparé à l'état d'avant la première.
+  const premierDe = () => [...rangs].find(([, r]) => r === 1)?.[0];
+  retour ??= {avant: nbEligibles, premier: premierDe()};
   recalculer();
+  clearTimeout(retourMinuteur);
+  retourMinuteur = setTimeout(() => {
+    const {avant, premier} = retour, tete = premierDe();
+    retour = null;
+    toast("⚙️ Règles appliquées",
+      (avant === nbEligibles ? `${nombre(nbEligibles)} éligibles (inchangé)` : `${nombre(avant)} → ${nombre(nbEligibles)} éligibles`) +
+      (tete && tete !== premier ? ` · n° 1 : ${PAR_CODE.get(tete).n}` : ""));
+  }, 700);
 }
+let retour = null, retourMinuteur;
 
 // ---------- Éditeur de règles ----------
 function optionsIndicateurs(select, choisi) {
