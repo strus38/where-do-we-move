@@ -126,6 +126,8 @@ for dep in ("22", "29", "35", "38", "56", "85", "44", "53", "50", "26", "07", "4
     if not os.path.exists(chemin):  # actualisation automatique : contours téléchargés dans sources/geo/
         chemin = os.path.join(base_dir, "..", "sources", "geo", f"com_{dep}.geojson")
     for ft in json.load(open(chemin, encoding="utf-8"))["features"]:
+        if ft["properties"]["code"] not in alti:  # départements voisins : seulement les communes étudiées
+            continue
         g = ft["geometry"]
         parts = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
         rings = [ring for part in parts for ring in part]
