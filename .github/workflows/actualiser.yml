@@ -49,9 +49,25 @@ jobs:
           git push
           echo "change=true" >> "$GITHUB_OUTPUT"
 
-  publier:
+  # Archive puis publication dans deux jobs (voir pages.yml)
+  archiver:
     needs: actualiser
     if: needs.actualiser.outputs.change == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publier:
+    needs: archiver
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -63,12 +79,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
       - id: deployment
         uses: actions/deploy-pages@v4

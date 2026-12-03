@@ -19,9 +19,25 @@ jobs:
           node-version: 22
       - run: npm test
 
-  deploy:
+  # Archive du site dans un job à part : le job de publication démarre ensuite, quand GitHub a fini
+  # d'enregistrer l'archive (sinon « No artifacts named github-pages » de temps en temps), et peut être
+  # relancé seul sans créer une seconde archive.
+  build:
     if: github.event_name != 'pull_request'
     needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -33,10 +49,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
       - id: deployment
         uses: actions/deploy-pages@v4
