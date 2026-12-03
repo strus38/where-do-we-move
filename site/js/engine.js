@@ -147,7 +147,9 @@ export const METRICS = [
   {id: "pop", group: "Commune", label: "Population", unit: "hab.", op: "ge", fmt: v => `${num(v)} hab.`, desc: ""},
   {id: "alt", group: "Commune", label: "Altitude de la mairie", unit: "m", op: "le", fmt: v => `${num(v)} m`, desc: ""},
 ];
-export const METRIC = Object.fromEntries(METRICS.map(m => [m.id, m]));
+// Sans prototype : un nom venu d'un lien partagé (« constructor », « __proto__ ») ne doit rien trouver.
+export const METRIC = Object.assign(Object.create(null), Object.fromEntries(METRICS.map(m => [m.id, m])));
+const propre = (table, cle) => typeof cle === "string" && Object.hasOwn(table, cle);
 
 export const SCOPES = {all: "Toutes les communes", mountain: "Communes de montagne", lowland: "Hors montagne"};
 export const MISSING = {unknown: "compte comme « à vérifier »", ko: "élimine la commune", ignore: "critère ignoré"};
@@ -187,18 +189,18 @@ export function sanitizeCriteria(raw) {
   if (!Array.isArray(raw)) return [];
   const out = [];
   for (const x of raw.slice(0, 40)) {
-    if (!x || typeof x !== "object" || !METRIC[x.metric]) continue;
+    if (!x || typeof x !== "object" || !propre(METRIC, x.metric)) continue;
     const m = METRIC[x.metric];
     out.push(C({
-      label: String(x.label ?? m.label).slice(0, 80),
+      label: (typeof x.label === "string" ? x.label : m.label).slice(0, 80),
       metric: m.id,
       param: m.param ? Math.min(m.param.max, Math.max(m.param.min, numOrNull(x.param) ?? m.param.def)) : null,
       op: x.op === "ge" ? "ge" : "le",
       ideal: numOrNull(x.ideal), ok: numOrNull(x.ok) ?? 0, limit: numOrNull(x.limit),
-      scope: SCOPES[x.scope] ? x.scope : "all",
+      scope: propre(SCOPES, x.scope) ? x.scope : "all",
       required: x.required !== false,
       weight: Math.min(10, Math.max(0, numOrNull(x.weight) ?? 1)),
-      missing: MISSING[x.missing] ? x.missing : "unknown",
+      missing: propre(MISSING, x.missing) ? x.missing : "unknown",
     }));
   }
   return out;

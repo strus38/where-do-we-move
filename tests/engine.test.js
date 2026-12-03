@@ -92,6 +92,18 @@ test("lien partagé : aller-retour et entrées hostiles", () => {
   assert.equal(s[1].param, 1000);
 });
 
+test("lien partagé piégé : noms hérités d'Object refusés", () => {
+  const s = sanitizeCriteria([
+    {metric: "constructor", ok: 1}, {metric: "__proto__", ok: 1}, {metric: "toString", ok: 1},
+    {metric: "prix_m2", ok: 2000, scope: "constructor", missing: "toString", label: {a: 1}},
+  ]);
+  assert.equal(s.length, 1);
+  assert.equal(s[0].scope, "all");
+  assert.equal(s[0].missing, "unknown");
+  assert.equal(s[0].label, METRIC.prix_m2.label);
+  assert.equal(METRIC.constructor, undefined);
+});
+
 test("un seuil incohérent est ignoré", () => {
   const c = {op: "le", ideal: 450, ok: 400, limit: 300};
   assert.equal(level(c, 420), "ko");

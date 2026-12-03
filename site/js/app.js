@@ -33,7 +33,21 @@ let criteres = [];
 let depuisLien = false;
 let eval_ = {results: new Map(), stats: {}};
 let rangs = new Map(), nbEligibles = 0;
-let avis = lireJSON(CLE_AVIS, {});
+// Une note abîmée (stockage modifié à la main, ancienne version) ne doit pas empêcher la page de démarrer.
+function nettoyerAvis(src) {
+  const out = {};
+  if (!src || typeof src !== "object" || Array.isArray(src)) return out;
+  for (const [code, a] of Object.entries(src)) {
+    if (!/^[0-9][0-9AB][0-9]{3}$/.test(code) || !a || typeof a !== "object") continue;
+    const note = [1, 2, 3, 4].includes(a.note) ? a.note : null;
+    const commentaire = typeof a.commentaire === "string" ? a.commentaire.slice(0, 5000) : "";
+    if (note == null && !commentaire) continue;
+    out[code] = {note, commentaire, maj: typeof a.maj === "string" ? a.maj : new Date().toISOString(),
+                 nom: typeof a.nom === "string" ? a.nom.slice(0, 100) : ""};
+  }
+  return out;
+}
+let avis = nettoyerAvis(lireJSON(CLE_AVIS, {}));
 const filtre = {z: "", s: new Set(["eligible", "limite"]), m: "", a: ""};
 let montrees = PAGE, courant = [], ficheCode = null;
 let carte = null;
@@ -434,7 +448,7 @@ function dessinerFiche(d, neuve = false) {
     majCarte();
     majBadges();
     if (nouvelle) {
-      const nb = Object.values(avis).filter(x => x.note === nouvelle).length;
+      const nb = Object.entries(avis).filter(([c, x]) => x.note === nouvelle && PAR_CODE.has(c)).length;
       toast(`${BADGES[nouvelle][0]} ${BADGES[nouvelle][1]} : ${d.n}`, `${nb} commune${nb > 1 ? "s" : ""} dans cette collection`);
     }
   };
@@ -452,7 +466,7 @@ function dessinerFiche(d, neuve = false) {
 
 // ---------- Badges : collection, export / import ----------
 function majBadges() {
-  $("#nb-badges").textContent = Object.values(avis).filter(a => a.note === 1 || a.note === 2).length;
+  $("#nb-badges").textContent = Object.entries(avis).filter(([c, a]) => (a.note === 1 || a.note === 2) && PAR_CODE.has(c)).length;
   if ($("#collection").open) dessinerCollection();
 }
 
@@ -491,14 +505,10 @@ async function importerAvis(fichier) {
     const src = j && typeof j.avis === "object" ? j.avis : null;
     if (!src) throw new Error("format inconnu");
     let n = 0;
-    for (const [code, a] of Object.entries(src)) {
-      if (!PAR_CODE.has(code) || !a || typeof a !== "object") continue;
-      const note = [1, 2, 3, 4].includes(a.note) ? a.note : null;
-      const commentaire = typeof a.commentaire === "string" ? a.commentaire.slice(0, 5000) : "";
-      const maj = typeof a.maj === "string" ? a.maj : new Date().toISOString();
-      if (note == null && !commentaire) continue;
-      if (avis[code] && avis[code].maj > maj) continue;  // la note locale la plus récente gagne
-      avis[code] = {note, commentaire, maj, nom: PAR_CODE.get(code).n};
+    for (const [code, a] of Object.entries(nettoyerAvis(src))) {
+      if (!PAR_CODE.has(code)) continue;
+      if (avis[code] && avis[code].maj > a.maj) continue;  // la note locale la plus récente gagne
+      avis[code] = {...a, nom: PAR_CODE.get(code).n};
       n++;
     }
     ecrireJSON(CLE_AVIS, avis);
@@ -695,6 +705,22 @@ async function demarrer() {
   }
 }
 
+// Un lien partagé collé dans un onglet déjà ouvert ne recharge pas la page : on relit les règles.
+addEventListener("hashchange", () => {
+  const m = location.hash.match(/[#&]criteres=([\w-]+)/);
+  const c = m && decodeCriteria(m[1]);
+  if (!c || !DATA.length) return;
+  criteres = c;
+  depuisLien = true;
+  $("#partage").hidden = false;
+  dessinerCriteres(); recalculer();
+  toast("🔗 Règles partagées chargées", "Vos propres règles restent enregistrées.");
+});
+
 demarrer().catch(e => {
-  $("#liste").replaceChildren(el("li", {class: "chargement", text: "Impossible de charger les données (" + e.message + "). La page doit être servie par HTTP, pas ouverte comme fichier."}));
+  const fichier = location.protocol === "file:";
+  $("#liste").replaceChildren(el("li", {class: "chargement", text: fichier
+    ? "La page doit être servie par HTTP (par exemple python3 -m http.server), pas ouverte comme fichier."
+    : "Erreur au chargement (" + e.message + "). Rechargez la page ; si le problème vient d'un lien partagé, ouvrez le site sans la partie #criteres=…"}));
+  console.error(e);
 });
