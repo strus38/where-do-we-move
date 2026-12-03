@@ -47,8 +47,11 @@ export async function creerCarte({conteneur, contours, padding, surSurvol, surCl
   });
 
   const avant = map.getStyle().layers.find(l => l.type === "symbol")?.id;
-  map.addSource("communes", {type: "geojson", data: contours.communes, promoteId: "c"});
-  map.addSource("deps", {type: "geojson", data: contours.deps});
+  // maxzoom 10 : les contours sont arrondis à ~80 m, des tuiles plus fines n'apportent rien. Au-delà, MapLibre
+  // agrandit les tuiles du niveau 10 au lieu de tout redécouper (et de réappliquer l'état des 2 390 communes)
+  // à chaque niveau de zoom : le zoom reste fluide.
+  map.addSource("communes", {type: "geojson", data: contours.communes, promoteId: "c", maxzoom: 10});
+  map.addSource("deps", {type: "geojson", data: contours.deps, maxzoom: 10});
   map.addSource("avis", {type: "geojson", data: {type: "FeatureCollection", features: []}});
   map.addLayer({id: "communes-fond", type: "fill", source: "communes",
     paint: {"fill-color": COULEUR, "fill-opacity": OPACITE, "fill-opacity-transition": {duration: 400}}}, avant);
@@ -56,13 +59,16 @@ export async function creerCarte({conteneur, contours, padding, surSurvol, surCl
     paint: {"line-color": "#e2e8f0", "line-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0.05, 10, 0.25], "line-width": 0.5}}, avant);
   map.addLayer({id: "deps-trait", type: "line", source: "deps",
     paint: {"line-color": "#cbd5e1", "line-opacity": 0.55, "line-width": ["interpolate", ["linear"], ["zoom"], 6, 0.8, 10, 2]}}, avant);
+  // Survol (carte ou liste) : contour blanc, filtré sur les communes survolées. Sans filtre, la couche tracerait
+  // à chaque image le contour des 2 390 communes (même d'épaisseur nulle) : lourd sans carte graphique.
   map.addLayer({id: "communes-halo", type: "line", source: "communes",
-    paint: {
-      "line-color": ["case", ["boolean", ["feature-state", "sel"], false], "#fde68a", "#ffffff"],
-      "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 6, ["boolean", ["feature-state", "hov"], false], 2.5, 0],
-      "line-blur": ["case", ["boolean", ["feature-state", "sel"], false], 3, 0],
-      "line-opacity": 0.9,
-    }});
+    filter: ["in", ["get", "c"], ["literal", []]],
+    paint: {"line-color": "#ffffff", "line-opacity": 0.9, "line-width": 2.5}});
+  // Commune choisie : halo doré dans une couche à part, filtrée sur elle seule ; son épaisseur est une simple
+  // valeur, l'animer ne redessine pas les autres communes.
+  map.addLayer({id: "communes-glow", type: "line", source: "communes",
+    filter: ["==", ["get", "c"], ""],
+    paint: {"line-color": "#fde68a", "line-width": 6, "line-blur": 3, "line-opacity": 0.9}});
   map.addLayer({id: "communes-sel", type: "line", source: "communes",
     filter: ["==", ["get", "c"], ""],
     paint: {"line-color": "#fffbeb", "line-width": 2}});
@@ -71,7 +77,15 @@ export async function creerCarte({conteneur, contours, padding, surSurvol, surCl
       "circle-stroke-color": "#0b1020", "circle-stroke-width": 1.5}});
 
   let survol = null, selection = null;
-  const etat = (code, s) => code && map.setFeatureState({source: "communes", id: code}, s);
+  const survoles = new Set();
+  const etat = (code, s) => {
+    if (!code) return;
+    map.setFeatureState({source: "communes", id: code}, s);
+    if ("hov" in s && s.hov !== survoles.has(code)) {
+      if (s.hov) survoles.add(code); else survoles.delete(code);
+      map.setFilter("communes-halo", ["in", ["get", "c"], ["literal", [...survoles]]]);
+    }
+  };
   map.on("mousemove", "communes-fond", e => {
     const code = e.features[0]?.properties.c;
     if (code !== survol) { etat(survol, {hov: false}); survol = code; etat(survol, {hov: true}); }
@@ -130,11 +144,13 @@ export async function creerCarte({conteneur, contours, padding, surSurvol, surCl
 
   // Halo de la commune choisie qui « respire » (sauf si l'utilisateur préfère moins d'animations).
   let t0 = performance.now();
+  let derniere = 0;
   const respirer = t => {
-    if (selection && !reduit) {
+    // ~20 images/s suffisent pour une respiration lente ; rien tant qu'aucune commune n'est choisie
+    if (selection && t - derniere > 50) {
+      derniere = t;
       const k = (Math.sin((t - t0) / 450) + 1) / 2;
-      map.setPaintProperty("communes-halo", "line-width",
-        ["case", ["boolean", ["feature-state", "sel"], false], 4 + 6 * k, ["boolean", ["feature-state", "hov"], false], 2.5, 0]);
+      map.setPaintProperty("communes-glow", "line-width", 4 + 6 * k);
     }
     requestAnimationFrame(respirer);
   };
@@ -149,6 +165,7 @@ export async function creerCarte({conteneur, contours, padding, surSurvol, surCl
       selection = code;
       etat(selection, {sel: true});
       map.setFilter("communes-sel", ["==", ["get", "c"], code || ""]);
+      map.setFilter("communes-glow", ["==", ["get", "c"], code || ""]);
     },
     allerA(zone) {
       map.fitBounds(VUES[zone] && zone ? VUES[zone] : ETROIT() ? OUEST : VUES[""], {padding: pad(), duration: reduit ? 0 : 2200, essential: true});
