@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Exporte les indicateurs bruts par commune pour le site statique (site/data/communes.json).
+
+Le site applique lui-même les critères (modifiables par l'utilisateur) : ce fichier ne contient
+aucun verdict, seulement des mesures. Bibliothèque standard uniquement.
+
+Usage : python3 -I pipeline/scripts/export_site.py [dossier_données] [sortie.json]
+  dossier_données : par défaut pipeline/data (ou $ETUDE_DATA)
+  sortie          : par défaut site/data/communes.json
+"""
+import json, os, sys
+from datetime import date
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = (sys.argv[1] if len(sys.argv) > 1 else None) or os.environ.get("ETUDE_DATA") \
+    or os.path.join(os.path.dirname(HERE), "data")
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(
+    os.path.dirname(os.path.dirname(HERE)), "site", "data", "communes.json")
+
+SERVICES = ("supermarche", "alimentation", "boulangerie", "medecin", "pharmacie", "urgences", "maternite",
+            "ecole", "college", "lycee", "poste", "gare", "piscine", "cinema")
+DEPS = ("22", "29", "35", "56", "85", "38")
+ZONE = {"22": "Bretagne", "29": "Bretagne", "35": "Bretagne", "56": "Bretagne",
+        "85": "Vendée", "38": "Isère"}
+
+
+def charger(nom, cle="communes"):
+    p = os.path.join(DATA, nom)
+    if not os.path.exists(p):
+        print("absent :", nom, file=sys.stderr)
+        return {}, {}
+    j = json.load(open(p, encoding="utf-8"))
+    return (j.get(cle, {}) if cle else j), j
+
+
+def r(v, n=1):
+    return None if v is None else round(v, n)
+
+
+def main():
+    alti, _ = charger("base/alti.json", None)
+    pts = {}
+    for d in DEPS:
+        for x in json.load(open(os.path.join(DATA, f"base/geo/pts_{d}.json"), encoding="utf-8")):
+            pts[x["code"]] = x
+    acces, acces_j = charger("acces.json")
+    prix, _ = charger("prix.json")
+    climat, _ = charger("climat.json")
+    ski, ski_j = charger("ski.json")
+    relief, _ = charger("relief.json")
+    services, serv_j = charger("services.json")
+    terr, terr_j = charger("territoire.json")
+
+    lignes = []
+    for code, b in sorted(alti.items()):
+        n = pts.get(code, {})
+        a, p, c, s, rl = (acces.get(code) or {}, prix.get(code) or {}, climat.get(code) or {},
+                          ski.get(code) or {}, relief.get(code) or {})
+        flags = a.get("flags") or []
+        ile = any(f.startswith("ile_sans_pont") for f in flags)
+        notes = [f for f in flags if not f.startswith("ile_sans_pont")]
+        if ile:
+            notes.append("Île sans pont : temps de route non fiables (ferry), accès non calculé.")
+        if p.get("lisse"):
+            notes.append(f"Prix lissé sur les communes voisines ({p.get('n_ventes', 0)} vente(s) propre(s)).")
+
+        st3, st_all, st10, st_h = (s.get("station_" + k) or {} for k in ("3", "tout", "10", "haut"))
+        sv, t = services.get(code) or {}, terr.get(code) or {}
+
+        l = {
+            "c": code, "n": n.get("nom", code), "d": code[:2], "z": ZONE[code[:2]],
+            "pop": n.get("population"), "alt": b["alt"], "lon": b["lon"], "lat": b["lat"],
+            "m": 1 if s.get("montagne") else 0, "zm": 1 if s.get("zone_montagne") else 0, "ile": 1 if ile else 0,
+            # Prix (DVF 2022-2025)
+            "prix_m2": p.get("prix_m2_retenu"), "prix_lisse": 1 if p.get("lisse") else 0,
+            "ventes": p.get("n_ventes"), "ventes_cible": p.get("n_cible"), "ventes_ideal": p.get("n_ideal"),
+            "prix_m2_2025": p.get("prix_m2_dernier_an"), "tendance": p.get("tendance_pct"),
+            "surf_med": p.get("surface_mediane"), "terrain_med": p.get("terrain_median"),
+            # Accès (OSRM ; gares : horaires SNCF GTFS ; aéroports : DGAC)
+            "acces_min": None if ile else a.get("acces_1h_min"),
+            "gare": a.get("gare_tgv_proche"), "gare_min": None if ile else a.get("gare_tgv_min"),
+            "gare_trains": a.get("gare_tgv_trains_jour"),
+            "gare_freq": a.get("gare_frequente"), "gare_freq_min": None if ile else a.get("gare_frequente_min"),
+            "aero": a.get("aeroport_qualifiant"), "aero_min": None if ile else a.get("aeroport_qualifiant_min"),
+            "pap": None if ile else a.get("porte_a_porte_paris_min"), "pap_gare": a.get("porte_a_porte_gare"),
+            # Ski (Isère)
+            "ski_min": r(st3.get("minutes")), "ski_nom": st3.get("nom"),
+            "ski_remontees": st3.get("remontees"), "ski_km": st3.get("km_pistes"),
+            "ski_min_all": r(st_all.get("minutes")), "ski_nom_all": st_all.get("nom"),
+            "ski_min_10": r(st10.get("minutes")), "ski_nom_10": st10.get("nom"),
+            "ski_min_haut": r(st_h.get("minutes")), "ski_nom_haut": st_h.get("nom"),
+            "ski_alt_haut": st_h.get("alt_max"),
+            # Soleil direct limité par le relief (Isère)
+            "sol_moy": r(rl.get("ete_moyen_h")), "sol_min": r(rl.get("ete_min_h")),
+            "sol_pts_moy": r(rl.get("median_points_ete_moyen_h")), "sol_21juin": r(rl.get("soleil_21juin_h")),
+            # Climat (Météo-France 2011-2025)
+            "j25": r(c.get("jours_25_an")), "j30": r(c.get("jours_30_an")),
+            "tx_ja": r(c.get("tx_juil_aout")), "tm_ja": r(c.get("tm_juil_aout")),
+            "saison": r(c.get("saison_piscine_mois_continu"), 2), "ens_ete": r(c.get("soleil_ete_h_par_jour")),
+            # Territoire (Arcep, CatNat, Drees)
+            "fibre": t.get("fibre_pct"), "apl": t.get("apl_mg"),
+            "catnat": t.get("catnat_total"), "catnat_inond": t.get("catnat_inond"),
+            "catnat_inond_rec": t.get("catnat_inond_recent"), "catnat_terrain": t.get("catnat_terrain"),
+        }
+        # Services (Insee BPE 2025) : distance à vol d'oiseau, km
+        for g in SERVICES:
+            l["s_" + g] = sv.get(g + "_km")
+        if notes:
+            l["notes"] = notes
+        lignes.append({k: v for k, v in l.items() if v is not None})
+
+    meta = {
+        "genere": date.today().isoformat(),
+        "communes": len(lignes),
+        "gares": acces_j.get("gares"),
+        "aeroports": acces_j.get("aeroports"),
+        "catnat_recent_depuis": terr_j.get("meta", {}).get("catnat_recent_depuis"),
+        "sources": ("DVF (DGFiP/Etalab), Météo-France, IGN RGE ALTI, geo.api.gouv.fr, SNCF (GTFS), DGAC, OurAirports, "
+                    "OpenStreetMap / OpenSkiMap / OSRM, DGALN (loi Montagne), Insee BPE 2025, Arcep, "
+                    "CatNat (GASPAR), Drees (APL)"),
+    }
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump({"meta": meta, "communes": lignes}, f, ensure_ascii=False, separators=(",", ":"))
+    print(OUT, len(lignes), "communes,", os.path.getsize(OUT) // 1024, "Ko")
+
+
+if __name__ == "__main__":
+    main()

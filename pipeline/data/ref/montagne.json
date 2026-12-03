@@ -1,0 +1,890 @@
+{
+ "meta": {
+  "source": "DGALN, Communes de la loi Montagne au COG 2022 (data.gouv.fr), Licence Ouverte 2.0",
+  "url": "https://static.data.gouv.fr/resources/communes-de-la-loi-montagne-au-code-officiel-geographique-cog-2020-2022/20220323-152301/dgaln-icapp-sidauh-opendata-loi-montagne-1985-cog-2022.xlsx",
+  "genere": "2026-12-03",
+  "codes_absents_du_cog_etudie": []
+ },
+ "communes": {
+  "38002": {
+   "nom": "Adrets",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38005": {
+   "nom": "Allemond",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38006": {
+   "nom": "Allevard",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38008": {
+   "nom": "Ambel",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38020": {
+   "nom": "Auris",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38023": {
+   "nom": "Avignonet",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38031": {
+   "nom": "Beaufin",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38036": {
+   "nom": "Beauvoir-en-Royans",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38040": {
+   "nom": "Besse",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38043": {
+   "nom": "Bilieu",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38045": {
+   "nom": "Biviers",
+   "texte": "arrêté du 28 avril 1976-arrêté du 29 janvier 1982"
+  },
+  "38052": {
+   "nom": "Bourg-d'Oisans",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38060": {
+   "nom": "Brion",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38061": {
+   "nom": "Buisse",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38070": {
+   "nom": "Champ-près-Froges",
+   "texte": "arrêté du 20 février 1974-arrêté du 28 avril 1976-arrêté du 29 janvier 1982"
+  },
+  "38073": {
+   "nom": "Chantepérier",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38075": {
+   "nom": "Chapareillan",
+   "texte": "arrêté du 20 février 1974-arrêté du 26 avril 1976"
+  },
+  "38078": {
+   "nom": "Chapelle-du-Bard",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38082": {
+   "nom": "Charavines",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38086": {
+   "nom": "Chasselay",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38090": {
+   "nom": "Château-Bernard",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38092": {
+   "nom": "Châtelus",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38100": {
+   "nom": "Cheylas",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38103": {
+   "nom": "Chichilianne",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38105": {
+   "nom": "Chirens",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38106": {
+   "nom": "Cholonge",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38108": {
+   "nom": "Choranche",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38111": {
+   "nom": "Claix",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38112": {
+   "nom": "Clavans-en-Haut-Oisans",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38113": {
+   "nom": "Clelles",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38115": {
+   "nom": "Saint-Martin-de-la-Cluze",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38116": {
+   "nom": "Cognet",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38117": {
+   "nom": "Cognin-les-Gorges",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38120": {
+   "nom": "Combe-de-Lancey",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38126": {
+   "nom": "Corenc",
+   "texte": "arrêté du 20 février 1974-arrêté du 26 avril 1976"
+  },
+  "38127": {
+   "nom": "Cornillon-en-Trièves",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38128": {
+   "nom": "Corps",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38129": {
+   "nom": "Corrençon-en-Vercors",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38132": {
+   "nom": "Côtes-de-Corps",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38133": {
+   "nom": "Coublevie",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38137": {
+   "nom": "Cras",
+   "texte": "arrêté du 28 avril 1976-arrêté du 29 janvier 1982"
+  },
+  "38150": {
+   "nom": "Domène",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38153": {
+   "nom": "Engins",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38154": {
+   "nom": "Entraigues",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38155": {
+   "nom": "Entre-deux-Guiers",
+   "texte": "arrêté du 20 février 1974-arrêté du 26 avril 1976"
+  },
+  "38163": {
+   "nom": "Haut-Bréda",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38171": {
+   "nom": "Forteresse",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38173": {
+   "nom": "Freney-d'Oisans",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38175": {
+   "nom": "Froges",
+   "texte": "arrêté du 20 février 1974-arrêté du 26 avril 1976"
+  },
+  "38177": {
+   "nom": "Garde",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38181": {
+   "nom": "Goncelin",
+   "texte": "arrêté du 20 février 1974-arrêté du 26 avril 1976"
+  },
+  "38186": {
+   "nom": "Gresse-en-Vercors",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38187": {
+   "nom": "Gua",
+   "texte": "arrêté du 20 février 1974-arrêté du 26 avril 1976"
+  },
+  "38188": {
+   "nom": "Herbeys",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38191": {
+   "nom": "Huez",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38192": {
+   "nom": "Hurtières",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38195": {
+   "nom": "Izeron",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38203": {
+   "nom": "Laffrey",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38204": {
+   "nom": "Lalley",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38205": {
+   "nom": "Lans-en-Vercors",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38206": {
+   "nom": "Laval-en-Belledonne",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38207": {
+   "nom": "Lavaldens",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38208": {
+   "nom": "Lavars",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38212": {
+   "nom": "Livet-et-Gavet",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38216": {
+   "nom": "Malleval-en-Vercors",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38217": {
+   "nom": "Marcieu",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38222": {
+   "nom": "Massieu",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38224": {
+   "nom": "Mayres-Savel",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38225": {
+   "nom": "Autrans-Méaudre en Vercors",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38226": {
+   "nom": "Mens",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38228": {
+   "nom": "Merlas",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38235": {
+   "nom": "Miribel-Lanchâtre",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38236": {
+   "nom": "Miribel-les-Échelles",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38237": {
+   "nom": "Mizoën",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38241": {
+   "nom": "Monestier-d'Ambel",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38242": {
+   "nom": "Monestier-de-Clermont",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38243": {
+   "nom": "Monestier-du-Percy",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38248": {
+   "nom": "Montaud",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38252": {
+   "nom": "Montchaboud",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38253": {
+   "nom": "Deux Alpes",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38254": {
+   "nom": "Monteynard",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38256": {
+   "nom": "Montferrat",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38258": {
+   "nom": "Mont-Saint-Martin",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38263": {
+   "nom": "Morette",
+   "texte": "arrêté du 28 avril 1976-arrêté du 29 janvier 1982"
+  },
+  "38264": {
+   "nom": "Morte",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38265": {
+   "nom": "Motte-d'Aveillans",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38266": {
+   "nom": "Motte-Saint-Martin",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38268": {
+   "nom": "Moutaret",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38269": {
+   "nom": "Mure",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38271": {
+   "nom": "Murianette",
+   "texte": "arrêté du 28 avril 1976-arrêté du 29 janvier 1982"
+  },
+  "38272": {
+   "nom": "Murinais",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38273": {
+   "nom": "Nantes-en-Ratier",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38275": {
+   "nom": "Serre-Nerpol",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38277": {
+   "nom": "Notre-Dame-de-Commiers",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38278": {
+   "nom": "Notre-Dame-de-l'Osier",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38279": {
+   "nom": "Notre-Dame-de-Mésage",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38280": {
+   "nom": "Notre-Dame-de-Vaulx",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38281": {
+   "nom": "Noyarey",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38283": {
+   "nom": "Oris-en-Rattier",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38285": {
+   "nom": "Ornon",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38286": {
+   "nom": "Oulles",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38289": {
+   "nom": "Oz",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38299": {
+   "nom": "Pellafol",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38301": {
+   "nom": "Percy",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38304": {
+   "nom": "Pierre-Châtel",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38308": {
+   "nom": "Plan",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38313": {
+   "nom": "Ponsonnas",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38314": {
+   "nom": "Pontcharra",
+   "texte": "arrêté du 28 avril 1976-arrêté du 29 janvier 1982"
+  },
+  "38319": {
+   "nom": "Pont-en-Royans",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38321": {
+   "nom": "Prébois",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38322": {
+   "nom": "Presles",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38325": {
+   "nom": "Proveysieux",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38326": {
+   "nom": "Prunières",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38328": {
+   "nom": "Quaix-en-Chartreuse",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38329": {
+   "nom": "Quet-en-Beaumont",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38330": {
+   "nom": "Quincieu",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38333": {
+   "nom": "Rencurel",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38334": {
+   "nom": "Revel",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38338": {
+   "nom": "Rivière",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38342": {
+   "nom": "Roissard",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38345": {
+   "nom": "Rovon",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38350": {
+   "nom": "Sainte-Agnès",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38355": {
+   "nom": "Saint-Andéol",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38356": {
+   "nom": "Saint-André-en-Royans",
+   "texte": "arrêté du 28 avril 1976-arrêté du 29 janvier 1982"
+  },
+  "38361": {
+   "nom": "Saint-Arey",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38362": {
+   "nom": "Saint-Aupre",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38364": {
+   "nom": "Saint-Barthélemy-de-Séchilienne",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38366": {
+   "nom": "Saint-Baudille-et-Pipet",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38372": {
+   "nom": "Saint-Bueil",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38375": {
+   "nom": "Saint-Christophe-en-Oisans",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38376": {
+   "nom": "Saint-Christophe-sur-Guiers",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38383": {
+   "nom": "Saint-Étienne-de-Crossey",
+   "texte": "arrêté du 28 avril 1976-arrêté du 29 janvier 1982"
+  },
+  "38386": {
+   "nom": "Saint-Geoire-en-Valdaine",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38387": {
+   "nom": "Saint-Geoirs",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38388": {
+   "nom": "Saint-Georges-de-Commiers",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38390": {
+   "nom": "Saint-Gervais",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38391": {
+   "nom": "Saint-Guillaume",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38395": {
+   "nom": "Plateau-des-Petites-Roches",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38396": {
+   "nom": "Saint-Honoré",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38397": {
+   "nom": "Saint-Ismier",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38402": {
+   "nom": "Saint-Jean-de-Vaulx",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38403": {
+   "nom": "Saint-Jean-d'Hérans",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38404": {
+   "nom": "Saint-Jean-le-Vieux",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38405": {
+   "nom": "Saint-Joseph-de-Rivière",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38407": {
+   "nom": "Sure en Chartreuse",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38412": {
+   "nom": "Saint-Laurent-du-Pont",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38413": {
+   "nom": "Saint-Laurent-en-Beaumont",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38414": {
+   "nom": "Sainte-Luce",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38418": {
+   "nom": "Sainte-Marie-du-Mont",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38419": {
+   "nom": "Saint-Martin-de-Clelles",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38420": {
+   "nom": "Saint-Martin-de-Vaulserre",
+   "texte": "arrêté du 29 janvier 1982"
+  },
+  "38421": {
+   "nom": "Saint-Martin-d'Hères",
+   "texte": "arrêté du 28 avril 1976-arrêté du 29 janvier 1982"
+  },
+  "38422": {
+   "nom": "Saint-Martin-d'Uriage",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38423": {
+   "nom": "Saint-Martin-le-Vinoux",
+   "texte": "arrêté du 20 février 1974-arrêté du 29 janvier 1982"
+  },
+  "38424": {
+   "nom": "Saint-Maurice-en-Trièves",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38426": {
+   "nom": "Saint-Maximin",
+   "texte": "arrêté du 28 avril 1976-arrêté du 29 janvier 1982"
+  },
+  "38427": {
+   "nom": "Saint-Michel-de-Saint-Geoirs",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38428": {
+   "nom": "Saint-Michel-en-Beaumont",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38429": {
+   "nom": "Saint-Michel-les-Portes",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38430": {
+   "nom": "Saint-Mury-Monteymond",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38432": {
+   "nom": "Saint-Nicolas-de-Macherin",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38433": {
+   "nom": "Saint-Nizier-du-Moucherotte",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38437": {
+   "nom": "Saint-Paul-d'Izeaux",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38438": {
+   "nom": "Saint-Paul-lès-Monestier",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38439": {
+   "nom": "Crêts en Belledonne",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38442": {
+   "nom": "Saint-Pierre-de-Chartreuse",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38443": {
+   "nom": "Saint-Pierre-de-Chérennes",
+   "texte": "arrêté du 20 février 1974-arrêté du 28 avril 1976-arrêté du 29 janvier 1982"
+  },
+  "38444": {
+   "nom": "Saint-Pierre-de-Méaroz",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38445": {
+   "nom": "Saint-Pierre-de-Mésage",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38446": {
+   "nom": "Saint-Pierre-d'Entremont",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38453": {
+   "nom": "Saint-Romans",
+   "texte": "arrêté du 28 avril 1976-arrêté du 29 janvier 1982"
+  },
+  "38456": {
+   "nom": "Châtel-en-Trièves",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38460": {
+   "nom": "Saint-Sulpice-des-Rivoires",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38462": {
+   "nom": "Saint-Théoffrey",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38463": {
+   "nom": "Saint-Vérand",
+   "texte": "arrêté du 29 janvier 1982"
+  },
+  "38469": {
+   "nom": "Salette-Fallavaux",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38470": {
+   "nom": "Salle-en-Beaumont",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38471": {
+   "nom": "Sappey-en-Chartreuse",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38472": {
+   "nom": "Sarcenas",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38474": {
+   "nom": "Sassenage",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38478": {
+   "nom": "Séchilienne",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38485": {
+   "nom": "Seyssinet-Pariset",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38489": {
+   "nom": "Siévoz",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38492": {
+   "nom": "Sinard",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38497": {
+   "nom": "Sousville",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38499": {
+   "nom": "Susville",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38501": {
+   "nom": "Tencin",
+   "texte": "arrêté du 28 avril 1976-arrêté du 29 janvier 1982"
+  },
+  "38503": {
+   "nom": "Terrasse",
+   "texte": "arrêté du 29 janvier 1982"
+  },
+  "38504": {
+   "nom": "Theys",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38511": {
+   "nom": "Touvet",
+   "texte": "arrêté du 29 janvier 1982"
+  },
+  "38513": {
+   "nom": "Treffort",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38514": {
+   "nom": "Tréminis",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38516": {
+   "nom": "Tronche",
+   "texte": "arrêté du 20 février 1974-arrêté du 26 avril 1976"
+  },
+  "38517": {
+   "nom": "Tullins",
+   "texte": "arrêté du 28 avril 1976-arrêté du 29 janvier 1982"
+  },
+  "38518": {
+   "nom": "Valbonnais",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38521": {
+   "nom": "Valette",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38522": {
+   "nom": "Valjouffrey",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38523": {
+   "nom": "Varacieux",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38524": {
+   "nom": "Varces-Allières-et-Risset",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38526": {
+   "nom": "Vatilieu",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38527": {
+   "nom": "Vaujany",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38528": {
+   "nom": "Vaulnaveys-le-Bas",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38529": {
+   "nom": "Vaulnaveys-le-Haut",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38531": {
+   "nom": "Velanne",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38533": {
+   "nom": "Venon",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38538": {
+   "nom": "Versoud",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38540": {
+   "nom": "Veurey-Voroize",
+   "texte": "arrêté du 20 février 1974-arrêté du 26 avril 1976"
+  },
+  "38545": {
+   "nom": "Vif",
+   "texte": "arrêté du 28 avril 1976-arrêté du 29 janvier 1982"
+  },
+  "38547": {
+   "nom": "Villard-Bonnot",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38548": {
+   "nom": "Villard-de-Lans",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38549": {
+   "nom": "Villard-Notre-Dame",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38550": {
+   "nom": "Villard-Reculas",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38551": {
+   "nom": "Villard-Reymond",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38552": {
+   "nom": "Villard-Saint-Christophe",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "38559": {
+   "nom": "Vinay",
+   "texte": "arrêté du 29 janvier 1982"
+  },
+  "38562": {
+   "nom": "Vizille",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38563": {
+   "nom": "Voiron",
+   "texte": "arrêté du 28 avril 1976-arrêté du 29 janvier 1982"
+  },
+  "38564": {
+   "nom": "Voissant",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "38565": {
+   "nom": "Voreppe",
+   "texte": "arrêté du 28 avril 1976-arrêté du 29 janvier 1982"
+  },
+  "38567": {
+   "nom": "Chamrousse",
+   "texte": "arrêté du 20 février 1974"
+  }
+ }
+}

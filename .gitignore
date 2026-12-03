@@ -1,0 +1,14 @@
+# Copie de travail de la version d'origine (contient des chemins et réglages personnels) : jamais publiée
+_original/
+
+# Données brutes et caches du pipeline : volumineux et retéléchargeables
+pipeline/data/base/raw/
+pipeline/data/base/geo/*.geojson
+pipeline/data/dvf_raw/
+pipeline/data/relief_cache/
+pipeline/data/osrm_cache/
+pipeline/data/osrm_cache_ski/
+pipeline/data/raw_ski/
+__pycache__/
+node_modules/
+pipeline/data/sources/

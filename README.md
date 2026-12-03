@@ -1,0 +1,102 @@
+# Où chercher une maison ? Communes et critères personnalisables
+
+Application web statique qui classe **1 967 communes** (Bretagne : 22, 29, 35, 56 ; Vendée : 85 ; Isère : 38)
+selon des critères que chacun peut ajouter, supprimer et régler : prix des maisons, accès à Paris,
+services (commerces, médecins, écoles…), fibre, risques naturels, climat, ski et soleil d'été en montagne.
+Toutes les données viennent de sources publiques citées ci-dessous.
+
+- Tout se passe dans le navigateur : critères et notes (❤️ / 🔍 / 😐 / ❌ + commentaire) sont gardés
+  dans le `localStorage`. Rien n'est envoyé à un serveur.
+- Un jeu de critères se partage par lien (`#criteres=…` dans l'adresse).
+- Les notes s'exportent et s'importent en JSON (sauvegarde, changement d'appareil).
+
+## Organisation
+
+| Dossier | Contenu |
+|---|---|
+| `site/` | Le site publié sur GitHub Pages : `index.html`, `style.css`, `js/engine.js` (moteur de critères, sans DOM), `js/app.js` (interface), `data/communes.json` (indicateurs bruts par commune) |
+| `pipeline/` | Calcul des indicateurs (Python) : `scripts/`, résultats intermédiaires dans `data/`, un `*_README.md` par thème (méthode, validation, limites) |
+| `tests/` | Tests du moteur (`node --test`), lancés par la CI avant chaque publication |
+| `.github/workflows/pages.yml` | Tests puis publication de `site/` sur GitHub Pages |
+
+## Lancer en local
+
+```sh
+python3 -m http.server 8000 --directory site   # puis http://localhost:8000
+npm test                                        # tests du moteur (Node ≥ 20, aucune dépendance)
+```
+
+La page doit être servie en HTTP (elle charge `data/communes.json`) : l'ouvrir comme fichier ne marche pas.
+
+## Publier sur GitHub Pages
+
+1. Pousser le dépôt sur GitHub (branche `main`).
+2. *Settings → Pages → Build and deployment → Source* : **GitHub Actions**.
+3. Chaque push sur `main` lance les tests puis publie `site/`.
+
+## Critères
+
+Un critère = un indicateur, un sens (plus bas ou plus haut = mieux) et jusqu'à trois seuils :
+
+- **idéal** (facultatif), **ok**, **à vérifier jusqu'à** (facultatif) ; au-delà, le critère n'est pas tenu ;
+- **éliminatoire** (non tenu → commune exclue ; zone « à vérifier » → commune à vérifier) ou **bonus** (score seulement) ;
+- **portée** : toutes les communes, montagne seulement, hors montagne seulement ;
+- **poids** dans le score (0 à 100), et conduite à tenir **sans donnée** (à vérifier, éliminer, ignorer).
+
+Les indicateurs disponibles sont listés dans `site/js/engine.js` (`METRICS`). Pour en ajouter un :
+le calculer dans le pipeline, l'ajouter dans `pipeline/scripts/export_site.py`, puis le déclarer dans `METRICS`.
+
+Le jeu « Étude d'origine » reprend les règles de l'étude initiale. Ses résultats diffèrent pour 59 communes,
+toutes en Isère, parce que les données de montagne et de ski sont désormais sourcées : les communes de montagne
+sont celles de la zone loi Montagne avec une mairie à 600 m ou plus (les vallées basses comme Allevard passent
+« hors montagne »), et les stations viennent d'OpenSkiMap / OpenStreetMap (critère : au moins 3 remontées).
+
+## Régénérer les données
+
+Les fichiers sources (plusieurs centaines de Mo) ne sont pas versionnés : les télécharger dans
+`pipeline/data/sources/` aux adresses données dans chaque `pipeline/*_README.md`. Puis, dans l'ordre :
+
+```sh
+# 1. Références
+python3 -I pipeline/scripts/ref_gares.py       # gares avec trains directs pour Paris (SNCF GTFS)
+python3 -I pipeline/scripts/ref_aeroports.py   # aéroports à vols réguliers (DGAC)
+python3 -I pipeline/scripts/ref_ski.py         # domaines skiables (OpenSkiMap / OSM)
+python3 -I pipeline/scripts/ref_montagne.py    # zone loi Montagne (DGALN)
+# 2. Temps de route (serveur public OSRM, réponses en cache)
+python3 -I pipeline/scripts/acces_paris.py
+python3 -I pipeline/scripts/ski_access.py
+# 3. Indicateurs
+python3 -I pipeline/scripts/ind_services.py    # Insee BPE
+python3 -I pipeline/scripts/ind_territoire.py  # Arcep, CatNat, Drees
+# 4. Export pour le site
+python3 -I pipeline/scripts/export_site.py     # pipeline/data/*.json -> site/data/communes.json
+```
+
+Prix (DVF), climat (Météo-France) et relief (IGN) ont leurs propres scripts, décrits dans
+`prix_README.md`, `climat_README.md` et `relief_README.md`. Le dossier de données se règle avec la
+variable `ETUDE_DATA` (par défaut `pipeline/data`).
+
+Limites connues du pipeline :
+- `base/alti.json`, `base/geo/pts_*.json`, `base/stations.json` et `base/regions.json` sont fournis tels quels :
+  le script qui les a produits n'est pas dans ce dépôt.
+- Les temps de route OSRM sont en circulation fluide, sans neige : souvent 10 à 25 % trop optimistes.
+- Les distances aux services sont à vol d'oiseau.
+
+## Sources et licences des données
+
+Licence Ouverte Etalab 2.0 :
+- DVF (DGFiP / Etalab) — prix des maisons ;
+- Météo-France, données climatologiques — climat ;
+- IGN RGE ALTI, geo.api.gouv.fr — relief, découpage et population des communes ;
+- DGAC, trafic aérien commercial (série ASP_APT, bulletin 2025) — aéroports ;
+- DGALN, communes de la loi Montagne (COG 2022) — zone de montagne ;
+- Insee, Base permanente des équipements 2025 — services ;
+- Arcep, déploiements fibre par commune (2026 T2) — fibre ;
+- Arrêtés de catastrophe naturelle par commune (GASPAR) — risques ;
+- Drees, Accessibilité potentielle localisée aux médecins généralistes (2024) — santé.
+
+ODbL :
+- SNCF Voyageurs, horaires SNCF (GTFS) — gares et temps de train vers Paris ;
+- © contributeurs OpenStreetMap, OpenSkiMap — stations de ski ; temps de route calculés avec OSRM.
+
+Domaine public : OurAirports — coordonnées des aéroports.

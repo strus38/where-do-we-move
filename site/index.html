@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Où chercher une maison ? Communes et critères</title>
+<meta name="description" content="Classez 1 967 communes de Bretagne, Vendée et Isère selon vos propres critères : prix, accès à Paris, services, fibre, risques, climat, ski, soleil.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header>
+ <h1>🏡 Où chercher une maison ?</h1>
+ <div class="meta">Bretagne, Vendée, Isère · <span id="nb-total">…</span> communes · vos critères, vos notes (gardées dans ce navigateur)</div>
+</header>
+<main>
+
+<section class="bloc" id="partage" hidden>
+ Critères chargés depuis un lien partagé. Vos modifications les enregistreront comme vos critères.
+ <button type="button" id="revenir">Revenir à mes critères</button>
+</section>
+
+<section class="bloc criteres-bloc">
+ <div class="titre-ligne">
+  <h2>Critères</h2>
+  <div class="actions">
+   <select id="preset" aria-label="Jeu de critères prédéfini"></select>
+   <button type="button" id="appliquer-preset">Charger</button>
+   <button type="button" id="copier-lien">🔗 Copier le lien</button>
+  </div>
+ </div>
+ <p class="aide">Un critère <b>éliminatoire</b> exclut la commune s'il n'est pas tenu, et la marque « à vérifier » s'il est dans la zone limite.
+  Un critère <b>bonus</b> ne fait que modifier le score. Le score (0 à 100) combine tous les critères selon leur poids.</p>
+ <div id="criteres"></div>
+ <div class="ajout">
+  <select id="nouvel-indicateur" aria-label="Indicateur du nouveau critère"></select>
+  <button type="button" id="ajouter">+ Ajouter un critère</button>
+ </div>
+ <div class="stats" id="stats"></div>
+</section>
+
+<section class="bloc">
+ <div class="filtres">
+  <div class="groupe" data-g="z"><small>Zone</small>
+   <button data-v="">Toutes</button><button data-v="Bretagne">Bretagne</button><button data-v="Vendée">Vendée</button><button data-v="Isère">Isère</button></div>
+  <div class="groupe" data-g="s"><small>Statut</small>
+   <button data-v="eligible">Éligibles</button><button data-v="limite">À vérifier</button><button data-v="ok">Éligibles + à vérifier</button><button data-v="exclue">Exclues</button><button data-v="">Toutes</button></div>
+  <div class="groupe" data-g="m"><small>Relief</small>
+   <button data-v="">Tout</button><button data-v="1">Montagne</button><button data-v="0">Hors montagne</button></div>
+  <div class="groupe" data-g="a"><small>Mes notes</small>
+   <button data-v="">Toutes</button><button data-v="1">❤️</button><button data-v="2">🔍</button><button data-v="3">😐</button><button data-v="4">❌</button><button data-v="avec">Commentées</button></div>
+  <input id="q" type="search" placeholder="Rechercher une commune…" aria-label="Rechercher une commune">
+  <select id="tri" aria-label="Trier">
+   <option value="sc">Tri : meilleur score</option><option value="prix">Tri : prix au m²</option>
+   <option value="pap">Tri : temps vers Paris</option><option value="n">Tri : nom</option><option value="pop">Tri : population</option></select>
+  <span id="nb"></span>
+ </div>
+</section>
+
+<section class="cartes">
+ <div class="bloc carte-geo"><h3>Bretagne et Vendée</h3><svg id="geo-ouest" viewBox="0 0 600 420" role="img" aria-label="Carte Bretagne et Vendée"></svg></div>
+ <div class="bloc carte-geo"><h3>Isère</h3><svg id="geo-isere" viewBox="0 0 400 420" role="img" aria-label="Carte de l'Isère"></svg>
+  <div class="legende"><span><i class="pt" style="background:#15803d"></i>éligible</span><span><i class="pt" style="background:#d97706"></i>à vérifier</span><span><i class="pt" style="background:#ef4444"></i>exclue</span><span><i class="pt" style="background:#cbd5e1"></i>filtrée</span><span>❤️🔍 = vos notes</span></div></div>
+</section>
+
+<div id="liste"><p class="chargement">Chargement des données…</p></div>
+<button id="plus" hidden>Afficher plus</button>
+
+<section class="bloc avis-bloc">
+ <h2>Mes notes</h2>
+ <p class="aide">Vos notes et commentaires restent dans ce navigateur (rien n'est envoyé). Exportez-les pour les sauvegarder ou les passer sur un autre appareil.</p>
+ <button type="button" id="exporter-avis">⬇ Exporter mes notes</button>
+ <label class="bouton">⬆ Importer<input type="file" id="importer-avis" accept="application/json,.json" hidden></label>
+ <span id="etat-avis" class="etat" aria-live="polite"></span>
+</section>
+
+<section class="bloc methode"><details><summary>Méthode, sources, limites et licences</summary><ul>
+ <li><b>À lire d'abord</b> : tout est calculé à l'échelle de la commune, au point de la mairie. C'est une aide pour repérer où chercher, pas un avis sur un bien.</li>
+ <li><b>Prix</b> : DVF (ventes notariées) 2022-2025, maisons seules ; médiane €/m². Lissé sur les communes voisines quand moins de 5 ventes. Un €/m² médian appliqué à une grande surface surestime souvent le prix.</li>
+ <li><b>Accès</b> : temps de route OSRM sur les données OpenStreetMap, en circulation fluide (souvent 10 à 25 % trop optimistes). Gares : au moins un train direct par jour vers Paris dans les horaires SNCF (GTFS, déc. 2026-mai 2027). Aéroports : trafic toute l'année et ≥ 50 000 passagers (DGAC 2025). Îles sans pont : accès non calculé.</li>
+ <li><b>Ski et soleil</b> : Isère uniquement. Montagne = zone loi Montagne (DGALN) et mairie ≥ 600 m. Stations OpenSkiMap / OpenStreetMap ; certaines petites stations ferment faute de neige. Soleil : horizon calculé sur le relief IGN RGE ALTI (grille 55 m), sans arbres, bâtiments ni nuages.</li>
+ <li><b>Climat</b> : Météo-France, données mensuelles 2011-2025, interpolées avec correction d'altitude. Le modèle ignore la distance à la mer : prudence sur le littoral.</li>
+ <li><b>Services et risques</b> : distances à vol d'oiseau aux équipements (Insee BPE 2025) ; fibre (Arcep, 2026 T2) ; accès aux médecins (APL Drees 2024) ; arrêtés de catastrophe naturelle (GASPAR), qui comptent des sinistres reconnus et non l'exposition d'un terrain : consulter Géorisques pour un bien précis.</li>
+ <li><b>Sources et licences</b> : Licence Ouverte Etalab 2.0 pour DVF (DGFiP / Etalab), Météo-France, RGE ALTI (IGN), geo.api.gouv.fr, DGAC, DGALN, Insee, Arcep, Drees et la base GASPAR ;
+  ODbL pour les horaires SNCF (GTFS) et les données © contributeurs OpenStreetMap / OpenSkiMap (stations de ski, temps de route OSRM) ; domaine public pour OurAirports.</li>
+ <li>Méthode détaillée et scripts : dossier <code>pipeline/</code> du dépôt (un README par thème).</li>
+</ul></details></section>
+</main>
+
+<template id="tpl-critere">
+ <div class="critere">
+  <div class="critere-tete">
+   <span class="critere-nom"></span>
+   <span class="critere-regle"></span>
+   <span class="critere-type"></span>
+   <span class="critere-compte"></span>
+   <button type="button" class="modifier" aria-expanded="false">Modifier</button>
+   <button type="button" class="supprimer" aria-label="Supprimer ce critère">✕</button>
+  </div>
+  <div class="critere-form" hidden>
+   <label>Nom <input name="label" maxlength="80"></label>
+   <label class="large">Indicateur <select name="metric"></select></label>
+   <p class="desc"></p>
+   <label class="param">Surface (m²) <input name="param" type="number" step="any"></label>
+   <label>Sens <select name="op"><option value="le">plus bas = mieux (≤)</option><option value="ge">plus haut = mieux (≥)</option></select></label>
+   <label>Idéal <input name="ideal" type="number" step="any" placeholder="facultatif"></label>
+   <label>Ok <input name="ok" type="number" step="any" required></label>
+   <label>À vérifier jusqu'à <input name="limit" type="number" step="any" placeholder="facultatif"></label>
+   <label>S'applique à <select name="scope"></select></label>
+   <label>Type <select name="required"><option value="1">éliminatoire</option><option value="0">bonus (score seulement)</option></select></label>
+   <label>Poids <input name="weight" type="number" min="0" max="10" step="0.5"></label>
+   <label>Si pas de donnée <select name="missing"></select></label>
+   <p class="erreur-form" hidden></p>
+  </div>
+ </div>
+</template>
+</body>
+</html>

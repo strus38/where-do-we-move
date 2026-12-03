@@ -1,0 +1,1546 @@
+{
+ "meta": {
+  "sources": [
+   "OpenSkiMap ski_areas.csv et lifts.csv (https://openskimap.org), données OpenStreetMap (ODbL) et skimap.org",
+   "OpenStreetMap via Overpass API : géométrie des remontées (premier nœud = gare aval)"
+  ],
+  "regles": "domaines en exploitation avec pistes alpines ; points d'accès = gares aval (max 3, écart >= 2 km)",
+  "emprise": [
+   44.45,
+   4.9,
+   45.85,
+   6.55
+  ],
+  "genere": "2026-12-03"
+ },
+ "stations": [
+  {
+   "id": "0345d73f7a4bf0f49815ccb16306a3ec6371544b",
+   "nom": "Espace Diamant",
+   "lat": 45.77646,
+   "lon": 6.539887,
+   "remontees": 85,
+   "teleskis": 54,
+   "km_pistes": 199.0,
+   "alt_min": 1007.0,
+   "alt_max": 2048.0,
+   "communes": "Cohennoz;Crest-Voland;Flumet;Hauteluce;Megève;Notre-Dame-de-Bellecombe;Praz-sur-Arly;Villard-sur-Doron",
+   "sources": [
+    "https://www.openstreetmap.org/relation/5993384",
+    "https://www.skimap.org/SkiAreas/view/771"
+   ],
+   "openskimap": "https://openskimap.org/?obj=0345d73f7a4bf0f49815ccb16306a3ec6371544b",
+   "acces": [
+    [
+     45.82359,
+     6.54329,
+     1029
+    ],
+    [
+     45.80919,
+     6.51915,
+     1135
+    ],
+    [
+     45.79256,
+     6.50329,
+     1217
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "1164f5d49e7b6c2d5f7ae7db3943116e7e15438e",
+   "nom": "Alpe d'Huez Grand Domaine",
+   "lat": 45.115492,
+   "lon": 6.085778,
+   "remontees": 82,
+   "teleskis": 34,
+   "km_pistes": 163.0,
+   "alt_min": 1124.0,
+   "alt_max": 3306.0,
+   "communes": "Auris;Clavans-en-Haut-Oisans;Huez;La Garde;Le Freney-d'Oisans;Oz;Vaujany;Villard-Reculas",
+   "sources": [
+    "https://www.openstreetmap.org/way/45438982",
+    "https://www.skimap.org/SkiAreas/view/729"
+   ],
+   "openskimap": "https://openskimap.org/?obj=1164f5d49e7b6c2d5f7ae7db3943116e7e15438e",
+   "acces": [
+    [
+     45.12602,
+     6.03813,
+     725
+    ],
+    [
+     45.15256,
+     6.07631,
+     1121
+    ],
+    [
+     45.12911,
+     6.06927,
+     1326
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "775634f8f5f5b0724ecd27d82909b2008d58f7d5",
+   "nom": "Les Sybelles",
+   "lat": 45.236543,
+   "lon": 6.237179,
+   "remontees": 73,
+   "teleskis": 44,
+   "km_pistes": 153.0,
+   "alt_min": 1083.0,
+   "alt_max": 2587.0,
+   "communes": "Fontcouverte-la-Toussuire;Saint-Colomban-Des-Villards;Saint-Jean-d'Arves;Saint-Pancrace;Saint-Sorlin-d'Arves;Villarembert",
+   "sources": [
+    "https://www.openstreetmap.org/relation/6960124",
+    "https://www.skimap.org/SkiAreas/view/765"
+   ],
+   "openskimap": "https://openskimap.org/?obj=775634f8f5f5b0724ecd27d82909b2008d58f7d5",
+   "acces": [
+    [
+     45.29327,
+     6.2323,
+     1086
+    ],
+    [
+     45.26561,
+     6.29624,
+     1278
+    ],
+    [
+     45.2176,
+     6.22954,
+     1495
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "f5fcc0e543cfb0e4d50280c286081c27d975697f",
+   "nom": "Le Grand Domaine",
+   "lat": 45.439718,
+   "lon": 6.405619,
+   "remontees": 53,
+   "teleskis": 35,
+   "km_pistes": 125.0,
+   "alt_min": 1219.0,
+   "alt_max": 2516.0,
+   "communes": "La Léchère;Les Avanchers-Valmorel;Montgellafrey",
+   "sources": [
+    "https://www.openstreetmap.org/relation/5993118",
+    "https://www.skimap.org/SkiAreas/view/793"
+   ],
+   "openskimap": "https://openskimap.org/?obj=f5fcc0e543cfb0e4d50280c286081c27d975697f",
+   "acces": [
+    [
+     45.46882,
+     6.45055,
+     1219
+    ],
+    [
+     45.47887,
+     6.42127,
+     1252
+    ],
+    [
+     45.49889,
+     6.45465,
+     1257
+    ]
+   ],
+   "doublons": [
+    "Saint François Longchamp",
+    "Valmorel"
+   ]
+  },
+  {
+   "id": "0476a1aa89a08fae0039137271c0f9dd37b5d96f",
+   "nom": "Les Deux Alpes",
+   "lat": 45.008317,
+   "lon": 6.150014,
+   "remontees": 46,
+   "teleskis": 22,
+   "km_pistes": 106.0,
+   "alt_min": 1284.0,
+   "alt_max": 3511.0,
+   "communes": "La Grave;Saint-Christophe-En-Oisans;Vénosc",
+   "sources": [
+    "https://www.openstreetmap.org/way/45146739",
+    "https://www.skimap.org/SkiAreas/view/732"
+   ],
+   "openskimap": "https://openskimap.org/?obj=0476a1aa89a08fae0039137271c0f9dd37b5d96f",
+   "acces": [
+    [
+     44.98761,
+     6.11607,
+     958
+    ],
+    [
+     45.03307,
+     6.12704,
+     1284
+    ],
+    [
+     45.01073,
+     6.12637,
+     1653
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "0c1ee22aff92dce160be7b206226d0e3b73328b2",
+   "nom": "Galibier-Thabor",
+   "lat": 45.165125,
+   "lon": 6.465827,
+   "remontees": 34,
+   "teleskis": 15,
+   "km_pistes": 131.0,
+   "alt_min": 1406.0,
+   "alt_max": 2738.0,
+   "communes": "Orelle;Valloire;Valmeinier",
+   "sources": [
+    "https://www.openstreetmap.org/relation/5731035",
+    "https://www.skimap.org/SkiAreas/view/791"
+   ],
+   "openskimap": "https://openskimap.org/?obj=0c1ee22aff92dce160be7b206226d0e3b73328b2",
+   "acces": [
+    [
+     45.16482,
+     6.43091,
+     1404
+    ],
+    [
+     45.18343,
+     6.47365,
+     1419
+    ],
+    [
+     45.14631,
+     6.42097,
+     1558
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "075db540453d13b0e660135085f40523940b95ba",
+   "nom": "Les Ménuires",
+   "lat": 45.332187,
+   "lon": 6.539116,
+   "remontees": 33,
+   "teleskis": 14,
+   "km_pistes": 120.0,
+   "alt_min": 1386.0,
+   "alt_max": 2838.0,
+   "communes": "Les Allues;Orelle;Saint-Martin-de-Belleville",
+   "sources": [
+    "https://www.openstreetmap.org/relation/3962219"
+   ],
+   "openskimap": "https://openskimap.org/?obj=075db540453d13b0e660135085f40523940b95ba",
+   "acces": [
+    [
+     45.37946,
+     6.50488,
+     1386
+    ],
+    [
+     45.33939,
+     6.52591,
+     1565
+    ],
+    [
+     45.31937,
+     6.53513,
+     1723
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "293ceddf2ced898a483558519740f4f0dee9225f",
+   "nom": "Orcières Merlette",
+   "lat": 44.712248,
+   "lon": 6.324672,
+   "remontees": 26,
+   "teleskis": 18,
+   "km_pistes": 49.0,
+   "alt_min": 1826.0,
+   "alt_max": 2731.0,
+   "communes": "Champoléon;Orcières",
+   "sources": [
+    "https://www.openstreetmap.org/way/1137686002",
+    "https://www.skimap.org/SkiAreas/view/685"
+   ],
+   "openskimap": "https://openskimap.org/?obj=293ceddf2ced898a483558519740f4f0dee9225f",
+   "acces": [
+    [
+     44.69765,
+     6.32991,
+     1804
+    ],
+    [
+     44.69972,
+     6.30476,
+     2065
+    ],
+    [
+     44.71643,
+     6.33435,
+     2278
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "92676053fdc889afa65b91206f5158532b3fafcc",
+   "nom": "Villard de Lans - Corrençon",
+   "lat": 45.022271,
+   "lon": 5.554017,
+   "remontees": 25,
+   "teleskis": 16,
+   "km_pistes": 56.0,
+   "alt_min": 1108.0,
+   "alt_max": 2055.0,
+   "communes": "Corrençon-en-Vercors;Villard-de-Lans",
+   "sources": [
+    "https://www.openstreetmap.org/way/1137880487",
+    "https://www.skimap.org/SkiAreas/view/741"
+   ],
+   "openskimap": "https://openskimap.org/?obj=92676053fdc889afa65b91206f5158532b3fafcc",
+   "acces": [
+    [
+     45.02797,
+     5.52657,
+     1119
+    ],
+    [
+     45.04479,
+     5.55971,
+     1152
+    ],
+    [
+     45.02284,
+     5.55242,
+     1511
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "8e5dbdde0808be45e5e47253e905635c9f867c3b",
+   "nom": "Dévoluy",
+   "lat": 44.669591,
+   "lon": 5.907521,
+   "remontees": 23,
+   "teleskis": 17,
+   "km_pistes": 70.0,
+   "alt_min": 1458.0,
+   "alt_max": 2494.0,
+   "communes": "La Cluse",
+   "sources": [
+    "https://www.openstreetmap.org/relation/8012984",
+    "https://www.skimap.org/SkiAreas/view/678"
+   ],
+   "openskimap": "https://openskimap.org/?obj=8e5dbdde0808be45e5e47253e905635c9f867c3b",
+   "acces": [
+    [
+     44.68654,
+     5.89182,
+     1459
+    ],
+    [
+     44.67422,
+     5.92976,
+     1475
+    ],
+    [
+     44.66008,
+     5.90731,
+     1849
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "c349bb235a74def4c527ddf3fdb200ce99c18fe2",
+   "nom": "Les 7 Laux",
+   "lat": 45.259009,
+   "lon": 6.02186,
+   "remontees": 23,
+   "teleskis": 14,
+   "km_pistes": 55.0,
+   "alt_min": 1333.0,
+   "alt_max": 2372.0,
+   "communes": "La Ferrière;Laval;Les Adrets;Theys",
+   "sources": [
+    "https://www.openstreetmap.org/way/294826110",
+    "https://www.skimap.org/SkiAreas/view/733"
+   ],
+   "openskimap": "https://openskimap.org/?obj=c349bb235a74def4c527ddf3fdb200ce99c18fe2",
+   "acces": [
+    [
+     45.25622,
+     5.9954,
+     1333
+    ],
+    [
+     45.27063,
+     6.05454,
+     1455
+    ],
+    [
+     45.24364,
+     6.0172,
+     1864
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "13e89a4b35899c5870e686d3481b0c3f25892320",
+   "nom": "Chamrousse",
+   "lat": 45.11184,
+   "lon": 5.890722,
+   "remontees": 20,
+   "teleskis": 12,
+   "km_pistes": 51.0,
+   "alt_min": 1411.0,
+   "alt_max": 2246.0,
+   "communes": "Chamrousse;Livet-Et-Gavet;Saint-Martin-d'Uriage;Séchilienne;Vaulnaveys-le-Haut",
+   "sources": [
+    "https://www.openstreetmap.org/relation/8763133",
+    "https://www.skimap.org/SkiAreas/view/717"
+   ],
+   "openskimap": "https://openskimap.org/?obj=13e89a4b35899c5870e686d3481b0c3f25892320",
+   "acces": [
+    [
+     45.13982,
+     5.88825,
+     1411
+    ],
+    [
+     45.12416,
+     5.87507,
+     1595
+    ],
+    [
+     45.10208,
+     5.87627,
+     1685
+    ]
+   ],
+   "doublons": [
+    "Domaine Skiable Chamrousse"
+   ]
+  },
+  {
+   "id": "6d73101c0c82f1695199dfb0d9f3a2aa16b8b133",
+   "nom": "Arêches Beaufort",
+   "lat": 45.661624,
+   "lon": 6.544309,
+   "remontees": 15,
+   "teleskis": 10,
+   "km_pistes": 38.0,
+   "alt_min": 1022.0,
+   "alt_max": 2319.0,
+   "communes": "Beaufort;La Bâthie",
+   "sources": [
+    "https://www.openstreetmap.org/way/51071766",
+    "https://www.skimap.org/SkiAreas/view/744"
+   ],
+   "openskimap": "https://openskimap.org/?obj=6d73101c0c82f1695199dfb0d9f3a2aa16b8b133",
+   "acces": [
+    [
+     45.67097,
+     6.54155,
+     1189
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "129041f019963cfb3767c5e96eede6bfa14de6be",
+   "nom": "Domaine Autrans - Méaudre",
+   "lat": 45.14866,
+   "lon": 5.528666,
+   "remontees": 14,
+   "teleskis": 11,
+   "km_pistes": 22.0,
+   "alt_min": 1003.0,
+   "alt_max": 1605.0,
+   "communes": "Autrans;Engins;Rencurel",
+   "sources": [
+    "https://www.openstreetmap.org/relation/17273806",
+    "https://www.skimap.org/SkiAreas/view/715",
+    "https://www.skimap.org/SkiAreas/view/734"
+   ],
+   "openskimap": "https://openskimap.org/?obj=129041f019963cfb3767c5e96eede6bfa14de6be",
+   "acces": [
+    [
+     45.12748,
+     5.52067,
+     1002
+    ],
+    [
+     45.22703,
+     5.58097,
+     1262
+    ]
+   ],
+   "doublons": [
+    "Autrans - Grand domaine la Sure",
+    "Méaudre"
+   ]
+  },
+  {
+   "id": "43f7d8df941a946e395669e6f8873afa581c9851",
+   "nom": "L'Alpe du Grand Serre",
+   "lat": 45.007778,
+   "lon": 5.845611,
+   "remontees": 14,
+   "teleskis": 11,
+   "km_pistes": 37.0,
+   "alt_min": 1363.0,
+   "alt_max": 2166.0,
+   "communes": "La Morte;Lavaldens;Villard-St.-Christophe",
+   "sources": [
+    "https://www.openstreetmap.org/way/549108702",
+    "https://www.skimap.org/SkiAreas/view/728"
+   ],
+   "openskimap": "https://openskimap.org/?obj=43f7d8df941a946e395669e6f8873afa581c9851",
+   "acces": [
+    [
+     45.02199,
+     5.86349,
+     1363
+    ],
+    [
+     45.00373,
+     5.84898,
+     1741
+    ],
+    [
+     44.99323,
+     5.82751,
+     1889
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "5d982c5ba126dcd1a357cb1ab735ebcca8f708ee",
+   "nom": "Ancelle",
+   "lat": 44.618742,
+   "lon": 6.217734,
+   "remontees": 14,
+   "teleskis": 12,
+   "km_pistes": 23.0,
+   "alt_min": 1323.0,
+   "alt_max": 1798.0,
+   "communes": "Ancelle",
+   "sources": [
+    "https://www.openstreetmap.org/relation/8021598",
+    "https://www.skimap.org/SkiAreas/view/672"
+   ],
+   "openskimap": "https://openskimap.org/?obj=5d982c5ba126dcd1a357cb1ab735ebcca8f708ee",
+   "acces": [
+    [
+     44.61857,
+     6.1984,
+     1323
+    ],
+    [
+     44.6047,
+     6.21918,
+     1551
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "a3f181286a5893208aa7d7b7d1704bb923673003",
+   "nom": "Les Karellis",
+   "lat": 45.216019,
+   "lon": 6.399726,
+   "remontees": 14,
+   "teleskis": 8,
+   "km_pistes": 45.0,
+   "alt_min": 1550.0,
+   "alt_max": 2484.0,
+   "communes": "Albiez-Montrond;Montricher-Albanne",
+   "sources": [
+    "https://www.openstreetmap.org/relation/4661006",
+    "https://www.skimap.org/SkiAreas/view/769"
+   ],
+   "openskimap": "https://openskimap.org/?obj=a3f181286a5893208aa7d7b7d1704bb923673003",
+   "acces": [
+    [
+     45.22765,
+     6.40834,
+     1546
+    ],
+    [
+     45.20578,
+     6.41911,
+     1618
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "abd8fc58a269e575731226a78d77a13b2e38a673",
+   "nom": "Puy-Saint-Vincent",
+   "lat": 44.812616,
+   "lon": 6.479371,
+   "remontees": 12,
+   "teleskis": 4,
+   "km_pistes": 42.0,
+   "alt_min": 1411.0,
+   "alt_max": 2664.0,
+   "communes": "Puy-Saint-Vincent;Vallouise",
+   "sources": [
+    "https://www.openstreetmap.org/relation/3207144",
+    "https://www.skimap.org/SkiAreas/view/15133",
+    "https://www.skimap.org/SkiAreas/view/687"
+   ],
+   "openskimap": "https://openskimap.org/?obj=abd8fc58a269e575731226a78d77a13b2e38a673",
+   "acces": [
+    [
+     44.82656,
+     6.49786,
+     1411
+    ],
+    [
+     44.80982,
+     6.47419,
+     2063
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "fee615baf934dc6ad08907e7dd408fd400bec368",
+   "nom": "Montagnes de Lans",
+   "lat": 45.112122,
+   "lon": 5.61686,
+   "remontees": 12,
+   "teleskis": 12,
+   "km_pistes": 23.0,
+   "alt_min": 1374.0,
+   "alt_max": 1789.0,
+   "communes": "Claix;Lans-en-Vercors",
+   "sources": [
+    "https://www.openstreetmap.org/way/331655170",
+    "https://www.skimap.org/SkiAreas/view/727"
+   ],
+   "openskimap": "https://openskimap.org/?obj=fee615baf934dc6ad08907e7dd408fd400bec368",
+   "acces": [
+    [
+     45.1188,
+     5.61053,
+     1374
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "8ed780a048377fa824a6473c49bb2552a9472e12",
+   "nom": "Font d'Urle Chaud Clapier",
+   "lat": 44.912078,
+   "lon": 5.323943,
+   "remontees": 11,
+   "teleskis": 11,
+   "km_pistes": 16.0,
+   "alt_min": 1273.0,
+   "alt_max": 1541.0,
+   "communes": "Bouvante",
+   "sources": [
+    "https://www.openstreetmap.org/way/601135063",
+    "https://www.skimap.org/SkiAreas/view/707"
+   ],
+   "openskimap": "https://openskimap.org/?obj=8ed780a048377fa824a6473c49bb2552a9472e12",
+   "acces": [
+    [
+     44.92012,
+     5.32214,
+     1273
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "15e9705d5eb24444f170c8d1d9c9073b5f04afb1",
+   "nom": "Le Collet d'Allevard",
+   "lat": 45.393442,
+   "lon": 6.128337,
+   "remontees": 10,
+   "teleskis": 6,
+   "km_pistes": 25.0,
+   "alt_min": 1421.0,
+   "alt_max": 2084.0,
+   "communes": "Allevard;La Chapelle-du-Bard",
+   "sources": [
+    "https://www.openstreetmap.org/way/294939838",
+    "https://www.skimap.org/SkiAreas/view/731"
+   ],
+   "openskimap": "https://openskimap.org/?obj=15e9705d5eb24444f170c8d1d9c9073b5f04afb1",
+   "acces": [
+    [
+     45.39353,
+     6.10838,
+     1421
+    ],
+    [
+     45.40568,
+     6.13158,
+     1559
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "6698c89c2806a980983573e5c336bb90c49143a2",
+   "nom": "Domaine Skiable Saint-Léger-Les-Mélèzes",
+   "lat": 44.644715,
+   "lon": 6.218262,
+   "remontees": 10,
+   "teleskis": 8,
+   "km_pistes": 15.0,
+   "alt_min": 1263.0,
+   "alt_max": 1983.0,
+   "communes": "Ancelle;Saint-Jean-Saint-Nicolas;Saint-Léger-les-Mélèzes",
+   "sources": [
+    "https://www.openstreetmap.org/way/1137686932",
+    "https://www.skimap.org/SkiAreas/view/690"
+   ],
+   "openskimap": "https://openskimap.org/?obj=6698c89c2806a980983573e5c336bb90c49143a2",
+   "acces": [
+    [
+     44.64242,
+     6.20008,
+     1271
+    ],
+    [
+     44.64927,
+     6.22695,
+     1577
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "afae22214cb276b801450bd677be5e8acde5a0a9",
+   "nom": "Saint-Pierre-de-Chartreuse",
+   "lat": 45.352837,
+   "lon": 5.834425,
+   "remontees": 10,
+   "teleskis": 9,
+   "km_pistes": 7.0,
+   "alt_min": 1083.0,
+   "alt_max": 1743.0,
+   "communes": "Saint-Pierre-d'Entremont;Saint-Pierre-de-Chartreuse",
+   "sources": [
+    "https://www.openstreetmap.org/way/549189984",
+    "https://www.skimap.org/SkiAreas/view/19328",
+    "https://www.skimap.org/SkiAreas/view/737"
+   ],
+   "openskimap": "https://openskimap.org/?obj=afae22214cb276b801450bd677be5e8acde5a0a9",
+   "acces": [
+    [
+     45.36871,
+     5.83779,
+     1083
+    ],
+    [
+     45.34787,
+     5.83363,
+     1326
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "b2b17f3b9d21a8d5f61a25fbd662766b17b4d8ad",
+   "nom": "Gresse en Vercors",
+   "lat": 44.888439,
+   "lon": 5.543748,
+   "remontees": 10,
+   "teleskis": 9,
+   "km_pistes": 13.0,
+   "alt_min": 1247.0,
+   "alt_max": 1696.0,
+   "communes": "Gresse-en-Vercors",
+   "sources": [
+    "https://www.openstreetmap.org/way/549102651",
+    "https://www.skimap.org/SkiAreas/view/723"
+   ],
+   "openskimap": "https://openskimap.org/?obj=b2b17f3b9d21a8d5f61a25fbd662766b17b4d8ad",
+   "acces": [
+    [
+     44.89331,
+     5.54801,
+     1247
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "df9a26b589d512af30d78fa6ad55e745a3a677e3",
+   "nom": "Aillon-Margériaz",
+   "lat": 45.637725,
+   "lon": 6.050842,
+   "remontees": 10,
+   "teleskis": 9,
+   "km_pistes": 22.0,
+   "alt_min": 1386.0,
+   "alt_max": 1830.0,
+   "communes": "Aillon-le-Jeune;Aillon-le-Vieux;Le Noyer;Les Déserts;Thoiry",
+   "sources": [
+    "https://www.openstreetmap.org/relation/3922976"
+   ],
+   "openskimap": "https://openskimap.org/?obj=df9a26b589d512af30d78fa6ad55e745a3a677e3",
+   "acces": [
+    [
+     45.64072,
+     6.06346,
+     1386
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "63e66bf524950d5f4cfa76d22d15b209004520bb",
+   "nom": "Chaillol, Chalhòl",
+   "lat": 44.689678,
+   "lon": 6.161868,
+   "remontees": 9,
+   "teleskis": 7,
+   "km_pistes": 11.0,
+   "alt_min": 1457.0,
+   "alt_max": 1929.0,
+   "communes": "Saint-Michel-de-Chaillol",
+   "sources": [
+    "https://www.openstreetmap.org/way/539977729",
+    "https://www.skimap.org/SkiAreas/view/675"
+   ],
+   "openskimap": "https://openskimap.org/?obj=63e66bf524950d5f4cfa76d22d15b209004520bb",
+   "acces": [
+    [
+     44.68281,
+     6.16605,
+     1457
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "d7a1340b104edf73827525c56925c83e4a7d0733",
+   "nom": "Le Semnoz",
+   "lat": 45.799422,
+   "lon": 6.102745,
+   "remontees": 9,
+   "teleskis": 7,
+   "km_pistes": 16.0,
+   "alt_min": 1412.0,
+   "alt_max": 1693.0,
+   "communes": "Gruffy;Leschaux;Quintal;Saint-Jorioz;Viuz-la-Chiésaz",
+   "sources": [
+    "https://www.openstreetmap.org/way/601113698",
+    "https://www.skimap.org/SkiAreas/view/812"
+   ],
+   "openskimap": "https://openskimap.org/?obj=d7a1340b104edf73827525c56925c83e4a7d0733",
+   "acces": [
+    [
+     45.78127,
+     6.10733,
+     1412
+    ],
+    [
+     45.80395,
+     6.09781,
+     1470
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "e6a74235073fc0517ccdd08109a1f10e6ccc60d5",
+   "nom": "Station du Col de Rousset",
+   "lat": 44.835134,
+   "lon": 5.418915,
+   "remontees": 9,
+   "teleskis": 8,
+   "km_pistes": 19.0,
+   "alt_min": 1256.0,
+   "alt_max": 1692.0,
+   "communes": "Chamaloc;St.-Agnan-en-Vercors",
+   "sources": [
+    "https://www.openstreetmap.org/way/549042071",
+    "https://www.skimap.org/SkiAreas/view/706"
+   ],
+   "openskimap": "https://openskimap.org/?obj=e6a74235073fc0517ccdd08109a1f10e6ccc60d5",
+   "acces": [
+    [
+     44.83912,
+     5.40621,
+     1256
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "78779b860e6b70a1d8e64ddb7cb458cedd26d005",
+   "nom": "Albiez-Montrond",
+   "lat": 45.210568,
+   "lon": 6.348842,
+   "remontees": 7,
+   "teleskis": 5,
+   "km_pistes": 20.0,
+   "alt_min": 1490.0,
+   "alt_max": 2012.0,
+   "communes": "Albiez-Montrond",
+   "sources": [
+    "https://www.openstreetmap.org/relation/3923817",
+    "https://www.skimap.org/SkiAreas/view/743"
+   ],
+   "openskimap": "https://openskimap.org/?obj=78779b860e6b70a1d8e64ddb7cb458cedd26d005",
+   "acces": [
+    [
+     45.21749,
+     6.33437,
+     1490
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "a9a0fbc41578496010d1edbdb75ec0170af202c8",
+   "nom": "Laye",
+   "lat": 44.635603,
+   "lon": 6.063226,
+   "remontees": 7,
+   "teleskis": 7,
+   "km_pistes": 9.0,
+   "alt_min": 1301.0,
+   "alt_max": 1831.0,
+   "communes": "",
+   "sources": [
+    "https://www.openstreetmap.org/way/1137687339",
+    "https://www.skimap.org/SkiAreas/view/681"
+   ],
+   "openskimap": "https://openskimap.org/?obj=a9a0fbc41578496010d1edbdb75ec0170af202c8",
+   "acces": [
+    [
+     44.64256,
+     6.07099,
+     1317
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "d586a3a5c1452154378cb9835175fa3f35ce4727",
+   "nom": "Le Chazelet",
+   "lat": 45.056335,
+   "lon": 6.281347,
+   "remontees": 7,
+   "teleskis": 6,
+   "km_pistes": 9.0,
+   "alt_min": 1730.0,
+   "alt_max": 2159.0,
+   "communes": "La Grave",
+   "sources": [
+    "https://www.openstreetmap.org/way/1254208731",
+    "https://www.skimap.org/SkiAreas/view/682"
+   ],
+   "openskimap": "https://openskimap.org/?obj=d586a3a5c1452154378cb9835175fa3f35ce4727",
+   "acces": [
+    [
+     45.05658,
+     6.28034,
+     1730
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "e6785badc6edee0517405a996973fe5020974cda",
+   "nom": "Pelvoux-Vallouise",
+   "lat": 44.86075,
+   "lon": 6.475231,
+   "remontees": 7,
+   "teleskis": 5,
+   "km_pistes": 15.0,
+   "alt_min": 1231.0,
+   "alt_max": 2219.0,
+   "communes": "Vallouise",
+   "sources": [
+    "https://www.openstreetmap.org/way/1254211640",
+    "https://www.skimap.org/SkiAreas/view/686"
+   ],
+   "openskimap": "https://openskimap.org/?obj=e6785badc6edee0517405a996973fe5020974cda",
+   "acces": [
+    [
+     44.86396,
+     6.48667,
+     1231
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "6974f46a05f7e2af3a09864cb94812d6ee183387",
+   "nom": "La Féclaz",
+   "lat": 45.641625,
+   "lon": 5.985931,
+   "remontees": 6,
+   "teleskis": 5,
+   "km_pistes": 12.0,
+   "alt_min": 1296.0,
+   "alt_max": 1529.0,
+   "communes": "Les Déserts;Verel-Pragondran",
+   "sources": [
+    "https://www.openstreetmap.org/way/549210956"
+   ],
+   "openskimap": "https://openskimap.org/?obj=6974f46a05f7e2af3a09864cb94812d6ee183387",
+   "acces": [
+    [
+     45.6411,
+     5.98299,
+     1296
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "c2d3d65ebe065fbf5a84ab6887168c8403d2fc28",
+   "nom": "Réallon",
+   "lat": 44.587991,
+   "lon": 6.349794,
+   "remontees": 6,
+   "teleskis": 4,
+   "km_pistes": 13.0,
+   "alt_min": 1553.0,
+   "alt_max": 2111.0,
+   "communes": "Réallon",
+   "sources": [
+    "https://www.openstreetmap.org/relation/3619015",
+    "https://www.skimap.org/SkiAreas/view/688"
+   ],
+   "openskimap": "https://openskimap.org/?obj=c2d3d65ebe065fbf5a84ab6887168c8403d2fc28",
+   "acces": [
+    [
+     44.57657,
+     6.36097,
+     1555
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "52afce3ac6eec3a28587bbea9ef4713dddd72d7b",
+   "nom": "Sappey-en-Chartreuse",
+   "lat": 45.252481,
+   "lon": 5.781196,
+   "remontees": 5,
+   "teleskis": 5,
+   "km_pistes": 1.0,
+   "alt_min": 969.0,
+   "alt_max": 1104.0,
+   "communes": "Le Sappey-en-Chartreuse",
+   "sources": [
+    "https://www.openstreetmap.org/way/999468694",
+    "https://www.skimap.org/SkiAreas/view/4521"
+   ],
+   "openskimap": "https://openskimap.org/?obj=52afce3ac6eec3a28587bbea9ef4713dddd72d7b",
+   "acces": [
+    [
+     45.25585,
+     5.77528,
+     969
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "a61939dffc59f43583d40ef883df7b537f16f0f5",
+   "nom": "Saint-Hilaire-du-Touvet",
+   "lat": 45.313939,
+   "lon": 5.880114,
+   "remontees": 5,
+   "teleskis": 5,
+   "km_pistes": 5.0,
+   "alt_min": 974.0,
+   "alt_max": 1318.0,
+   "communes": "Saint-Hilaire",
+   "sources": [
+    "https://www.openstreetmap.org/way/549191825",
+    "https://www.skimap.org/SkiAreas/view/4522"
+   ],
+   "openskimap": "https://openskimap.org/?obj=a61939dffc59f43583d40ef883df7b537f16f0f5",
+   "acces": [
+    [
+     45.31384,
+     5.88543,
+     974
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "e6ac8d5864a0c200e5cd378d76b66c6c50a65720",
+   "nom": "Le Revard",
+   "lat": 45.678505,
+   "lon": 6.011658,
+   "remontees": 5,
+   "teleskis": 4,
+   "km_pistes": 9.0,
+   "alt_min": 1275.0,
+   "alt_max": 1548.0,
+   "communes": "Les Déserts;Pugny-Chatenod;Saint-François-de-Sales;Saint-Offenge-Dessous;Trévignin",
+   "sources": [
+    "https://www.openstreetmap.org/way/1254296225",
+    "https://www.skimap.org/SkiAreas/view/754"
+   ],
+   "openskimap": "https://openskimap.org/?obj=e6ac8d5864a0c200e5cd378d76b66c6c50a65720",
+   "acces": [
+    [
+     45.69212,
+     5.99923,
+     1275
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "ff4cc7ed1eb8a37e17bdfdaff12751fda4f77029",
+   "nom": "Col de Porte",
+   "lat": 45.289467,
+   "lon": 5.767313,
+   "remontees": 5,
+   "teleskis": 5,
+   "km_pistes": 1.0,
+   "alt_min": 1226.0,
+   "alt_max": 1327.0,
+   "communes": "Saint-Pierre-de-Chartreuse;Sarcenas",
+   "sources": [
+    "https://www.openstreetmap.org/way/588988360",
+    "https://www.skimap.org/SkiAreas/view/721"
+   ],
+   "openskimap": "https://openskimap.org/?obj=ff4cc7ed1eb8a37e17bdfdaff12751fda4f77029",
+   "acces": [
+    [
+     45.29984,
+     5.76467,
+     1226
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "4ded708b04a73a5a58c60da497616699c6687477",
+   "nom": "Le Granier",
+   "lat": 45.46064,
+   "lon": 5.905947,
+   "remontees": 4,
+   "teleskis": 4,
+   "km_pistes": 2.0,
+   "alt_min": 996.0,
+   "alt_max": 1408.0,
+   "communes": "Entremont-le-Vieux",
+   "sources": [
+    "https://www.openstreetmap.org/way/549179618",
+    "https://www.skimap.org/SkiAreas/view/19329"
+   ],
+   "openskimap": "https://openskimap.org/?obj=4ded708b04a73a5a58c60da497616699c6687477",
+   "acces": [
+    [
+     45.46269,
+     5.89941,
+     996
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "94e7e317e942365dac346268049b5313b49b9e61",
+   "nom": "Les Egaux - St Hugues",
+   "lat": 45.313974,
+   "lon": 5.800886,
+   "remontees": 4,
+   "teleskis": 4,
+   "km_pistes": 2.0,
+   "alt_min": 949.0,
+   "alt_max": 1081.0,
+   "communes": "Saint-Pierre-de-Chartreuse",
+   "sources": [
+    "https://www.openstreetmap.org/way/999474373"
+   ],
+   "openskimap": "https://openskimap.org/?obj=94e7e317e942365dac346268049b5313b49b9e61",
+   "acces": [
+    [
+     45.31642,
+     5.80254,
+     949
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "a3da8ace6e5e1667e218e35dbae76955b27c34cb",
+   "nom": "Lus la Jarjatte",
+   "lat": 44.672353,
+   "lon": 5.767707,
+   "remontees": 4,
+   "teleskis": 4,
+   "km_pistes": 6.0,
+   "alt_min": 1180.0,
+   "alt_max": 1519.0,
+   "communes": "Lus-la-Croix-Haute",
+   "sources": [
+    "https://www.openstreetmap.org/way/1254210490",
+    "https://www.skimap.org/SkiAreas/view/710"
+   ],
+   "openskimap": "https://openskimap.org/?obj=a3da8ace6e5e1667e218e35dbae76955b27c34cb",
+   "acces": [
+    [
+     44.6748,
+     5.75806,
+     1180
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "cfbdf0c0870e8baf8c048438de3175df84e88082",
+   "nom": "Domaine Alpin du Col d'Ornon",
+   "lat": 45.021591,
+   "lon": 5.977442,
+   "remontees": 4,
+   "teleskis": 4,
+   "km_pistes": 7.0,
+   "alt_min": 1332.0,
+   "alt_max": 1867.0,
+   "communes": "Chantelouve;Ornon",
+   "sources": [
+    "https://www.openstreetmap.org/relation/11958914",
+    "https://www.skimap.org/SkiAreas/view/720"
+   ],
+   "openskimap": "https://openskimap.org/?obj=cfbdf0c0870e8baf8c048438de3175df84e88082",
+   "acces": [
+    [
+     45.01716,
+     5.97092,
+     1332
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "1790793f96495e1e26aec63418d518690762bcf8",
+   "nom": "Les Entremonts",
+   "lat": 45.471567,
+   "lon": 5.864922,
+   "remontees": 3,
+   "teleskis": 3,
+   "km_pistes": 4.0,
+   "alt_min": 1105.0,
+   "alt_max": 1425.0,
+   "communes": "Entremont-le-Vieux",
+   "sources": [
+    "https://www.openstreetmap.org/way/549179138"
+   ],
+   "openskimap": "https://openskimap.org/?obj=1790793f96495e1e26aec63418d518690762bcf8",
+   "acces": [
+    [
+     45.45952,
+     5.86415,
+     1105
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "1dc437d1f6bfeafc3a8ef625bdd022111b3c5a19",
+   "nom": "Serre Eyraud",
+   "lat": 44.672737,
+   "lon": 6.283125,
+   "remontees": 3,
+   "teleskis": 3,
+   "km_pistes": 7.0,
+   "alt_min": 1462.0,
+   "alt_max": 1990.0,
+   "communes": "Orcières",
+   "sources": [
+    "https://www.openstreetmap.org/way/1254213032",
+    "https://www.skimap.org/SkiAreas/view/4830"
+   ],
+   "openskimap": "https://openskimap.org/?obj=1dc437d1f6bfeafc3a8ef625bdd022111b3c5a19",
+   "acces": [
+    [
+     44.67814,
+     6.27611,
+     1462
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "2ffef07b31c2da268f4cedbbac676de9fc5e6f8d",
+   "nom": "Col de Marcieu",
+   "lat": 45.352298,
+   "lon": 5.910224,
+   "remontees": 3,
+   "teleskis": 3,
+   "km_pistes": 3.0,
+   "alt_min": 1022.0,
+   "alt_max": 1270.0,
+   "communes": "Le Touvet;Saint-Bernard;Saint-Hilaire",
+   "sources": [
+    "https://www.openstreetmap.org/way/294937387"
+   ],
+   "openskimap": "https://openskimap.org/?obj=2ffef07b31c2da268f4cedbbac676de9fc5e6f8d",
+   "acces": [
+    [
+     45.35964,
+     5.91992,
+     1022
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "70b70c0b911476229ec0f48383724a0f7b24a246",
+   "nom": "Les Coulmes",
+   "lat": 45.138502,
+   "lon": 5.484313,
+   "remontees": 3,
+   "teleskis": 3,
+   "km_pistes": 2.0,
+   "alt_min": 1064.0,
+   "alt_max": 1226.0,
+   "communes": "Rencurel",
+   "sources": [
+    "https://www.openstreetmap.org/way/1254287014",
+    "https://www.skimap.org/SkiAreas/view/722"
+   ],
+   "openskimap": "https://openskimap.org/?obj=70b70c0b911476229ec0f48383724a0f7b24a246",
+   "acces": [
+    [
+     45.13822,
+     5.48266,
+     1064
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "80242516bc3deb8d5ba853079eed7f3d3f418f00",
+   "nom": "Colline des Bains",
+   "lat": 45.065624,
+   "lon": 5.551219,
+   "remontees": 3,
+   "teleskis": 3,
+   "km_pistes": 3.0,
+   "alt_min": 1001.0,
+   "alt_max": 1038.0,
+   "communes": "Villard-de-Lans",
+   "sources": [
+    "https://www.openstreetmap.org/way/1083826895"
+   ],
+   "openskimap": "https://openskimap.org/?obj=80242516bc3deb8d5ba853079eed7f3d3f418f00",
+   "acces": [
+    [
+     45.065624,
+     5.551219,
+     1001.0
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "82f3bddc2443d9ea76de9b66f3128047b2083dc8",
+   "nom": "Stade des Neiges du Barioz",
+   "lat": 45.328924,
+   "lon": 6.054677,
+   "remontees": 3,
+   "teleskis": 3,
+   "km_pistes": 2.0,
+   "alt_min": 1366.0,
+   "alt_max": 1693.0,
+   "communes": "Morêtel-de-Mailles",
+   "sources": [
+    "https://www.openstreetmap.org/way/294837783",
+    "https://www.skimap.org/SkiAreas/view/730"
+   ],
+   "openskimap": "https://openskimap.org/?obj=82f3bddc2443d9ea76de9b66f3128047b2083dc8",
+   "acces": [
+    [
+     45.33326,
+     6.05209,
+     1366
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "93786d96853572c25eee46045a183144e3652788",
+   "nom": "La Grave",
+   "lat": 45.019481,
+   "lon": 6.277115,
+   "remontees": 3,
+   "teleskis": 1,
+   "km_pistes": 4.0,
+   "alt_min": 3196.0,
+   "alt_max": 3543.0,
+   "communes": "La Grave;Saint-Christophe-En-Oisans",
+   "sources": [
+    "https://www.openstreetmap.org/way/45146740",
+    "https://www.skimap.org/SkiAreas/view/724"
+   ],
+   "openskimap": "https://openskimap.org/?obj=93786d96853572c25eee46045a183144e3652788",
+   "acces": [
+    [
+     45.04433,
+     6.30317,
+     1457
+    ],
+    [
+     45.0261,
+     6.28906,
+     2417
+    ],
+    [
+     45.00748,
+     6.2659,
+     3216
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "bbb94d010880a6a6a19be5ed362d50aa55b98e91",
+   "nom": "Montmin - Col de la Forclaz",
+   "lat": 45.80616,
+   "lon": 6.247886,
+   "remontees": 2,
+   "teleskis": 2,
+   "km_pistes": 2.0,
+   "alt_min": 1104.0,
+   "alt_max": 1190.0,
+   "communes": "Montmin",
+   "sources": [
+    "https://www.openstreetmap.org/way/923537390",
+    "https://www.skimap.org/SkiAreas/view/822"
+   ],
+   "openskimap": "https://openskimap.org/?obj=bbb94d010880a6a6a19be5ed362d50aa55b98e91",
+   "acces": [
+    [
+     45.80552,
+     6.25033,
+     1104
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "414f21311376623dfb404c547bfafb9f03d6a1de",
+   "nom": "Saint-Nizier-du-Moucherotte",
+   "lat": 45.168826,
+   "lon": 5.631944,
+   "remontees": 1,
+   "teleskis": 1,
+   "km_pistes": 1.0,
+   "alt_min": 1165.0,
+   "alt_max": 1206.0,
+   "communes": "Claix;Saint-Nizier-du-Moucherotte",
+   "sources": [
+    "https://www.openstreetmap.org/relation/3299314",
+    "https://www.skimap.org/SkiAreas/view/735"
+   ],
+   "openskimap": "https://openskimap.org/?obj=414f21311376623dfb404c547bfafb9f03d6a1de",
+   "acces": [
+    [
+     45.1693,
+     5.63058,
+     1165
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "967509bb-a7ac-4b42-8d63-603ad8f68116",
+   "nom": "(sans nom)",
+   "lat": 44.984942,
+   "lon": 5.755391,
+   "remontees": 1,
+   "teleskis": 1,
+   "km_pistes": 0,
+   "alt_min": 973.0,
+   "alt_max": 1026.0,
+   "communes": "Notre-Dame-de-Vaulx",
+   "sources": [],
+   "openskimap": "https://openskimap.org/?obj=967509bb-a7ac-4b42-8d63-603ad8f68116",
+   "acces": [
+    [
+     44.98524,
+     5.75427,
+     973
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "df8ca24d7da9abda4fd7b3dc26d060c629c9dcbc",
+   "nom": "Les Signaraux",
+   "lat": 44.934006,
+   "lon": 5.739483,
+   "remontees": 1,
+   "teleskis": 1,
+   "km_pistes": 2.0,
+   "alt_min": 1280.0,
+   "alt_max": 1420.0,
+   "communes": "La Motte-D'Aveillans",
+   "sources": [
+    "https://www.openstreetmap.org/way/674846063",
+    "https://www.skimap.org/SkiAreas/view/725"
+   ],
+   "openskimap": "https://openskimap.org/?obj=df8ca24d7da9abda4fd7b3dc26d060c629c9dcbc",
+   "acces": [
+    [
+     44.93415,
+     5.73746,
+     1280
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "e96f1f7b-2720-46b3-bf1f-a44d589202cf",
+   "nom": "(sans nom)",
+   "lat": 45.671757,
+   "lon": 6.304263,
+   "remontees": 1,
+   "teleskis": 1,
+   "km_pistes": 0,
+   "alt_min": 930.0,
+   "alt_max": 972.0,
+   "communes": "Plancherine",
+   "sources": [],
+   "openskimap": "https://openskimap.org/?obj=e96f1f7b-2720-46b3-bf1f-a44d589202cf",
+   "acces": [
+    [
+     45.67243,
+     6.30472,
+     930
+    ]
+   ],
+   "doublons": []
+  }
+ ]
+}

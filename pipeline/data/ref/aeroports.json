@@ -1,0 +1,383 @@
+{
+ "meta": {
+  "sources": {
+   "trafic": "DGAC, Trafic aérien commercial mensuel français, série ASP_APT 2025 (https://www.data.gouv.fr/datasets/64808a5811da153f1439914c), Licence Ouverte",
+   "vols_paris": "DGAC, Bulletin statistique trafic aérien commercial 2025, §1.2.1 liaisons radiales, p. 5",
+   "coordonnees": "OurAirports (https://ourairports.com/data/), domaine public"
+  },
+  "regles": {
+   "vols_reguliers": "trafic passagers les 12 mois de 2025 et >= 50000 passagers",
+   "vols_paris": "liaison Paris-ville listée dans les radiales du bulletin DGAC (> 10 000 pax/an)"
+  },
+  "genere": "2026-12-03"
+ },
+ "aeroports": [
+  {
+   "oaci": "LFLL",
+   "nom": "Lyon Saint-Exupéry Airport",
+   "lat": 45.725996,
+   "lon": 5.090139,
+   "zones": [
+    "isere"
+   ],
+   "pax_annee": 10655927,
+   "mois_avec_trafic": 12,
+   "vols_reguliers": true,
+   "vols_paris": true
+  },
+  {
+   "oaci": "LFRS",
+   "nom": "Nantes Atlantique Airport",
+   "lat": 47.153198,
+   "lon": -1.61073,
+   "zones": [
+    "bzh",
+    "vendee"
+   ],
+   "pax_annee": 7175895,
+   "mois_avec_trafic": 12,
+   "vols_reguliers": true,
+   "vols_paris": true
+  },
+  {
+   "oaci": "LFRB",
+   "nom": "Brest Bretagne airport",
+   "lat": 48.447899,
+   "lon": -4.41854,
+   "zones": [
+    "bzh"
+   ],
+   "pax_annee": 907295,
+   "mois_avec_trafic": 12,
+   "vols_reguliers": true,
+   "vols_paris": true
+  },
+  {
+   "oaci": "LFRN",
+   "nom": "Rennes-Saint-Jacques Airport",
+   "lat": 48.0695,
+   "lon": -1.73479,
+   "zones": [
+    "bzh"
+   ],
+   "pax_annee": 506159,
+   "mois_avec_trafic": 12,
+   "vols_reguliers": true,
+   "vols_paris": true
+  },
+  {
+   "oaci": "LFBH",
+   "nom": "La Rochelle Île de Ré Airport",
+   "lat": 46.179199,
+   "lon": -1.19528,
+   "zones": [
+    "vendee"
+   ],
+   "pax_annee": 303309,
+   "mois_avec_trafic": 12,
+   "vols_reguliers": true,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFLS",
+   "nom": "Grenoble Alpes Isère Airport",
+   "lat": 45.3629,
+   "lon": 5.32937,
+   "zones": [
+    "isere"
+   ],
+   "pax_annee": 259076,
+   "mois_avec_trafic": 5,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFLB",
+   "nom": "Chambéry Aix les Bains airport",
+   "lat": 45.6381,
+   "lon": 5.88023,
+   "zones": [
+    "isere"
+   ],
+   "pax_annee": 188823,
+   "mois_avec_trafic": 5,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFBI",
+   "nom": "Poitiers-Biard Airport",
+   "lat": 46.5877,
+   "lon": 0.306666,
+   "zones": [
+    "vendee"
+   ],
+   "pax_annee": 74170,
+   "mois_avec_trafic": 12,
+   "vols_reguliers": true,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFRZ",
+   "nom": "Saint-Nazaire-Montoir Airport",
+   "lat": 47.31142,
+   "lon": -2.152634,
+   "zones": [
+    "bzh",
+    "vendee"
+   ],
+   "pax_annee": 8387,
+   "mois_avec_trafic": 12,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFBN",
+   "nom": "Niort - Marais Poitevin Airport",
+   "lat": 46.313477,
+   "lon": -0.394529,
+   "zones": [
+    "vendee"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFJR",
+   "nom": "Angers Marcé airport",
+   "lat": 47.560299,
+   "lon": -0.312222,
+   "zones": [
+    "vendee"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFLP",
+   "nom": "Annecy Meythet airport",
+   "lat": 45.928947,
+   "lon": 6.0987,
+   "zones": [
+    "isere"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFLU",
+   "nom": "Valence-Chabeuil Airport",
+   "lat": 44.9216,
+   "lon": 4.9699,
+   "zones": [
+    "isere"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFLY",
+   "nom": "Lyon Bron Airport",
+   "lat": 45.727947,
+   "lon": 4.943991,
+   "zones": [
+    "isere"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFOV",
+   "nom": "Laval-Entrammes Airport",
+   "lat": 48.032208,
+   "lon": -0.743999,
+   "zones": [
+    "bzh"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFRD",
+   "nom": "Dinard Pleurtuit Saint-Malo airport",
+   "lat": 48.5877,
+   "lon": -2.07996,
+   "zones": [
+    "bzh"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFRE",
+   "nom": "La Baule-Escoublac Airport",
+   "lat": 47.289398,
+   "lon": -2.34639,
+   "zones": [
+    "bzh",
+    "vendee"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFRF",
+   "nom": "Granville Airport",
+   "lat": 48.883099,
+   "lon": -1.56417,
+   "zones": [
+    "bzh"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFRH",
+   "nom": "Lorient South Brittany (Bretagne Sud) Airport",
+   "lat": 47.760601,
+   "lon": -3.44,
+   "zones": [
+    "bzh"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFRI",
+   "nom": "La Roche-sur-Yon Les Ajoncs Airport",
+   "lat": 46.7019,
+   "lon": -1.37863,
+   "zones": [
+    "vendee"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFRJ",
+   "nom": "Landivisiau Air Base",
+   "lat": 48.5303,
+   "lon": -4.15164,
+   "zones": [
+    "bzh"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFRL",
+   "nom": "Lanvéoc-Poulmic Air Base",
+   "lat": 48.2817,
+   "lon": -4.44502,
+   "zones": [
+    "bzh"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFRO",
+   "nom": "Lannion Airport",
+   "lat": 48.754398,
+   "lon": -3.47166,
+   "zones": [
+    "bzh"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFRQ",
+   "nom": "Quimper-Cornouaille Airport",
+   "lat": 47.973031,
+   "lon": -4.169655,
+   "zones": [
+    "bzh"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFRT",
+   "nom": "Saint-Brieuc-Armor Airport",
+   "lat": 48.538628,
+   "lon": -2.853518,
+   "zones": [
+    "bzh"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFRU",
+   "nom": "Morlaix-Ploujean Airport",
+   "lat": 48.6031990051,
+   "lon": -3.81577992439,
+   "zones": [
+    "bzh"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFRV",
+   "nom": "Vannes-Meucon Airport",
+   "lat": 47.723301,
+   "lon": -2.71856,
+   "zones": [
+    "bzh"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFXA",
+   "nom": "Ambérieu Air Base (BA 278)",
+   "lat": 45.987301,
+   "lon": 5.32844,
+   "zones": [
+    "isere"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {
+  PRESETS, METRIC, evaluate, evaluateAll, level, closeness, sanitizeCriteria,
+  encodeCriteria, decodeCriteria, newCriterion,
+} from "../site/js/engine.js";
+
+const DATA = JSON.parse(fs.readFileSync(new URL("../site/data/communes.json", import.meta.url), "utf8")).communes;
+const byCode = Object.fromEntries(DATA.map(d => [d.c, d]));
+
+test("les données couvrent 1 967 communes avec les champs attendus", () => {
+  assert.equal(DATA.length, 1967);
+  for (const d of DATA) {
+    assert.match(d.c, /^\d{5}$/);
+    assert.equal(typeof d.lat, "number");
+    assert.ok(["Bretagne", "Vendée", "Isère"].includes(d.z));
+  }
+  // chaque indicateur sans paramètre existe dans au moins une commune
+  for (const m of Object.values(METRIC)) if (!m.param) assert.ok(DATA.some(d => typeof d[m.id] === "number"), m.id);
+});
+
+test("niveaux dans les deux sens", () => {
+  const le = {op: "le", ideal: 450, ok: 600, limit: 750};
+  assert.equal(level(le, 400), "ideal");
+  assert.equal(level(le, 600), "ok");
+  assert.equal(level(le, 700), "limite");
+  assert.equal(level(le, 751), "ko");
+  const ge = {op: "ge", ideal: null, ok: 10, limit: 9};
+  assert.equal(level(ge, 12), "ok");
+  assert.equal(level(ge, 9.5), "limite");
+  assert.equal(level(ge, 8), "ko");
+});
+
+test("la note continue décroît quand la valeur s'éloigne", () => {
+  const c = {op: "le", ideal: 450, ok: 600, limit: 750};
+  const s = [300, 450, 500, 600, 700, 750, 850, 1000].map(v => closeness(c, v));
+  for (let i = 1; i < s.length; i++) assert.ok(s[i] <= s[i - 1], `${s}`);
+  assert.equal(s[0], 1);
+  assert.equal(closeness(c, 2000), 0);
+});
+
+test("préréglage d'origine : résultats de référence", () => {
+  const crit = PRESETS.origine.criteria();
+  const {results} = evaluateAll(DATA, crit);
+  const st = c => results.get(c).status;
+  assert.equal(st("38548"), "eligible");   // Villard-de-Lans : ski 12 min, soleil 13 h
+  assert.equal(st("29019"), "exclue");     // Brest : climat trop frais pour une piscine
+  assert.equal(st("29083"), "exclue");     // Île-de-Sein : accès non calculé => éliminée
+  assert.equal(st("35238"), "limite");     // Rennes : budget 125 m² au-dessus de 600 k€
+  const n = s => [...results.values()].filter(r => r.status === s).length;
+  assert.equal(n("eligible") + n("limite") + n("exclue"), 1967);
+  assert.ok(n("eligible") > 800 && n("eligible") < 950, String(n("eligible")));
+});
+
+test("sans critère, tout est éligible", () => {
+  const r = evaluate(byCode["29019"], []);
+  assert.equal(r.status, "eligible");
+  assert.equal(r.res.length, 0);
+});
+
+test("donnée manquante : à vérifier, éliminée ou ignorée selon le choix", () => {
+  const brest = byCode["29019"];  // pas de données de ski en Bretagne
+  const c = {...newCriterion("ski_min", 20)};
+  assert.equal(evaluate(brest, [c]).status, "limite");
+  assert.equal(evaluate(brest, [{...c, missing: "ko"}]).status, "exclue");
+  assert.equal(evaluate(brest, [{...c, missing: "ignore"}]).res.length, 0);
+  assert.equal(evaluate(brest, [{...c, required: false}]).status, "eligible");
+});
+
+test("lien partagé : aller-retour et entrées hostiles", () => {
+  const crit = PRESETS.origine.criteria();
+  const back = decodeCriteria(encodeCriteria(crit));
+  assert.equal(back.length, crit.length);
+  for (let i = 0; i < crit.length; i++) {
+    const {id: _a, ...x} = crit[i], {id: _b, ...y} = back[i];
+    assert.deepEqual(y, x);
+  }
+  assert.ok(encodeCriteria(crit).length < 1200);
+  assert.equal(decodeCriteria("%%%"), null);
+  const s = sanitizeCriteria([
+    {metric: "inconnu", ok: 1},
+    {metric: "pop", ok: "abc", label: "<img src=x onerror=alert(1)>".repeat(10), weight: 99, scope: "x", op: "?"},
+    {metric: "prix_maison", param: 1e9, ok: 1},
+  ]);
+  assert.equal(s.length, 2);
+  assert.equal(s[0].ok, 0);
+  assert.equal(s[0].weight, 10);
+  assert.equal(s[0].scope, "all");
+  assert.equal(s[0].op, "le");
+  assert.ok(s[0].label.length <= 80);
+  assert.equal(s[1].param, 1000);
+});
+
+test("un seuil incohérent est ignoré", () => {
+  const c = {op: "le", ideal: 450, ok: 400, limit: 300};
+  assert.equal(level(c, 420), "ko");
+  assert.equal(level(c, 390), "ok");
+});

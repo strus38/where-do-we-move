@@ -1,0 +1,44 @@
+# Services, santé, fibre et risques (services.json, territoire.json)
+
+## services.json : `scripts/ind_services.py`
+
+Source : Insee, Base permanente des équipements (BPE) 2025, fichier détail géolocalisé
+(https://www.insee.fr/fr/statistiques/8217525, Licence Ouverte 2.0), à placer dans
+`data/sources/insee_bpe/BPE25.zip`.
+
+Pour chaque commune et chaque groupe d'équipements : distance **à vol d'oiseau** de la mairie au plus
+proche (`<groupe>_km`, dans ou hors de la commune) et nombre dans la commune (`<groupe>_nb`).
+
+| Groupe | Codes BPE |
+|---|---|
+| supermarche | B104, B105 |
+| alimentation | B201, B202, B207 |
+| boulangerie | B207 |
+| medecin | D265 |
+| pharmacie | D307 |
+| urgences | D106 |
+| maternite | D107 |
+| ecole | C107, C108, C109 |
+| college | C201 |
+| lycee | C301, C302 |
+| poste | A206, A207, A208 |
+| gare | E107, E108, E109 |
+| piscine | F101 |
+| cinema | F303 |
+
+Limite : la distance par la route est en général 1,2 à 1,5 fois plus longue. Les équipements sans
+coordonnées (rares) sont comptés dans la commune mais pas dans les distances.
+
+## territoire.json : `scripts/ind_territoire.py`
+
+| Champ | Source |
+|---|---|
+| `fibre_pct`, `fibre_locaux` | Arcep, « Le marché du haut et très haut débit fixe (déploiements) », fichier communal 2026 T2 (data.gouv.fr, Licence Ouverte). `fibre_pct` = locaux raccordables FttH / locaux. Fichier `data/sources/arcep/2026t2-commune.zip` |
+| `catnat_inond`, `catnat_terrain`, `catnat_secheresse`, `catnat_total`, `catnat_inond_recent` | Arrêtés de catastrophe naturelle par commune (TACCT, à partir de la base GASPAR), data.gouv.fr, Licence Ouverte 2.0. Fichier `data/sources/georisques/catnat.csv`. « recent » = événements depuis 2005 |
+| `apl_mg`, `apl_mg65` | Drees, Accessibilité potentielle localisée aux médecins généralistes, feuille la plus récente (APL 2024), tous médecins et médecins de 65 ans ou moins (data.gouv.fr, Licence Ouverte 2.0). Fichier `data/sources/drees/apl_mg.xlsx` |
+
+Limites :
+- Un arrêté CatNat compte un sinistre reconnu dans la commune, pas l'exposition d'un terrain donné :
+  pour un bien précis, consulter Géorisques (https://www.georisques.gouv.fr) et l'état des risques.
+- L'APL est calculée pour toute la commune ; sous 2,5 consultations par an et par habitant, la Drees
+  parle de zone sous-dotée.

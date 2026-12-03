@@ -1,0 +1,864 @@
+{
+ "meta": {
+  "source": "SNCF Voyageurs, Horaires SNCF (GTFS)",
+  "url": "https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip",
+  "licence": "ODbL",
+  "feed_version": "2026-12-02",
+  "periode": [
+   "20261202",
+   "20270531"
+  ],
+  "nb_jours": 181,
+  "regle": "trains directs province -> gare parisienne, moyenne >= 1.0/jour sur la période",
+  "genere": "2026-12-03"
+ },
+ "gares": [
+  {
+   "id": "StopArea:OCE87478404",
+   "nom": "Laval",
+   "lat": 48.076255,
+   "lon": -0.760929,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 72,
+   "median_paris": 76,
+   "trains_jour": 8.1,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87484006",
+   "nom": "Angers Saint-Laud",
+   "lat": 47.464649,
+   "lon": -0.55677,
+   "zones": [
+    "bzh",
+    "vendee"
+   ],
+   "min_paris": 81,
+   "median_paris": 96,
+   "trains_jour": 18.3,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87471003",
+   "nom": "Rennes",
+   "lat": 48.103517,
+   "lon": -1.672744,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 87,
+   "median_paris": 92,
+   "trains_jour": 26.3,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87471508",
+   "nom": "Vitré",
+   "lat": 48.122671,
+   "lon": -1.211754,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 109,
+   "median_paris": 111,
+   "trains_jour": 1.5,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87481002",
+   "nom": "Nantes",
+   "lat": 47.217491,
+   "lon": -1.542077,
+   "zones": [
+    "bzh",
+    "vendee"
+   ],
+   "min_paris": 117,
+   "median_paris": 135,
+   "trains_jour": 20.2,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87471300",
+   "nom": "Redon",
+   "lat": 47.652004,
+   "lon": -2.08777,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 122,
+   "median_paris": 137,
+   "trains_jour": 3.8,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87478073",
+   "nom": "Dol-de-Bretagne",
+   "lat": 48.54425,
+   "lon": -1.750536,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 126,
+   "median_paris": 138,
+   "trains_jour": 2.1,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87473009",
+   "nom": "Saint-Brieuc",
+   "lat": 48.50758,
+   "lon": -2.765,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 132,
+   "median_paris": 147,
+   "trains_jour": 10.0,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87478107",
+   "nom": "Saint-Malo",
+   "lat": 48.646859,
+   "lon": -2.004158,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 133,
+   "median_paris": 149,
+   "trains_jour": 3.1,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87473108",
+   "nom": "Lamballe",
+   "lat": 48.46606,
+   "lon": -2.511546,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 133,
+   "median_paris": 138,
+   "trains_jour": 3.1,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87448001",
+   "nom": "Flers",
+   "lat": 48.744785,
+   "lon": -0.573216,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 136,
+   "median_paris": 146,
+   "trains_jour": 2.9,
+   "gare_paris_rapide": "Paris Montparnasse Vaugirard",
+   "types": [
+    "Train TER"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87476606",
+   "nom": "Vannes",
+   "lat": 47.665169,
+   "lon": -2.75245,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 143,
+   "median_paris": 160,
+   "trains_jour": 9.5,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87448159",
+   "nom": "Vire",
+   "lat": 48.846329,
+   "lon": -0.882884,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 153,
+   "median_paris": 164,
+   "trains_jour": 2.9,
+   "gare_paris_rapide": "Paris Montparnasse Vaugirard",
+   "types": [
+    "Train TER"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87473207",
+   "nom": "Guingamp",
+   "lat": 48.555659,
+   "lon": -3.143343,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 158,
+   "median_paris": 165,
+   "trains_jour": 6.9,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87476200",
+   "nom": "Auray",
+   "lat": 47.680085,
+   "lon": -2.999363,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 161,
+   "median_paris": 174,
+   "trains_jour": 6.9,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87481705",
+   "nom": "Saint-Nazaire",
+   "lat": 47.286489,
+   "lon": -2.211079,
+   "zones": [
+    "bzh",
+    "vendee"
+   ],
+   "min_paris": 162,
+   "median_paris": 172,
+   "trains_jour": 4.4,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87447698",
+   "nom": "Villedieu-les-Poêles",
+   "lat": 48.83415,
+   "lon": -1.225418,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 169,
+   "median_paris": 180,
+   "trains_jour": 2.9,
+   "gare_paris_rapide": "Paris Montparnasse Vaugirard",
+   "types": [
+    "Train TER"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87476002",
+   "nom": "Lorient",
+   "lat": 47.755597,
+   "lon": -3.366221,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 169,
+   "median_paris": 189,
+   "trains_jour": 9.5,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87473181",
+   "nom": "Plouaret Trégor",
+   "lat": 48.606422,
+   "lon": -3.466979,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 180,
+   "median_paris": 182,
+   "trains_jour": 1.9,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87447649",
+   "nom": "Folligny",
+   "lat": 48.829946,
+   "lon": -1.407223,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 181,
+   "median_paris": 190,
+   "trains_jour": 2.7,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "Train TER"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87481754",
+   "nom": "La Baule-Escoublac",
+   "lat": 47.288459,
+   "lon": -2.38921,
+   "zones": [
+    "bzh",
+    "vendee"
+   ],
+   "min_paris": 182,
+   "median_paris": 188,
+   "trains_jour": 3.6,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87447680",
+   "nom": "Granville",
+   "lat": 48.838322,
+   "lon": -1.587547,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 188,
+   "median_paris": 201,
+   "trains_jour": 2.7,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "Train TER"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87474338",
+   "nom": "Morlaix",
+   "lat": 48.57797,
+   "lon": -3.832514,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 189,
+   "median_paris": 198,
+   "trains_jour": 6.6,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87476317",
+   "nom": "Quimperlé",
+   "lat": 47.869375,
+   "lon": -3.552693,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 194,
+   "median_paris": 215,
+   "trains_jour": 2.7,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87481788",
+   "nom": "Le Croisic",
+   "lat": 47.289889,
+   "lon": -2.50734,
+   "zones": [
+    "bzh",
+    "vendee"
+   ],
+   "min_paris": 194,
+   "median_paris": 200,
+   "trains_jour": 3.6,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87474007",
+   "nom": "Brest",
+   "lat": 48.38762,
+   "lon": -4.480306,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 201,
+   "median_paris": 229,
+   "trains_jour": 9.1,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87474098",
+   "nom": "Quimper",
+   "lat": 47.994455,
+   "lon": -4.092103,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 205,
+   "median_paris": 225,
+   "trains_jour": 8.9,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87474155",
+   "nom": "Rosporden",
+   "lat": 47.960224,
+   "lon": -3.832702,
+   "zones": [
+    "bzh"
+   ],
+   "min_paris": 209,
+   "median_paris": 230,
+   "trains_jour": 2.7,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87762906",
+   "nom": "Lyon Saint-Exupéry TGV",
+   "lat": 45.721109,
+   "lon": 5.074969,
+   "zones": [
+    "isere"
+   ],
+   "min_paris": 110,
+   "median_paris": 113,
+   "trains_jour": 12.2,
+   "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87723197",
+   "nom": "Lyon Part Dieu",
+   "lat": 45.760596,
+   "lon": 4.859409,
+   "zones": [
+    "isere"
+   ],
+   "min_paris": 112,
+   "median_paris": 124,
+   "trains_jour": 25.5,
+   "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI",
+    "Train TER"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87763029",
+   "nom": "Valence TGV Rhône-Alpes Sud",
+   "lat": 44.991907,
+   "lon": 4.978652,
+   "zones": [
+    "isere"
+   ],
+   "min_paris": 130,
+   "median_paris": 133,
+   "trains_jour": 10.9,
+   "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87722025",
+   "nom": "Lyon Perrache",
+   "lat": 45.748508,
+   "lon": 4.825777,
+   "zones": [
+    "isere"
+   ],
+   "min_paris": 130,
+   "median_paris": 136,
+   "trains_jour": 16.7,
+   "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI",
+    "Train TER"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87761007",
+   "nom": "Valence Ville",
+   "lat": 44.928081,
+   "lon": 4.893288,
+   "zones": [
+    "isere"
+   ],
+   "min_paris": 137,
+   "median_paris": 157,
+   "trains_jour": 2.1,
+   "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87741009",
+   "nom": "Chambéry - Challes-les-Eaux",
+   "lat": 45.571302,
+   "lon": 5.919547,
+   "zones": [
+    "isere"
+   ],
+   "min_paris": 163,
+   "median_paris": 176,
+   "trains_jour": 9.3,
+   "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87747006",
+   "nom": "Grenoble",
+   "lat": 45.191491,
+   "lon": 5.714548,
+   "zones": [
+    "isere"
+   ],
+   "min_paris": 168,
+   "median_paris": 180,
+   "trains_jour": 7.0,
+   "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87764001",
+   "nom": "Montélimar",
+   "lat": 44.558936,
+   "lon": 4.744726,
+   "zones": [
+    "isere"
+   ],
+   "min_paris": 178,
+   "median_paris": 182,
+   "trains_jour": 2.0,
+   "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87741132",
+   "nom": "Aix-les-Bains le Revard",
+   "lat": 45.688161,
+   "lon": 5.909371,
+   "zones": [
+    "isere"
+   ],
+   "min_paris": 180,
+   "median_paris": 197,
+   "trains_jour": 5.0,
+   "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87741645",
+   "nom": "Albertville",
+   "lat": 45.672977,
+   "lon": 6.383167,
+   "zones": [
+    "isere"
+   ],
+   "min_paris": 204,
+   "median_paris": 226,
+   "trains_jour": 2.1,
+   "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87742320",
+   "nom": "Saint-Jean-de-Maurienne Arvan",
+   "lat": 45.277542,
+   "lon": 6.354716,
+   "zones": [
+    "isere"
+   ],
+   "min_paris": 206,
+   "median_paris": 246,
+   "trains_jour": 1.4,
+   "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87746008",
+   "nom": "Annecy",
+   "lat": 45.902047,
+   "lon": 6.121826,
+   "zones": [
+    "isere"
+   ],
+   "min_paris": 223,
+   "median_paris": 227,
+   "trains_jour": 5.0,
+   "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87721332",
+   "nom": "Villefranche-sur-Saône",
+   "lat": 45.984482,
+   "lon": 4.720798,
+   "zones": [
+    "isere"
+   ],
+   "min_paris": 282,
+   "median_paris": 287,
+   "trains_jour": 4.6,
+   "gare_paris_rapide": "Paris Bercy Bourg. Pays d'Auv.",
+   "types": [
+    "Train TER"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87721282",
+   "nom": "Saint-Germain-au-Mont-d'Or",
+   "lat": 45.888431,
+   "lon": 4.804206,
+   "zones": [
+    "isere"
+   ],
+   "min_paris": 291,
+   "median_paris": 297,
+   "trains_jour": 4.6,
+   "gare_paris_rapide": "Paris Bercy Bourg. Pays d'Auv.",
+   "types": [
+    "Train TER"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87575142",
+   "nom": "Châtellerault",
+   "lat": 46.818594,
+   "lon": 0.549279,
+   "zones": [
+    "vendee"
+   ],
+   "min_paris": 76,
+   "median_paris": 92,
+   "trains_jour": 5.1,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87575001",
+   "nom": "Poitiers",
+   "lat": 46.582232,
+   "lon": 0.333136,
+   "zones": [
+    "vendee"
+   ],
+   "min_paris": 78,
+   "median_paris": 88,
+   "trains_jour": 14.2,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87324095",
+   "nom": "Futuroscope",
+   "lat": 46.669918,
+   "lon": 0.377209,
+   "zones": [
+    "vendee"
+   ],
+   "min_paris": 97,
+   "median_paris": 106,
+   "trains_jour": 2.6,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87485300",
+   "nom": "Niort",
+   "lat": 46.319491,
+   "lon": -0.454639,
+   "zones": [
+    "vendee"
+   ],
+   "min_paris": 111,
+   "median_paris": 133,
+   "trains_jour": 6.8,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87485490",
+   "nom": "Saint-Maixent-L'École",
+   "lat": 46.406482,
+   "lon": -0.20132,
+   "zones": [
+    "vendee"
+   ],
+   "min_paris": 117,
+   "median_paris": 124,
+   "trains_jour": 2.1,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87485227",
+   "nom": "Surgères",
+   "lat": 46.113252,
+   "lon": -0.762054,
+   "zones": [
+    "vendee"
+   ],
+   "min_paris": 132,
+   "median_paris": 152,
+   "trains_jour": 5.9,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87485003",
+   "nom": "La Rochelle",
+   "lat": 46.152705,
+   "lon": -1.145853,
+   "zones": [
+    "vendee"
+   ],
+   "min_paris": 148,
+   "median_paris": 175,
+   "trains_jour": 6.8,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "OUIGO",
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87486019",
+   "nom": "La Roche-sur-Yon",
+   "lat": 46.672075,
+   "lon": -1.43566,
+   "zones": [
+    "vendee"
+   ],
+   "min_paris": 178,
+   "median_paris": 185,
+   "trains_jour": 2.0,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87486449",
+   "nom": "Les Sables-d'Olonne",
+   "lat": 46.500032,
+   "lon": -1.781116,
+   "zones": [
+    "vendee"
+   ],
+   "min_paris": 204,
+   "median_paris": 212,
+   "trains_jour": 1.9,
+   "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  }
+ ]
+}
