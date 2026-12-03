@@ -226,7 +226,7 @@ export const PRESETS = {
 
 // Assistant de départ : quelques réponses simples deviennent des règles ordinaires (modifiables ensuite).
 // r = {budget (€), surface (m²), acces (min ou null), paris (bool), cadre ("mer" | "montagne" | "tout"),
-//      priorites: ["sante", "ecoles", "commerces", "fibre", "risques", "calme", "impots"]}
+//      priorites: ["sante", "ecoles", "commerces", "fibre", "risques", "calme", "impots", "revenus"]}
 export const PRIORITES = {
   sante: {label: "🩺 Médecin et hôpital proches", regles: [
     {label: "Médecin généraliste", metric: "s_medecin", op: "le", ok: 5, limit: 10},
@@ -246,6 +246,8 @@ export const PRIORITES = {
     {label: "Cambriolages", metric: "cambriolages", op: "le", ok: 4, limit: 7, missing: "ignore"}]},
   impots: {label: "💶 Taxe foncière modérée", regles: [
     {label: "Taxe foncière", metric: "tf_taux", op: "le", ok: 40, limit: 50}]},
+  revenus: {label: "💰 Habitants plutôt aisés", regles: [
+    {label: "Niveau de vie médian", metric: "niv_vie", op: "ge", ok: 27500, limit: 24500, missing: "ignore"}]},
   handball: {label: "🤾 Club de handball proche", regles: [
     {label: "Club de handball", metric: "hb_km", op: "le", ok: 5, limit: 12}]},
   soleil: {label: "☀️ Étés chauds", regles: [
