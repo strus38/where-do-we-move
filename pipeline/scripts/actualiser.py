@@ -36,6 +36,19 @@ def dgouv(jeu, titre, fmt=None):
     return url
 
 
+def melodi(jeu):
+    """Fichier CSV d'un jeu du catalogue de l'Insee (API Melodi, sans clé) : le millésime le plus récent."""
+    def url():
+        d = json.load(urllib.request.urlopen(urllib.request.Request(
+            "https://api.insee.fr/melodi/catalog/" + jeu, headers=UA), timeout=60))
+        ps = [p for p in d["product"] if p["id"].endswith("_CSV_FR")]
+        if not ps:
+            raise LookupError(f"aucun fichier CSV dans {jeu}")
+        p = max(ps, key=lambda p: p["id"])
+        return p["accessURL"], p["id"]
+    return url
+
+
 def overpass(requete):
     return ("overpass", requete)
 
@@ -59,6 +72,8 @@ SOURCES = {
     "openskimap/ski_areas.csv": "https://tiles.openskimap.org/csv/ski_areas.csv",
     "openskimap/lifts.csv": "https://tiles.openskimap.org/csv/lifts.csv",
     "sport/clubs-data-*.csv": dgouv("53699ebba3a729239d205f58", r"^clubs-data-\d{4}\.csv$"),
+    "revenus/filosofi_cc.zip": melodi("DS_FILOSOFI_CC"),
+    "revenus/ircom.zip": dgouv("536998cba3a729239d20505e", r"^Imp.t sur les revenus de \d{4} d.clar.s en \d{4} par collectivit"),
     "sport/communes_centres.json": "https://geo.api.gouv.fr/communes?fields=code,centre&format=json",
     # contours détaillés des communes (rattachement des ventes DVF) : non versionnés, retéléchargés ici
     **{f"geo/com_{d}.geojson": f"https://geo.api.gouv.fr/departements/{d}/communes?fields=code,nom&format=geojson&geometry=contour"
@@ -82,6 +97,7 @@ ETAPES = [
     ("ventes DVF", ["scripts/dvf_telecharger.py"], [], []),
     ("prix DVF", ["../scripts/dvf_prix.py", "dvf_raw", "base", "prix.json"], ["étape ventes DVF"] + [f"geo/com_{d}.geojson" for d in DEPS_DVF], ["prix.json", "ventes.json"]),
     ("handball", ["scripts/ind_sport.py"], ["sport/clubs-data-*.csv", "sport/communes_centres.json"], ["sport.json"]),
+    ("revenus", ["scripts/ind_revenus.py"], ["revenus/filosofi_cc.zip", "revenus/ircom.zip"], ["revenus.json"]),
     ("proximités", ["scripts/ind_proximites.py", "--telecharger"], [], ["proximites.json"]),
     ("photos", ["scripts/photos_wikidata.py"], [], ["photos.json"]),
     ("export", ["scripts/export_site.py"], [], []),

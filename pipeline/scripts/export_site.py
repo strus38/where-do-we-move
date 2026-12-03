@@ -99,6 +99,7 @@ def main():
     services, serv_j = charger("services.json")
     terr, terr_j = charger("territoire.json")
     vie, _ = charger("vie_locale.json")
+    rev, _ = charger("revenus.json")
     prox, _ = charger("proximites.json")
     sport, _ = charger("sport.json")
     cps, _ = charger("base/codes_postaux.json", None)
@@ -158,6 +159,8 @@ def main():
             "tf_taux": (vie.get(code) or {}).get("tf_taux"), "tf_moyen": (vie.get(code) or {}).get("tf_moyen"), "cambriolages": (vie.get(code) or {}).get("cambriolages"),
             "violences": (vie.get(code) or {}).get("violences"), "ips": (vie.get(code) or {}).get("ips"),
             "ips_ecoles": (vie.get(code) or {}).get("ips_ecoles"),
+            # Revenus (Insee Filosofi, DGFiP IRCOM)
+            **{k: (rev.get(code) or {}).get(k) for k in ("niv_vie", "pauvrete", "rfr_moyen", "imposes_pct")},
             # Proximités (OpenStreetMap, ODbL) : centrale nucléaire, centre de données, à vol d'oiseau
             "nucl_km": (prox.get(code) or {}).get("nucleaire_km"), "nucl_nom": (prox.get(code) or {}).get("nucleaire_nom"),
             "dc_km": (prox.get(code) or {}).get("datacenter_km"), "dc_nom": (prox.get(code) or {}).get("datacenter_nom"),

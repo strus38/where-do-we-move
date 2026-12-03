@@ -537,7 +537,7 @@ function dessinerFiche(d, neuve = false) {
     const ctx = m.ctx && m.ctx(d);
     (parGroupe[m.group] ??= []).push(el("tr", {title: m.desc || ""}, el("td", {text: m.label}), el("td", {text: m.fmt(v) + (ctx ? ` (${ctx})` : "")})));
   }
-  const ICONES = {Prix: "💶", "Accès": "🚄", Services: "🏪", Risques: "🌧️", Montagne: "🎿", Climat: "☀️", Commune: "📍", "Vie locale": "🏘️", Sport: "🤾"};
+  const ICONES = {Prix: "💶", "Accès": "🚄", Services: "🏪", Risques: "🌧️", Montagne: "🎿", Climat: "☀️", Commune: "📍", "Vie locale": "🏘️", Revenus: "💰", Sport: "🤾"};
   corps.append(el("h3", {text: "Tout savoir"}));
   for (const [g, lignes] of Object.entries(parGroupe)) {
     corps.append(el("details", {class: "donnees"}, el("summary", {text: `${ICONES[g] || ""} ${g}`}), el("table", {}, ...lignes)));

@@ -130,3 +130,15 @@ test("mon lieu : distance au point choisi, point hors France refusé", () => {
   assert.equal(sanitizeCriteria([{metric: "prix_m2", ok: 3000, lieu: {lat: 48, lon: -1}}])[0].lieu, null);
   assert.equal(valueOf({metric: "lieu_km", lieu: null}, {lat: 48, lon: -1}), null);
 });
+
+test("revenus : niveau de vie (Insee) et revenu fiscal (DGFiP)", () => {
+  const rennes = byCode["35238"];
+  assert.ok(rennes.niv_vie > 15000 && rennes.niv_vie < 40000);
+  assert.ok(rennes.rfr_moyen > 15000 && rennes.imposes_pct > 20 && rennes.imposes_pct < 80);
+  // le revenu fiscal couvre presque toutes les communes, le niveau de vie la grande majorité
+  assert.ok(DATA.filter(d => typeof d.rfr_moyen === "number").length > 2350);
+  assert.ok(DATA.filter(d => typeof d.niv_vie === "number").length > 2200);
+  const regle = newCriterion("niv_vie", 1_000_000);
+  assert.equal(evaluate(rennes, [regle]).status, "exclue");
+  assert.equal(evaluate(rennes, [newCriterion("niv_vie", 10000)]).status, "eligible");
+});
