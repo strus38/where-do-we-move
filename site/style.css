@@ -463,3 +463,8 @@ dialog.decouvrir { width: min(440px, calc(100vw - 16px)); max-height: calc(100vh
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Ordinateur sans carte graphique (détecté par carte.js) : le flou derrière les panneaux oblige le navigateur à
+   recalculer la carte sous chaque panneau à chaque image ; les fonds sont déjà presque opaques. */
+.rendu-lent *, .rendu-lent dialog::backdrop { backdrop-filter: none !important; }
+.rendu-lent .logo-icone { animation: none; }

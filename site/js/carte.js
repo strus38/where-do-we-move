@@ -29,13 +29,30 @@ const OPACITE = ["case",
   0.62];
 const NOTE_COULEUR = ["match", ["get", "note"], 1, "#f472b6", 2, "#38bdf8", 3, "#94a3b8", "#475569"];
 
+// Rendu WebGL sans carte graphique (pilote logiciel) : chaque image est calculée par le processeur.
+function renduLogiciel() {
+  try {
+    const gl = document.createElement("canvas").getContext("webgl2") || document.createElement("canvas").getContext("webgl");
+    if (!gl) return true;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const nom = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "";
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return /SwiftShader|Basic Render|llvmpipe|softpipe|Software/i.test(nom);
+  } catch { return false; }
+}
+
 export async function creerCarte({conteneur, contours, padding, surSurvol, surClic, reduit}) {
   const ml = window.maplibregl;
   if (!ml) throw new Error("la bibliothèque de carte n'a pas pu être chargée");
+  // Sans carte graphique : une image par pixel d'écran (pas 1,25 ou 2 par pixel), pas d'animation continue,
+  // et la page retire ses effets de flou au-dessus de la carte (classe rendu-lent, voir style.css).
+  const lent = renduLogiciel();
+  if (lent) document.documentElement.classList.add("rendu-lent");
   const map = new ml.Map({
     container: conteneur, style: STYLE, bounds: [[-12, 41], [12, 52]],
     attributionControl: {compact: true}, dragRotate: false, pitchWithRotate: false,
-    minZoom: 4, maxZoom: 14, renderWorldCopies: false,
+    minZoom: 4, maxZoom: 14, renderWorldCopies: false, fadeDuration: lent ? 0 : 300,
+    ...(lent ? {pixelRatio: 1} : {}),
   });
   map.touchZoomRotate.disableRotation();
   map.keyboard.disableRotation();
@@ -52,6 +69,13 @@ export async function creerCarte({conteneur, contours, padding, surSurvol, surCl
   // à chaque niveau de zoom : le zoom reste fluide.
   map.addSource("communes", {type: "geojson", data: contours.communes, promoteId: "c", maxzoom: 10});
   map.addSource("deps", {type: "geojson", data: contours.deps, maxzoom: 10});
+  // Survol et commune choisie : petites sources à part, remplies avec les seuls contours concernés. Changer le
+  // filtre d'une couche de la source « communes » ferait redécouper toutes ses tuiles à chaque commune survolée.
+  const vide = {type: "FeatureCollection", features: []};
+  const PAR_C = new Map(contours.communes.features.map(f => [f.properties.c, f]));
+  const formes = codes => ({type: "FeatureCollection", features: codes.map(c => PAR_C.get(c)).filter(Boolean)});
+  map.addSource("survol", {type: "geojson", data: vide, maxzoom: 10});
+  map.addSource("choix", {type: "geojson", data: vide, maxzoom: 10});
   map.addSource("avis", {type: "geojson", data: {type: "FeatureCollection", features: []}});
   map.addLayer({id: "communes-fond", type: "fill", source: "communes",
     paint: {"fill-color": COULEUR, "fill-opacity": OPACITE, "fill-opacity-transition": {duration: 400}}}, avant);
@@ -59,18 +83,13 @@ export async function creerCarte({conteneur, contours, padding, surSurvol, surCl
     paint: {"line-color": "#e2e8f0", "line-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0.05, 10, 0.25], "line-width": 0.5}}, avant);
   map.addLayer({id: "deps-trait", type: "line", source: "deps",
     paint: {"line-color": "#cbd5e1", "line-opacity": 0.55, "line-width": ["interpolate", ["linear"], ["zoom"], 6, 0.8, 10, 2]}}, avant);
-  // Survol (carte ou liste) : contour blanc, filtré sur les communes survolées. Sans filtre, la couche tracerait
-  // à chaque image le contour des 2 390 communes (même d'épaisseur nulle) : lourd sans carte graphique.
-  map.addLayer({id: "communes-halo", type: "line", source: "communes",
-    filter: ["in", ["get", "c"], ["literal", []]],
+  // Survol (carte ou liste) : contour blanc des seules communes survolées
+  map.addLayer({id: "communes-halo", type: "line", source: "survol",
     paint: {"line-color": "#ffffff", "line-opacity": 0.9, "line-width": 2.5}});
-  // Commune choisie : halo doré dans une couche à part, filtrée sur elle seule ; son épaisseur est une simple
-  // valeur, l'animer ne redessine pas les autres communes.
-  map.addLayer({id: "communes-glow", type: "line", source: "communes",
-    filter: ["==", ["get", "c"], ""],
+  // Commune choisie : halo doré
+  map.addLayer({id: "communes-glow", type: "line", source: "choix",
     paint: {"line-color": "#fde68a", "line-width": 6, "line-blur": 3, "line-opacity": 0.9}});
-  map.addLayer({id: "communes-sel", type: "line", source: "communes",
-    filter: ["==", ["get", "c"], ""],
+  map.addLayer({id: "communes-sel", type: "line", source: "choix",
     paint: {"line-color": "#fffbeb", "line-width": 2}});
   map.addLayer({id: "avis-points", type: "circle", source: "avis",
     paint: {"circle-radius": ["interpolate", ["linear"], ["zoom"], 6, 4, 11, 8], "circle-color": NOTE_COULEUR,
@@ -83,20 +102,31 @@ export async function creerCarte({conteneur, contours, padding, surSurvol, surCl
     map.setFeatureState({source: "communes", id: code}, s);
     if ("hov" in s && s.hov !== survoles.has(code)) {
       if (s.hov) survoles.add(code); else survoles.delete(code);
-      map.setFilter("communes-halo", ["in", ["get", "c"], ["literal", [...survoles]]]);
+      map.getSource("survol").setData(formes([...survoles]));
     }
   };
-  map.on("mousemove", "communes-fond", e => {
-    const code = e.features[0]?.properties.c;
+  // Suivi de la souris : une seule recherche de commune par image affichée (pas une par mouvement), et aucune
+  // pendant un glisser ou un zoom, où l'infobulle et le contour de survol suivraient de toute façon en retard.
+  let point = null, prevu = false;
+  const survoler = () => {
+    prevu = false;
+    if (!point || map.isMoving()) return;
+    const code = map.queryRenderedFeatures(point, {layers: ["communes-fond"]})[0]?.properties.c ?? null;
     if (code !== survol) { etat(survol, {hov: false}); survol = code; etat(survol, {hov: true}); }
-    map.getCanvas().style.cursor = "pointer";
-    surSurvol(code, e.point);
-  });
-  map.on("mouseleave", "communes-fond", () => {
-    etat(survol, {hov: false}); survol = null;
-    map.getCanvas().style.cursor = "";
+    map.getCanvas().style.cursor = code && !attente ? "pointer" : attente ? "crosshair" : "";
+    surSurvol(code, point);
+  };
+  const quitter = () => {
+    point = null;
+    if (survol) { etat(survol, {hov: false}); survol = null; }
     surSurvol(null);
+  };
+  map.on("mousemove", e => {
+    point = e.point;
+    if (!prevu) { prevu = true; requestAnimationFrame(survoler); }
   });
+  map.on("movestart", quitter);
+  map.on("mouseout", quitter);
   // Un clic choisit une commune, sauf quand l'utilisateur place « mon lieu » : le prochain clic donne alors le point.
   let attente = null;
   map.on("click", e => {
@@ -143,18 +173,19 @@ export async function creerCarte({conteneur, contours, padding, surSurvol, surCl
   let marqueur = null;
 
   // Halo de la commune choisie qui « respire » (sauf si l'utilisateur préfère moins d'animations).
+  // Mis en pause pendant les déplacements de la carte : chaque changement redessine toute la carte.
   let t0 = performance.now();
   let derniere = 0;
   const respirer = t => {
     // ~20 images/s suffisent pour une respiration lente ; rien tant qu'aucune commune n'est choisie
-    if (selection && t - derniere > 50) {
+    if (selection && t - derniere > 50 && !map.isMoving()) {
       derniere = t;
       const k = (Math.sin((t - t0) / 450) + 1) / 2;
       map.setPaintProperty("communes-glow", "line-width", 4 + 6 * k);
     }
     requestAnimationFrame(respirer);
   };
-  if (!reduit) requestAnimationFrame(respirer);
+  if (!reduit && !lent) requestAnimationFrame(respirer);
 
   const pad = () => (typeof padding === "function" ? padding() : padding || 40);
   const api = {
@@ -164,8 +195,7 @@ export async function creerCarte({conteneur, contours, padding, surSurvol, surCl
       etat(selection, {sel: false});
       selection = code;
       etat(selection, {sel: true});
-      map.setFilter("communes-sel", ["==", ["get", "c"], code || ""]);
-      map.setFilter("communes-glow", ["==", ["get", "c"], code || ""]);
+      map.getSource("choix").setData(formes(code ? [code] : []));
     },
     allerA(zone) {
       map.fitBounds(VUES[zone] && zone ? VUES[zone] : ETROIT() ? OUEST : VUES[""], {padding: pad(), duration: reduit ? 0 : 2200, essential: true});

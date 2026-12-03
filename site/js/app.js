@@ -668,16 +668,19 @@ function toast(titre, texte = "") {
   setTimeout(() => t.remove(), 3800);
 }
 
+let bulle = null;  // commune affichée dans l'infobulle : la souris qui bouge dans la même commune ne la redessine pas
 function infobulle(code, point) {
   const ib = $("#infobulle");
-  if (!code || MOBILE()) { ib.hidden = true; return; }
+  if (!code || MOBILE()) { ib.hidden = true; bulle = null; return; }
+  ib.style.transform = `translate(${point.x + 14}px, ${point.y + 14}px)`;
+  if (code === bulle && !ib.hidden) return;
+  bulle = code;
   const d = PAR_CODE.get(code), r = eval_.results.get(code), rang = rangs.get(code);
   // replaceChildren écrirait « null » en texte : les morceaux absents sont retirés avant.
   ib.replaceChildren(...[el("b", {text: d.n}),
     el("span", {class: "s-" + r.status, text: `${STATUT[r.status]} · score ${nombre(r.score)}${rang ? ` · #${rang}` : ""}`}),
     avis[code]?.note ? el("span", {text: BADGES[avis[code].note].join(" ")}) : null].filter(Boolean));
   ib.hidden = false;
-  ib.style.transform = `translate(${point.x + 14}px, ${point.y + 14}px)`;
 }
 
 function recherche() {
