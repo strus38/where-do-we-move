@@ -157,7 +157,8 @@ export const METRICS = [
    fmt: v => `${num(v, 1)} h/jour`, desc: "Ordre de grandeur régional, peu de stations."},
 
   {id: "tf_taux", group: "Vie locale", label: "Taux de taxe foncière (bâti)", unit: "%", op: "le", fmt: v => `${num(v, 1)} %`,
-   desc: "Taux applicable en 2025 : commune, intercommunalité, syndicats, taxe spéciale d'équipement et GEMAPI (DGFiP, fichier REI 2025), hors ordures ménagères. La taxe payée = ce taux × la valeur locative cadastrale du bien, qui varie beaucoup d'une maison à l'autre."},
+   ctx: d => [d.tf_moyen ? `≈ ${num(d.tf_moyen)} € par avis en moyenne dans la commune` : "", "médiane du site ≈ 39 %"].filter(Boolean).join(" ; "),
+   desc: "Ce n'est pas un montant : c'est le pourcentage appliqué à la base du bien (la moitié de sa valeur locative cadastrale, un loyer annuel théorique fixé par les impôts). Exemple : maison de valeur locative 3 000 €, base 1 500 €, taux 40 % → environ 600 € par an. Taux 2025 cumulé : commune, intercommunalité, syndicats, taxe spéciale d'équipement et GEMAPI (DGFiP, fichier REI 2025), hors ordures ménagères. Le montant moyen par avis (base de la commune ÷ nombre de comptes de propriétaires × taux) inclut entreprises et appartements : un ordre de grandeur, pas la taxe d'une maison donnée."},
   {id: "cambriolages", group: "Vie locale", label: "Cambriolages de logement", unit: "‰ logements", op: "le", missing: "ignore",
    fmt: v => `${num(v, 1)} pour 1 000 logements`,
    desc: "Délinquance enregistrée par la police et la gendarmerie, moyenne 2023-2025 (ministère de l'Intérieur, SSMSI). Le ministère ne publie pas les petits nombres : la plupart des petites communes n'ont pas de valeur (la règle les ignore par défaut)."},

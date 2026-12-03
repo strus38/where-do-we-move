@@ -7,6 +7,8 @@ Sources (Licence Ouverte 2.0), à placer dans data/sources/ :
     -> dgfip/REI-2025.zip. Taux de taxe foncière sur les propriétés bâties applicable dans la commune =
     commune (E12) + syndicats (E22) + intercommunalité (E32) + taxe spéciale d'équipement (E52) + GEMAPI (E52gGEMAPI).
     Hors taxe d'enlèvement des ordures ménagères.
+    Montant moyen par avis ≈ base nette communale (E11) / nombre d'articles (E14) × ce taux. Un article est un
+    compte de propriétaire dans la commune (particulier ou entreprise, un ou plusieurs locaux) : ordre de grandeur.
   - Ministère de l'Intérieur (SSMSI), base statistique communale de la délinquance enregistrée par la police
     et la gendarmerie, 2016-2025, géographie 2026
     https://www.data.gouv.fr/datasets/bases-statistiques-communale-departementale-et-regionale-de-la-delinquance-enregistree-par-la-police-et-la-gendarmerie-nationales
@@ -44,7 +46,7 @@ def taxe_fonciere(codes):
     z = zipfile.ZipFile(os.path.join(SRC, "dgfip", "REI-2025.zip"))
     lecteur = csv.reader(io.TextIOWrapper(z.open("REI_2025.csv"), encoding="latin-1"), delimiter=";")
     h = next(lecteur)
-    i = {k: h.index(k) for k in ("DEP", "COM", "E12", "E22", "E32", "E52", "E52gGEMAPI")}
+    i = {k: h.index(k) for k in ("DEP", "COM", "E11", "E12", "E14", "E22", "E32", "E52", "E52gGEMAPI")}
     out = {}
     for row in lecteur:
         code = row[i["DEP"]].zfill(2) + row[i["COM"]].zfill(3)
@@ -53,7 +55,9 @@ def taxe_fonciere(codes):
         parts = [nombre(row[i[k]]) for k in ("E12", "E22", "E32", "E52", "E52gGEMAPI")]
         if parts[0] is None:
             continue
-        out[code] = round(sum(p or 0 for p in parts), 2)
+        taux = round(sum(p or 0 for p in parts), 2)
+        base, articles = nombre(row[i["E11"]]), nombre(row[i["E14"]])
+        out[code] = {"tf_taux": taux, "tf_moyen": round(base / articles * taux / 100) if base and articles else None}
     return out
 
 
@@ -95,11 +99,12 @@ def main():
     tf, de, ip = taxe_fonciere(codes), delinquance(codes), ips(codes)
     out = {}
     for c in sorted(codes):
-        rec = {"tf_taux": tf.get(c), **{k: v for k, v in (de.get(c) or {}).items()}, **(ip.get(c) or {})}
+        rec = {**(tf.get(c) or {}), **{k: v for k, v in (de.get(c) or {}).items()}, **(ip.get(c) or {})}
         out[c] = {k: v for k, v in rec.items() if v is not None}
     meta = {
         "sources": {
             "tf_taux": "DGFiP, REI 2025 : taux de taxe foncière bâtie applicable (commune + syndicats + intercommunalité + TSE + GEMAPI), en %",
+            "tf_moyen": "DGFiP, REI 2025 : base nette communale (E11) / nombre d'articles (E14) × taux ci-dessus, en euros par avis",
             "cambriolages": "SSMSI, délinquance enregistrée, moyenne 2023-2025, cambriolages de logement pour 1 000 logements",
             "violences": "SSMSI, délinquance enregistrée, moyenne 2023-2025, violences physiques hors cadre familial pour 1 000 habitants",
             "ips": "Éducation nationale, IPS des écoles, moyenne des écoles de la commune, rentrée la plus récente",

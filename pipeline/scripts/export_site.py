@@ -155,7 +155,7 @@ def main():
             "catnat_inond_rec": t.get("catnat_inond_recent"), "catnat_terrain": t.get("catnat_terrain"),
             "catnat_tempete": t.get("catnat_tempete"),
             # Vie locale (DGFiP REI 2025, SSMSI 2023-2025, Éducation nationale IPS)
-            "tf_taux": (vie.get(code) or {}).get("tf_taux"), "cambriolages": (vie.get(code) or {}).get("cambriolages"),
+            "tf_taux": (vie.get(code) or {}).get("tf_taux"), "tf_moyen": (vie.get(code) or {}).get("tf_moyen"), "cambriolages": (vie.get(code) or {}).get("cambriolages"),
             "violences": (vie.get(code) or {}).get("violences"), "ips": (vie.get(code) or {}).get("ips"),
             "ips_ecoles": (vie.get(code) or {}).get("ips_ecoles"),
             # Proximités (OpenStreetMap, ODbL) : centrale nucléaire, centre de données, à vol d'oiseau

@@ -535,7 +535,7 @@ function dessinerFiche(d, neuve = false) {
     const v = d[m.id];
     if (typeof v !== "number") continue;
     const ctx = m.ctx && m.ctx(d);
-    (parGroupe[m.group] ??= []).push(el("tr", {}, el("td", {text: m.label}), el("td", {text: m.fmt(v) + (ctx ? ` (${ctx})` : "")})));
+    (parGroupe[m.group] ??= []).push(el("tr", {title: m.desc || ""}, el("td", {text: m.label}), el("td", {text: m.fmt(v) + (ctx ? ` (${ctx})` : "")})));
   }
   const ICONES = {Prix: "💶", "Accès": "🚄", Services: "🏪", Risques: "🌧️", Montagne: "🎿", Climat: "☀️", Commune: "📍", "Vie locale": "🏘️", Sport: "🤾"};
   corps.append(el("h3", {text: "Tout savoir"}));
