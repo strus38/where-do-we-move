@@ -9,6 +9,8 @@ const num = (v, dec = 0) => v.toLocaleString("fr-FR", {maximumFractionDigits: de
 const ISERE = "Isère uniquement";
 const BPE = "Distance à vol d'oiseau de la mairie au plus proche, dans ou hors de la commune (Insee, BPE 2025). Par la route, compter 1,2 à 1,5 fois plus.";
 const CATNAT = "Nombre d'arrêtés de catastrophe naturelle publiés pour la commune (base GASPAR). Mesure les sinistres reconnus, pas l'exposition de chaque parcelle : consulter Géorisques.";
+const GASPAR = "Source : Géorisques, base GASPAR (novembre 2026).";
+const DDRM = "Risque listé pour la commune dans le dossier départemental des risques majeurs (DDRM, base GASPAR de Géorisques) : la commune est concernée, pas forcément chaque terrain. Chaque préfecture remplit ce dossier à sa façon.";
 const SKI = "Domaines skiables en activité OpenSkiMap / OpenStreetMap, route OSRM jusqu'au pied des remontées, sans neige ni fermeture de col. Isère uniquement.";
 
 // Indicateurs disponibles. op = sens par défaut (le : plus bas = mieux, ge : plus haut = mieux).
@@ -71,6 +73,44 @@ export const METRICS = [
    fmt: v => `${num(v)} arrêtés`, desc: CATNAT},
   {id: "catnat_terrain", group: "Risques", label: "Arrêtés CatNat mouvement de terrain depuis 1982", unit: "arrêtés", op: "le",
    fmt: v => `${num(v)} arrêtés`, desc: CATNAT},
+  {id: "ppri", group: "Risques", label: "Plan de prévention des inondations (PPRI)", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
+   desc: `Un PPR inondation est en vigueur ou prescrit sur la commune : une partie du territoire est reconnue inondable. ${GASPAR}`},
+  {id: "azi", group: "Risques", label: "Zone inondable cartographiée (atlas AZI)", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
+   desc: `La commune figure dans un atlas des zones inondables. ${GASPAR}`},
+  {id: "rq_inond", group: "Risques", label: "Risque inondation recensé", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
+   desc: `Tous types : cours d'eau, ruissellement, nappe, submersion marine. ${DDRM}`},
+  {id: "rq_crue", group: "Risques", label: "Débordement de cours d'eau recensé", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
+   desc: `Crue lente ou rapide. ${DDRM}`},
+  {id: "rq_crue_rapide", group: "Risques", label: "Crue rapide ou torrentielle recensée", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
+   desc: `${DDRM}`},
+  {id: "rq_ruissellement", group: "Risques", label: "Ruissellement et coulées de boue recensés", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
+   desc: `${DDRM}`},
+  {id: "rq_nappe", group: "Risques", label: "Remontée de nappe recensée", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
+   desc: `${DDRM}`},
+  {id: "rq_submersion", group: "Risques", label: "Submersion marine recensée", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
+   desc: `${DDRM}`},
+  {id: "rq_littoral", group: "Risques", label: "Recul du trait de côte ou avancée dunaire", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
+   desc: `${DDRM}`},
+  {id: "rq_terrain", group: "Risques", label: "Mouvement de terrain recensé", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
+   desc: `Glissements, éboulements, cavités, tassements. ${DDRM}`},
+  {id: "pprmt", group: "Risques", label: "Plan de prévention mouvements de terrain", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
+   desc: `PPR mouvement de terrain en vigueur ou prescrit. ${GASPAR}`},
+  {id: "rq_tempete", group: "Risques", label: "Tempête recensée (dossier départemental)", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
+   desc: `Attention : la Bretagne (22, 35, 56) et les communes ajoutées autour de Rennes le notent partout, le Finistère, la Vendée et l'Isère nulle part. Ne distingue pas une commune de sa voisine. ${DDRM}`},
+  {id: "rq_feu", group: "Risques", label: "Feu de forêt recensé", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
+   desc: `${DDRM}`},
+  {id: "rq_avalanche", group: "Risques", label: "Avalanche recensée", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
+   desc: `${DDRM}`},
+  {id: "rq_barrage", group: "Risques", label: "Zone exposée à une rupture de barrage", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
+   desc: `${DDRM}`},
+  {id: "rq_industriel", group: "Risques", label: "Risque industriel recensé", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
+   desc: `Site Seveso ou équivalent à proximité. ${DDRM}`},
+  {id: "rq_nucleaire", group: "Risques", label: "Risque nucléaire recensé", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
+   desc: `${DDRM}`},
+  {id: "rq_nb", group: "Risques", label: "Nombre de risques naturels recensés", unit: "risques", op: "le",
+   fmt: v => `${num(v)} risque${v > 1 ? "s" : ""}`, desc: `Parmi : débordement de cours d'eau, ruissellement, nappe, submersion, mouvement de terrain, tempête, feu de forêt, avalanche, séisme. ${DDRM}`},
+  {id: "catnat_tempete", group: "Risques", label: "Arrêtés CatNat tempête depuis 1982", unit: "arrêtés", op: "le",
+   fmt: v => `${num(v)} arrêtés`, desc: `${CATNAT} Surtout les tempêtes de 1987 et 1999 : peu discriminant. Les vents violents relèvent en général de l'assurance « tempête », hors CatNat.`},
   {id: "catnat", group: "Risques", label: "Arrêtés CatNat, tous risques, depuis 1982", unit: "arrêtés", op: "le",
    fmt: v => `${num(v)} arrêtés`, desc: `${CATNAT} Inclut la sécheresse (retrait-gonflement des argiles) et les tempêtes.`},
 

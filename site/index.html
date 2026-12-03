@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Où poser nos valises ? Communes et critères</title>
-<meta name="description" content="Explorez sur une carte 1 967 communes de Bretagne, Vendée et Isère selon vos propres critères : prix, accès à Paris, services, fibre, risques, climat, ski, soleil.">
+<meta name="description" content="Explorez sur une carte 1 999 communes de Bretagne (et autour de Rennes), Vendée et Isère selon vos propres critères : prix, accès à Paris, services, fibre, risques, climat, ski, soleil.">
 <meta name="theme-color" content="#0b1020">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css"
  integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
@@ -129,7 +129,9 @@
   <li><b>Accès</b> : temps de route OSRM sur les données OpenStreetMap, en circulation fluide (souvent 10 à 25 % trop optimistes). Gares : au moins un train direct par jour vers Paris dans les horaires SNCF (GTFS, déc. 2026-mai 2027). Aéroports : trafic toute l'année et ≥ 50 000 passagers (DGAC 2025). Îles sans pont : accès non calculé.</li>
   <li><b>Ski et soleil</b> : Isère uniquement. Montagne = zone loi Montagne (DGALN) et mairie ≥ 600 m. Stations OpenSkiMap / OpenStreetMap ; certaines petites stations ferment faute de neige. Soleil : horizon calculé sur le relief IGN RGE ALTI (grille 55 m), sans arbres, bâtiments ni nuages.</li>
   <li><b>Climat</b> : Météo-France, données mensuelles 2011-2025, interpolées avec correction d'altitude. Le modèle ignore la distance à la mer : prudence sur le littoral.</li>
-  <li><b>Services et risques</b> : distances à vol d'oiseau aux équipements (Insee BPE 2025) ; fibre (Arcep, 2026 T2) ; accès aux médecins (APL Drees 2024) ; arrêtés de catastrophe naturelle (GASPAR), qui comptent des sinistres reconnus et non l'exposition d'un terrain : consulter Géorisques pour un bien précis.</li>
+  <li><b>Services et risques</b> : distances à vol d'oiseau aux équipements (Insee BPE 2025) ; fibre (Arcep, 2026 T2) ; accès aux médecins (APL Drees 2024) ; arrêtés de catastrophe naturelle et risques listés par commune dans les dossiers départementaux des risques majeurs, plans de prévention et atlas des zones inondables (Géorisques, base GASPAR). Ils décrivent la commune, pas un terrain : consulter Géorisques pour un bien précis. Chaque préfecture remplit son dossier à sa façon (ex. tempête notée partout en Ille-et-Vilaine, nulle part en Vendée).</li>
+  <li><b>Périmètre</b> : Bretagne (22, 29, 35, 56), Vendée, Isère, et les 32 communes de Loire-Atlantique, Mayenne et Manche dont la mairie est à 50 km ou moins de Rennes (rangées avec la Bretagne).</li>
+  <li><b>Biens en vente</b> : les boutons de la fiche ouvrent Leboncoin et Bien'ici filtrés sur la commune. Il n'existe pas de données ouvertes des annonces : rien n'est copié ici.</li>
   <li><b>Sources et licences</b> : Licence Ouverte Etalab 2.0 pour DVF (DGFiP / Etalab), Météo-France, RGE ALTI (IGN), geo.api.gouv.fr, DGAC, DGALN, Insee, Arcep, Drees et la base GASPAR ;
    ODbL pour les horaires SNCF (GTFS) et les données © contributeurs OpenStreetMap / OpenSkiMap (stations de ski, temps de route OSRM) ; domaine public pour OurAirports.
    Fond de carte : OpenFreeMap, © OpenMapTiles, © contributeurs OpenStreetMap. Bibliothèque de carte : MapLibre GL JS.</li>

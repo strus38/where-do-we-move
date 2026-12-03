@@ -1,0 +1,180 @@
+{
+ "meta": {
+  "regle": "départements 22, 29, 35, 56, 85, 38 en entier ; communes de 44, 53, 50 dont la mairie est à 50 km ou moins (à vol d'oiseau) de la mairie de Rennes",
+  "sources": [
+   "API Découpage administratif, geo.api.gouv.fr (Licence Ouverte 2.0)",
+   "IGN Géoplateforme, altimétrie RGE ALTI (Licence Ouverte 2.0)"
+  ],
+  "genere": "2026-12-03"
+ },
+ "departements": [
+  "22",
+  "29",
+  "35",
+  "56",
+  "85",
+  "38"
+ ],
+ "ajouts": {
+  "44036": {
+   "nom": "Châteaubriant",
+   "dep": "44",
+   "km_rennes": 49.0
+  },
+  "44051": {
+   "nom": "Derval",
+   "dep": "44",
+   "km_rennes": 49.3
+  },
+  "44058": {
+   "nom": "Fercé",
+   "dep": "44",
+   "km_rennes": 40.2
+  },
+  "44086": {
+   "nom": "Lusanger",
+   "dep": "44",
+   "km_rennes": 48.3
+  },
+  "44105": {
+   "nom": "Mouais",
+   "dep": "44",
+   "km_rennes": 46.2
+  },
+  "44112": {
+   "nom": "Noyal-sur-Brutz",
+   "dep": "44",
+   "km_rennes": 44.8
+  },
+  "44123": {
+   "nom": "Pierric",
+   "dep": "44",
+   "km_rennes": 47.3
+  },
+  "44146": {
+   "nom": "Rougé",
+   "dep": "44",
+   "km_rennes": 40.3
+  },
+  "44148": {
+   "nom": "Ruffigné",
+   "dep": "44",
+   "km_rennes": 41.9
+  },
+  "44153": {
+   "nom": "Saint-Aubin-des-Châteaux",
+   "dep": "44",
+   "km_rennes": 45.9
+  },
+  "44197": {
+   "nom": "Sion-les-Mines",
+   "dep": "44",
+   "km_rennes": 42.5
+  },
+  "44200": {
+   "nom": "Soulvache",
+   "dep": "44",
+   "km_rennes": 35.0
+  },
+  "44218": {
+   "nom": "Villepot",
+   "dep": "44",
+   "km_rennes": 47.9
+  },
+  "50019": {
+   "nom": "Aucey-la-Plaine",
+   "dep": "50",
+   "km_rennes": 48.7
+  },
+  "50443": {
+   "nom": "Sacey",
+   "dep": "50",
+   "km_rennes": 47.3
+  },
+  "53040": {
+   "nom": "Bourgon",
+   "dep": "53",
+   "km_rennes": 45.9
+  },
+  "53041": {
+   "nom": "Brains-sur-les-Marches",
+   "dep": "53",
+   "km_rennes": 44.7
+  },
+  "53086": {
+   "nom": "La Croixille",
+   "dep": "53",
+   "km_rennes": 47.3
+  },
+  "53088": {
+   "nom": "Cuillé",
+   "dep": "53",
+   "km_rennes": 44.4
+  },
+  "53098": {
+   "nom": "Fontaine-Couverte",
+   "dep": "53",
+   "km_rennes": 45.9
+  },
+  "53102": {
+   "nom": "Gastines",
+   "dep": "53",
+   "km_rennes": 46.3
+  },
+  "53108": {
+   "nom": "La Gravelle",
+   "dep": "53",
+   "km_rennes": 49.7
+  },
+  "53123": {
+   "nom": "Juvigné",
+   "dep": "53",
+   "km_rennes": 49.8
+  },
+  "53128": {
+   "nom": "Laubrières",
+   "dep": "53",
+   "km_rennes": 48.3
+  },
+  "53129": {
+   "nom": "Launay-Villiers",
+   "dep": "53",
+   "km_rennes": 49.9
+  },
+  "53191": {
+   "nom": "La Roë",
+   "dep": "53",
+   "km_rennes": 48.7
+  },
+  "53192": {
+   "nom": "La Rouaudière",
+   "dep": "53",
+   "km_rennes": 48.1
+  },
+  "53209": {
+   "nom": "Saint-Cyr-le-Gravelais",
+   "dep": "53",
+   "km_rennes": 49.2
+  },
+  "53242": {
+   "nom": "Saint-Michel-de-la-Roë",
+   "dep": "53",
+   "km_rennes": 48.5
+  },
+  "53247": {
+   "nom": "Saint-Pierre-la-Cour",
+   "dep": "53",
+   "km_rennes": 48.6
+  },
+  "53250": {
+   "nom": "Saint-Poix",
+   "dep": "53",
+   "km_rennes": 49.9
+  },
+  "53259": {
+   "nom": "Senonnes",
+   "dep": "53",
+   "km_rennes": 49.7
+  }
+ }
+}

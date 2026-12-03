@@ -1,6 +1,6 @@
 # climat.json : chaleur estivale et piscine, par commune
 
-1967 communes (22, 29, 35, 56, 85, 38). Période 2011-2025, données mensuelles Météo-France (MENSQ).
+1999 communes (22, 29, 35, 56, 85, 38 et 32 communes de 44, 53, 50 à 50 km ou moins de Rennes). Période 2011-2025, données mensuelles Météo-France (MENSQ).
 Construit le 2026-11-30.
 
 ## Fichiers

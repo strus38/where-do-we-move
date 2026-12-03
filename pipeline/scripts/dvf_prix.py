@@ -16,10 +16,10 @@ from statistics import median
 
 raw_dir, base_dir, out_json = sys.argv[1:4]
 
-alti = json.load(open(os.path.join(base_dir, "alti.json")))
+alti = json.load(open(os.path.join(base_dir, "alti.json"), encoding="utf-8"))
 noms, mairies = {}, {}
-for dep in ("22", "29", "35", "38", "56", "85"):
-    for p in json.load(open(os.path.join(base_dir, "geo", f"pts_{dep}.json"))):
+for dep in ("22", "29", "35", "38", "56", "85", "44", "53", "50"):  # 44, 53, 50 : communes ajoutées autour de Rennes
+    for p in json.load(open(os.path.join(base_dir, "geo", f"pts_{dep}.json"), encoding="utf-8")):
         noms[p["code"]] = p["nom"]
         m = p.get("mairie") or p.get("centre")
         mairies[p["code"]] = m["coordinates"]
@@ -121,8 +121,8 @@ stats["ventes_retenues"] = len(ventes)
 # ou un code parent pour des communes retablies (ex. defusion). On rattache alors la
 # vente par point-dans-polygone (geojson com_XX) a partir des coordonnees de la parcelle.
 polys = []  # (code, bbox, [rings])
-for dep in ("22", "29", "35", "38", "56", "85"):
-    for ft in json.load(open(os.path.join(base_dir, "geo", f"com_{dep}.geojson")))["features"]:
+for dep in ("22", "29", "35", "38", "56", "85", "44", "53", "50"):  # 44, 53, 50 : communes ajoutées autour de Rennes
+    for ft in json.load(open(os.path.join(base_dir, "geo", f"com_{dep}.geojson"), encoding="utf-8"))["features"]:
         g = ft["geometry"]
         parts = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
         rings = [ring for part in parts for ring in part]

@@ -14,7 +14,7 @@ Sources :
 
 Usage : python3 -I pipeline/scripts/ind_territoire.py
 """
-import csv, json, os, struct, sys, zipfile
+import csv, io, json, os, struct, sys, zipfile
 from collections import defaultdict
 from datetime import date
 
@@ -28,7 +28,28 @@ OUT = os.path.join(DATA, "territoire.json")
 ARCEP_ZIP, ARCEP_DBF = os.path.join(SRC, "arcep", "2026t2-commune.zip"), "communes_2026T2.dbf"
 CATNAT = os.path.join(SRC, "georisques", "catnat.csv")
 APL = os.path.join(SRC, "drees", "apl_mg.xlsx")
+GASPAR = os.path.join(SRC, "georisques", "gaspar.zip")
 RECENT = "2005"
+# Codes de risque du DDRM (nomenclature GASPAR) regroupés en indicateurs oui / non
+DDRM = {
+    "inond": {"11", "112", "113", "114", "115", "116", "117"},
+    "crue": {"112", "113"},            # débordement de cours d'eau, lent ou rapide
+    "crue_rapide": {"113", "115"},     # crue torrentielle ou à montée rapide, lave torrentielle
+    "ruissellement": {"114"},
+    "nappe": {"116"},
+    "submersion": {"117"},
+    "terrain": {"12", "121", "122", "123", "124", "125", "126", "127"},
+    "littoral": {"125", "126"},        # avancée dunaire, recul du trait de côte
+    "tempete": {"172"},
+    "feu": {"16"},
+    "avalanche": {"14"},
+    "seisme": {"13"},
+    "barrage": {"23"},
+    "industriel": {"21", "211", "212", "213", "214"},
+    "nucleaire": {"22"},
+}
+NATURELS = ("crue", "ruissellement", "nappe", "submersion", "terrain", "tempete", "feu", "avalanche", "seisme")
+DEPS = ("22", "29", "35", "56", "85", "38")  # CatNat : codes hors COG signalés pour ces départements
 
 
 def dbf(data):
@@ -81,21 +102,50 @@ def main():
             if len(x) < 14:
                 continue
             c, typ, debut = x[1], x[12], x[13][:4]
-            if c[:2] not in ("22", "29", "35", "56", "85", "38"):
-                continue
             if c not in out:
-                non_trouves.add(c)
+                if c[:2] in DEPS:
+                    non_trouves.add(c)
                 continue
             cle = {"Inondations": "inond", "Sécheresse": "secheresse", "Retrait-gonflement des argiles": "secheresse",
-                   "Mouvements de terrain": "terrain"}.get(typ, "autre")
+                   "Mouvements de terrain": "terrain", "Cyclones / Tempêtes": "tempete"}.get(typ, "autre")
             cat[c][cle] += 1
             cat[c]["total"] += 1
             if debut >= RECENT:
                 cat[c][cle + "_recent"] += 1
     for c in out:
-        for k in ("inond", "secheresse", "terrain", "total"):
+        for k in ("inond", "secheresse", "terrain", "tempete", "total"):
             out[c]["catnat_" + k] = cat[c][k]
         out[c]["catnat_inond_recent"] = cat[c]["inond_recent"]
+
+    # Risques recensés par commune (Géorisques, base GASPAR) : dossier départemental des risques majeurs (DDRM),
+    # plans de prévention des risques naturels (PPRN) et atlas des zones inondables (AZI)
+    z = zipfile.ZipFile(GASPAR)
+    def table(prefixe):
+        nom = next(n for n in z.namelist() if n.startswith(prefixe))
+        return csv.DictReader(io.TextIOWrapper(z.open(nom), encoding="utf-8"), delimiter=";"), nom
+    ddrm, nom_ddrm = table("ddrm_risq")
+    for x in ddrm:
+        c = x["cod_commune"]
+        if c not in out:
+            continue
+        for cle, codes in DDRM.items():
+            if x["num_risque"] in codes:
+                out[c]["rq_" + cle] = 1
+    pprn, _ = table("pprn")
+    for x in pprn:
+        c = x["CODE INSEE COMMUNE"]
+        if c in out and x["LIBELLE ETAT"] in ("Opposable", "Prescrit"):
+            cle = {"Inondation": "ppri", "Mouvement de terrain": "pprmt"}.get(x["LIBELLE RISQUE 2"])
+            if cle:
+                out[c][cle] = 1
+    azi, _ = table("azi")
+    for x in azi:
+        if x["cod_commune"] in out and "Inondation" in x["list_risques"]:
+            out[x["cod_commune"]]["azi"] = 1
+    for c, r in out.items():
+        for cle in list(DDRM) + ["ppri", "pprmt", "azi"]:
+            r.setdefault(("rq_" + cle) if cle in DDRM else cle, 0)
+        r["rq_nb"] = sum(r["rq_" + k] for k in NATURELS)
 
     # APL médecins généralistes (Drees) : dernière feuille « APL AAAA »
     feuilles = [n for n in xlsx.feuilles(APL) if n.startswith("APL ")]
@@ -113,6 +163,7 @@ def main():
         "sources": {
             "fibre": "Arcep, déploiements haut et très haut débit fixe, fichier communal 2026 T2 (Licence Ouverte)",
             "catnat": "Arrêtés de catastrophe naturelle par commune (TACCT, depuis GASPAR), data.gouv.fr (Licence Ouverte 2.0)",
+            "risques": "Géorisques, base GASPAR (DDRM, PPRN, AZI), files.georisques.fr/GASPAR/gaspar.zip (Licence Ouverte 2.0)",
             "apl": f"Drees, APL aux médecins généralistes, feuille « {derniere} » (Licence Ouverte 2.0)",
         },
         "catnat_recent_depuis": RECENT,

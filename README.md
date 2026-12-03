@@ -1,6 +1,6 @@
 # Où chercher une maison ? Communes et critères personnalisables
 
-Application web statique qui classe **1 967 communes** (Bretagne : 22, 29, 35, 56 ; Vendée : 85 ; Isère : 38)
+Application web statique qui classe **1 999 communes** (Bretagne : 22, 29, 35, 56, plus les 32 communes de Loire-Atlantique, Mayenne et Manche à 50 km ou moins de Rennes ; Vendée : 85 ; Isère : 38)
 selon des critères que chacun peut ajouter, supprimer et régler : prix des maisons, accès à Paris,
 services (commerces, médecins, écoles…), fibre, risques naturels, climat, ski et soleil d'été en montagne.
 Toutes les données viennent de sources publiques citées ci-dessous.
@@ -10,6 +10,8 @@ Toutes les données viennent de sources publiques citées ci-dessous.
 - Tout se passe dans le navigateur : critères et notes (❤️ / 🔍 / 😐 / ❌ + commentaire) sont gardés
   dans le `localStorage`. Rien n'est envoyé à un serveur.
 - Un jeu de critères se partage par lien (`#criteres=…` dans l'adresse).
+- Chaque fiche ouvre en un clic les maisons en vente dans la commune sur Leboncoin et Bien'ici (liens de recherche :
+  aucune annonce n'est copiée ni stockée, il n'existe pas de données ouvertes des biens en vente).
 - Les notes s'exportent et s'importent en JSON (sauvegarde, changement d'appareil).
 
 ## Organisation
@@ -68,12 +70,15 @@ python3 -I pipeline/scripts/ref_gares.py       # gares avec trains directs pour 
 python3 -I pipeline/scripts/ref_aeroports.py   # aéroports à vols réguliers (DGAC)
 python3 -I pipeline/scripts/ref_ski.py         # domaines skiables (OpenSkiMap / OSM)
 python3 -I pipeline/scripts/ref_montagne.py    # zone loi Montagne (DGALN)
+python3 -I pipeline/scripts/ref_perimetre.py   # communes à 50 km de Rennes hors Bretagne, contours, codes postaux
+python3 -I pipeline/scripts/regions_ajouts.py  # climat mensuel des communes ajoutées (même modèle)
+python3 -I pipeline/scripts/dvf_telecharger.py # DVF 2022-2025, découpé par département
 # 2. Temps de route (serveur public OSRM, réponses en cache)
 python3 -I pipeline/scripts/acces_paris.py
 python3 -I pipeline/scripts/ski_access.py
 # 3. Indicateurs
 python3 -I pipeline/scripts/ind_services.py    # Insee BPE
-python3 -I pipeline/scripts/ind_territoire.py  # Arcep, CatNat, Drees
+python3 -I pipeline/scripts/ind_territoire.py  # Arcep, CatNat, GASPAR (risques), Drees
 # 4. Export pour le site
 python3 -I pipeline/scripts/export_site.py     # pipeline/data/*.json -> site/data/communes.json
 ```
@@ -98,7 +103,8 @@ Licence Ouverte Etalab 2.0 :
 - DGALN, communes de la loi Montagne (COG 2022) — zone de montagne ;
 - Insee, Base permanente des équipements 2025 — services ;
 - Arcep, déploiements fibre par commune (2026 T2) — fibre ;
-- Arrêtés de catastrophe naturelle par commune (GASPAR) — risques ;
+- Arrêtés de catastrophe naturelle par commune et base GASPAR de Géorisques (DDRM, PPRN, AZI) — risques ;
+- API Découpage administratif (geo.api.gouv.fr) et altimétrie IGN — communes ajoutées autour de Rennes, codes postaux ;
 - Drees, Accessibilité potentielle localisée aux médecins généralistes (2024) — santé.
 
 ODbL :

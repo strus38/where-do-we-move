@@ -3,7 +3,7 @@
 ## Source
 - DVF géolocalisé (Etalab), https://files.data.gouv.fr/geo-dvf/latest/csv/<année>/departements/<dep>.csv.gz
   (version publiée en mai 2026).
-- Départements 22, 29, 35, 56, 85, 38. Années 2022, 2023, 2024, 2025 (complète, dernière mutation au 2025-12-31).
+- Départements 22, 29, 35, 56, 85, 38, plus 44, 53, 50 (communes à 50 km ou moins de Rennes). Téléchargement : `scripts/dvf_telecharger.py` (fichiers nationaux annuels de data.gouv.fr, découpés par département). Années 2022, 2023, 2024, 2025 (complète, dernière mutation au 2025-12-31).
 - Fichiers bruts : `dvf_raw/<année>_<dep>.csv.gz`. Script : `scripts/dvf_prix.py`
   (depuis `pipeline/data` : `python3 -I ../scripts/dvf_prix.py dvf_raw base prix.json`, stdlib uniquement, environ 1 min).
 
@@ -34,7 +34,7 @@
 - Rejets : 7 551 avec plusieurs maisons, 5 532 avec d'autres locaux, 7 422 sur le prix, 1 063 sur la surface,
   824 sur le €/m², 166 avec des données manquantes.
 - Ventes par département : 85 : 36 138, 29 : 35 574, 35 : 32 081, 56 : 31 322, 22 : 28 850, 38 : 27 314.
-- Sur 1967 communes : 1962 ont au moins une vente, **1928 ont n ≥ 5**, 39 sont lissées (34 avec 1 à 4 ventes,
+- Sur 1999 communes (calcul de décembre 2026 sur la dernière publication DVF) : 1994 ont au moins une vente, **1963 ont n ≥ 5**, 36 sont lissées (34 avec 1 à 4 ventes,
   5 sans aucune vente : Île-de-Sein, Île-Molène, Chalon, Cognet, Oulles).
 
 ## Rattachement aux codes COG (alti.json)

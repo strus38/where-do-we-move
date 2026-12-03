@@ -42,7 +42,8 @@ def charger_refs():
 ILES_SANS_PONT = {"22016", "29082", "29083", "29084", "29155", "56009", "56069", "56085", "56086",
                   "56087", "56088", "56114", "56152", "56241", "85113"}
 
-DEP_REGION = {"22": "bzh", "29": "bzh", "35": "bzh", "56": "bzh", "85": "vendee", "38": "isere"}
+DEP_REGION = {"22": "bzh", "29": "bzh", "35": "bzh", "56": "bzh", "85": "vendee", "38": "isere",
+              "44": "bzh", "53": "bzh", "50": "bzh"}  # 44, 53, 50 : communes ajoutées autour de Rennes
 
 
 def gc_km(lat1, lon1, lat2, lon2):
@@ -90,10 +91,10 @@ def osrm_table(srcs, dsts):
 
 def main():
     os.makedirs(CACHE, exist_ok=True)
-    alti = json.load(open(os.path.join(ROOT, "base/alti.json")))
+    alti = json.load(open(os.path.join(ROOT, "base/alti.json"), encoding="utf-8"))
     noms = {}
     for d in DEP_REGION:
-        for c in json.load(open(os.path.join(ROOT, "base/geo/pts_%s.json" % d))):
+        for c in json.load(open(os.path.join(ROOT, "base/geo/pts_%s.json" % d), encoding="utf-8")):
             noms[c["code"]] = c["nom"]
 
     gares, aeros, refs_meta = charger_refs()

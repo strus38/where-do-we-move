@@ -37,6 +37,28 @@ coordonnées (rares) sont comptés dans la commune mais pas dans les distances.
 | `catnat_inond`, `catnat_terrain`, `catnat_secheresse`, `catnat_total`, `catnat_inond_recent` | Arrêtés de catastrophe naturelle par commune (TACCT, à partir de la base GASPAR), data.gouv.fr, Licence Ouverte 2.0. Fichier `data/sources/georisques/catnat.csv`. « recent » = événements depuis 2005 |
 | `apl_mg`, `apl_mg65` | Drees, Accessibilité potentielle localisée aux médecins généralistes, feuille la plus récente (APL 2024), tous médecins et médecins de 65 ans ou moins (data.gouv.fr, Licence Ouverte 2.0). Fichier `data/sources/drees/apl_mg.xlsx` |
 
+### Risques recensés (base GASPAR)
+
+Source : Géorisques, base GASPAR (https://files.georisques.fr/GASPAR/gaspar.zip, version du 2 novembre 2026,
+Licence Ouverte 2.0), à placer dans `data/sources/georisques/gaspar.zip`.
+
+| Champ (1 = oui) | Contenu |
+|---|---|
+| `ppri`, `pprmt` | plan de prévention des risques naturels inondation / mouvement de terrain, opposable ou prescrit (table PPRN) |
+| `azi` | commune couverte par un atlas des zones inondables (table AZI) |
+| `rq_inond`, `rq_crue`, `rq_crue_rapide`, `rq_ruissellement`, `rq_nappe`, `rq_submersion`, `rq_littoral`, `rq_terrain`, `rq_tempete`, `rq_feu`, `rq_avalanche`, `rq_seisme`, `rq_barrage`, `rq_industriel`, `rq_nucleaire` | risque listé pour la commune dans le dossier départemental des risques majeurs (table DDRM ; codes dans `DDRM` du script) |
+| `rq_nb` | nombre de risques naturels listés (crue, ruissellement, nappe, submersion, terrain, tempête, feu, avalanche, séisme) |
+| `catnat_tempete` | arrêtés CatNat « Cyclones / Tempêtes » |
+
+Chaque préfecture remplit le DDRM à sa façon : la tempête est notée pour toutes les communes des Côtes-d'Armor,
+d'Ille-et-Vilaine, du Morbihan et des communes ajoutées, pour aucune du Finistère, de la Vendée et de l'Isère ;
+le Morbihan note l'inondation sans préciser le type (pas de `rq_crue`). Ces champs distinguent mal deux communes
+de départements différents. Les arrêtés CatNat tempête datent surtout de 1987 et 1999.
+
+**Non disponible** : jours de rafales ≥ 100 km/h et jours de pluie ≥ 50 mm. Ils figurent dans les fichiers
+mensuels Météo-France (MENSQ, champs NBJFXI28 et NBJRR50) déjà utilisés pour le climat, mais ces fichiers n'ont
+pas pu être retéléchargés depuis le réseau où ce calcul a été fait.
+
 Limites :
 - Un arrêté CatNat compte un sinistre reconnu dans la commune, pas l'exposition d'un terrain donné :
   pour un bien précis, consulter Géorisques (https://www.georisques.gouv.fr) et l'état des risques.

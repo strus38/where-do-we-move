@@ -7,7 +7,8 @@ import {creerCarte} from "./carte.js";
 const CLE_CRITERES = "communes:criteres:v1";
 const CLE_AVIS = "communes:avis:v1";
 const BADGES = {1: ["❤️", "Coup de cœur"], 2: ["🔍", "À creuser"], 3: ["😐", "Bof"], 4: ["❌", "Non"]};
-const DEPN = {"22": "Côtes-d'Armor", "29": "Finistère", "35": "Ille-et-Vilaine", "56": "Morbihan", "85": "Vendée", "38": "Isère"};
+const DEPN = {"22": "Côtes-d'Armor", "29": "Finistère", "35": "Ille-et-Vilaine", "56": "Morbihan", "85": "Vendée", "38": "Isère",
+  "44": "Loire-Atlantique", "53": "Mayenne", "50": "Manche"};
 const SYM = {ideal: "⭐", ok: "✅", limite: "⚠️", ko: "❌", inconnu: "❔"};
 const STATUT = {eligible: "éligible", limite: "à vérifier", exclue: "exclue"};
 const PAGE = 50;
@@ -70,6 +71,7 @@ function optionsIndicateurs(select, choisi) {
 }
 
 function mediane(metricId) {
+  if (METRIC[metricId]?.bool) return 0;  // oui / non : par défaut, « non » exigé
   const vals = DATA.map(d => d[metricId]).filter(v => typeof v === "number").sort((a, b) => a - b);
   return vals.length ? vals[Math.floor(vals.length / 2)] : 0;
 }
@@ -366,6 +368,17 @@ function dessinerFiche(d, neuve = false) {
       el("span", {class: "badge-icone", text: BADGES[n][0]}), el("span", {text: BADGES[n][1]})));
   }
   corps.append(badges);
+
+  // Biens en vente : liens vers les sites d'annonces, déjà filtrés sur la commune (aucune donnée n'est envoyée ni lue ici)
+  if (d.cp) {
+    const slug = (d.n + " " + d.cp).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const lbc = `https://www.leboncoin.fr/recherche?category=9&real_estate_type=1&locations=${encodeURIComponent(d.n + "_" + d.cp)}`;
+    const bienici = `https://www.bienici.com/recherche/achat/${slug}/maisonvilla`;
+    corps.append(el("div", {class: "annonces"},
+      el("span", {text: "🏠 Maisons en vente"}),
+      el("a", {href: lbc, target: "_blank", rel: "noopener", class: "bouton-annonce", text: "Leboncoin ↗"}),
+      el("a", {href: bienici, target: "_blank", rel: "noopener", class: "bouton-annonce", text: "Bien'ici ↗"})));
+  }
 
   // Règles : une barre par règle
   const stats = el("ul", {class: "stats"});

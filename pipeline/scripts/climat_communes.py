@@ -27,9 +27,9 @@ JJA = [5, 6, 7]
 TX_SEUIL, TX_SEUIL_HAUT = 23.0, 25.0
 MOIS = ["jan", "fev", "mar", "avr", "mai", "juin", "juil", "aout", "sept", "oct", "nov", "dec"]
 
-stations = json.load(open(ST_P))["stations"]
-regions = json.load(open(REG_P))
-alti = json.load(open(ALT_P))
+stations = json.load(open(ST_P, encoding="utf-8"))["stations"]
+regions = json.load(open(REG_P, encoding="utf-8"))
+alti = json.load(open(ALT_P, encoding="utf-8"))
 for code, a in alti.items():
     if a["alt"] < -50:  # même correction que build_regions_communes.py (trou IGN, Roscanvel)
         a["alt"] = 20
@@ -195,5 +195,5 @@ json.dump(dict(methode=methode, validation=validation,
                distribution_piscine={d: dict(dist[d]) for d in sorted(dist)},
                distribution_piscine_regle_discrete={d: dict(dist_discret[d]) for d in sorted(dist)},
                communes=communes),
-          open(OUT, "w"), ensure_ascii=False, indent=None, separators=(",", ":"))
+          open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=None, separators=(",", ":"))
 print("communes", len(communes), "->", OUT)

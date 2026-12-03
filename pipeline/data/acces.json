@@ -9,7 +9,7 @@
    "requetes_osrm": 30,
    "requetes_echec": 0,
    "paires_estimees": 0,
-   "paires_total": 51722
+   "paires_total": 52746
   },
   "sources": {
    "gares": {
@@ -39,7 +39,7 @@
    }
   },
   "gare_frequente": "gare avec >= 5 trains directs/jour vers Paris",
-  "genere": "2026-12-03 14:25"
+  "genere": "2026-12-03 14:52"
  },
  "gares": [
   {
@@ -932,7 +932,7 @@
    "flags": []
   },
   "22004": {
-   "nom": "BÃ©gard",
+   "nom": "Bégard",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 16,
@@ -1040,7 +1040,7 @@
    "flags": []
   },
   "22009": {
-   "nom": "Le BodÃ©o",
+   "nom": "Le Bodéo",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 32,
@@ -1175,7 +1175,7 @@
    "flags": []
   },
   "22015": {
-   "nom": "BrÃ©hand",
+   "nom": "Bréhand",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 11,
@@ -1202,7 +1202,7 @@
    "flags": []
   },
   "22016": {
-   "nom": "ÃŽle-de-BrÃ©hat",
+   "nom": "Île-de-Bréhat",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 43,
@@ -1232,7 +1232,7 @@
    ]
   },
   "22018": {
-   "nom": "BrÃ©lidy",
+   "nom": "Brélidy",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 21,
@@ -1502,7 +1502,7 @@
    "flags": []
   },
   "22030": {
-   "nom": "CaouÃ«nnec-LanvÃ©zÃ©ac",
+   "nom": "Caouënnec-Lanvézéac",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 23,
@@ -1529,7 +1529,7 @@
    "flags": []
   },
   "22031": {
-   "nom": "CarnoÃ«t",
+   "nom": "Carnoët",
    "dep": "22",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 38,
@@ -1637,7 +1637,7 @@
    "flags": []
   },
   "22035": {
-   "nom": "Les Champs-GÃ©raux",
+   "nom": "Les Champs-Géraux",
    "dep": "22",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 31,
@@ -1718,7 +1718,7 @@
    "flags": []
   },
   "22039": {
-   "nom": "La ChÃ¨ze",
+   "nom": "La Chèze",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 47,
@@ -1799,7 +1799,7 @@
    "flags": []
   },
   "22042": {
-   "nom": "CoatrÃ©ven",
+   "nom": "Coatréven",
    "dep": "22",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 35,
@@ -1826,7 +1826,7 @@
    "flags": []
   },
   "22044": {
-   "nom": "CoÃ«tmieux",
+   "nom": "Coëtmieux",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 11,
@@ -1880,7 +1880,7 @@
    "flags": []
   },
   "22046": {
-   "nom": "Le MenÃ©",
+   "nom": "Le Mené",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 26,
@@ -1961,7 +1961,7 @@
    "flags": []
   },
   "22049": {
-   "nom": "CrÃ©hen",
+   "nom": "Créhen",
    "dep": "22",
    "gare_tgv_proche": "Saint-Malo",
    "gare_tgv_min": 29,
@@ -2042,7 +2042,7 @@
    "flags": []
   },
   "22053": {
-   "nom": "Ã‰rÃ©ac",
+   "nom": "Éréac",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 31,
@@ -2096,7 +2096,7 @@
    "flags": []
   },
   "22055": {
-   "nom": "Binic-Ã‰tables-sur-Mer",
+   "nom": "Binic-Étables-sur-Mer",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 25,
@@ -2123,7 +2123,7 @@
    "flags": []
   },
   "22056": {
-   "nom": "Ã‰vran",
+   "nom": "Évran",
    "dep": "22",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 36,
@@ -2150,7 +2150,7 @@
    "flags": []
   },
   "22057": {
-   "nom": "Le FaouÃ«t",
+   "nom": "Le Faouët",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 20,
@@ -2177,7 +2177,7 @@
    "flags": []
   },
   "22059": {
-   "nom": "Le FÅ“il",
+   "nom": "Le Fœil",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 23,
@@ -2258,7 +2258,7 @@
    "flags": []
   },
   "22062": {
-   "nom": "GomenÃ©",
+   "nom": "Gomené",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 50,
@@ -2366,7 +2366,7 @@
    "flags": []
   },
   "22067": {
-   "nom": "GrÃ¢ces",
+   "nom": "Grâces",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 8,
@@ -2393,7 +2393,7 @@
    "flags": []
   },
   "22068": {
-   "nom": "GrÃ¢ce-Uzel",
+   "nom": "Grâce-Uzel",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 35,
@@ -2474,7 +2474,7 @@
    "flags": []
   },
   "22071": {
-   "nom": "GuittÃ©",
+   "nom": "Guitté",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 38,
@@ -2582,7 +2582,7 @@
    "flags": []
   },
   "22075": {
-   "nom": "HÃ©monstoir",
+   "nom": "Hémonstoir",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 44,
@@ -2609,7 +2609,7 @@
    "flags": []
   },
   "22076": {
-   "nom": "HÃ©nanbihen",
+   "nom": "Hénanbihen",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 20,
@@ -2636,7 +2636,7 @@
    "flags": []
   },
   "22077": {
-   "nom": "HÃ©nansal",
+   "nom": "Hénansal",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 14,
@@ -2663,7 +2663,7 @@
    "flags": []
   },
   "22079": {
-   "nom": "HÃ©non",
+   "nom": "Hénon",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 24,
@@ -2717,7 +2717,7 @@
    "flags": []
   },
   "22082": {
-   "nom": "Le HinglÃ©",
+   "nom": "Le Hinglé",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 34,
@@ -2852,7 +2852,7 @@
    "flags": []
   },
   "22087": {
-   "nom": "Kergrist-MoÃ«lou",
+   "nom": "Kergrist-Moëlou",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 46,
@@ -3041,7 +3041,7 @@
    "flags": []
   },
   "22095": {
-   "nom": "LandebaÃ«ron",
+   "nom": "Landebaëron",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 18,
@@ -3068,7 +3068,7 @@
    "flags": []
   },
   "22096": {
-   "nom": "LandÃ©bia",
+   "nom": "Landébia",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 22,
@@ -3122,7 +3122,7 @@
    "flags": []
   },
   "22098": {
-   "nom": "LandÃ©hen",
+   "nom": "Landéhen",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 9,
@@ -3230,7 +3230,7 @@
    "flags": []
   },
   "22104": {
-   "nom": "LanguÃ©dias",
+   "nom": "Languédias",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 27,
@@ -3392,7 +3392,7 @@
    "flags": []
   },
   "22110": {
-   "nom": "LanmÃ©rin",
+   "nom": "Lanmérin",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 31,
@@ -3716,7 +3716,7 @@
    "flags": []
   },
   "22124": {
-   "nom": "LescouÃ«t-Gouarec",
+   "nom": "Lescouët-Gouarec",
    "dep": "22",
    "gare_tgv_proche": "Lorient",
    "gare_tgv_min": 66,
@@ -3770,7 +3770,7 @@
    "flags": []
   },
   "22127": {
-   "nom": "LÃ©zardrieux",
+   "nom": "Lézardrieux",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 36,
@@ -3905,7 +3905,7 @@
    "flags": []
   },
   "22133": {
-   "nom": "LoscouÃ«t-sur-Meu",
+   "nom": "Loscouët-sur-Meu",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 45,
@@ -3986,7 +3986,7 @@
    "flags": []
   },
   "22136": {
-   "nom": "LoudÃ©ac",
+   "nom": "Loudéac",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 40,
@@ -4013,7 +4013,7 @@
    "flags": []
   },
   "22137": {
-   "nom": "MaÃ«l-Carhaix",
+   "nom": "Maël-Carhaix",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 55,
@@ -4040,7 +4040,7 @@
    "flags": []
   },
   "22138": {
-   "nom": "MaÃ«l-Pestivien",
+   "nom": "Maël-Pestivien",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 34,
@@ -4175,7 +4175,7 @@
    "flags": []
   },
   "22144": {
-   "nom": "La MÃ©augon",
+   "nom": "La Méaugon",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 14,
@@ -4202,7 +4202,7 @@
    "flags": []
   },
   "22145": {
-   "nom": "MÃ©grit",
+   "nom": "Mégrit",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 28,
@@ -4283,7 +4283,7 @@
    "flags": []
   },
   "22148": {
-   "nom": "MÃ©rillac",
+   "nom": "Mérillac",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 39,
@@ -4310,7 +4310,7 @@
    "flags": []
   },
   "22149": {
-   "nom": "MerlÃ©ac",
+   "nom": "Merléac",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 34,
@@ -4364,7 +4364,7 @@
    "flags": []
   },
   "22152": {
-   "nom": "Minihy-TrÃ©guier",
+   "nom": "Minihy-Tréguier",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 36,
@@ -4445,7 +4445,7 @@
    "flags": []
   },
   "22156": {
-   "nom": "MoustÃ©ru",
+   "nom": "Moustéru",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 12,
@@ -4499,7 +4499,7 @@
    "flags": []
   },
   "22158": {
-   "nom": "GuerlÃ©dan",
+   "nom": "Guerlédan",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 44,
@@ -4634,7 +4634,7 @@
    "flags": []
   },
   "22164": {
-   "nom": "PÃ©dernec",
+   "nom": "Pédernec",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 14,
@@ -4688,7 +4688,7 @@
    "flags": []
   },
   "22166": {
-   "nom": "PenvÃ©nan",
+   "nom": "Penvénan",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 43,
@@ -4823,7 +4823,7 @@
    "flags": []
   },
   "22172": {
-   "nom": "PlancoÃ«t",
+   "nom": "Plancoët",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 29,
@@ -4850,7 +4850,7 @@
    "flags": []
   },
   "22174": {
-   "nom": "PlÃ©boulle",
+   "nom": "Pléboulle",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 28,
@@ -4877,7 +4877,7 @@
    "flags": []
   },
   "22175": {
-   "nom": "PlÃ©dÃ©liac",
+   "nom": "Plédéliac",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 15,
@@ -4904,7 +4904,7 @@
    "flags": []
   },
   "22176": {
-   "nom": "PlÃ©dran",
+   "nom": "Plédran",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 14,
@@ -4931,7 +4931,7 @@
    "flags": []
   },
   "22177": {
-   "nom": "PlÃ©guien",
+   "nom": "Pléguien",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 22,
@@ -4958,7 +4958,7 @@
    "flags": []
   },
   "22178": {
-   "nom": "PlÃ©hÃ©del",
+   "nom": "Pléhédel",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 27,
@@ -4985,7 +4985,7 @@
    "flags": []
   },
   "22179": {
-   "nom": "FrÃ©hel",
+   "nom": "Fréhel",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 29,
@@ -5012,7 +5012,7 @@
    "flags": []
   },
   "22180": {
-   "nom": "PlÃ©lan-le-Petit",
+   "nom": "Plélan-le-Petit",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 22,
@@ -5039,7 +5039,7 @@
    "flags": []
   },
   "22181": {
-   "nom": "PlÃ©lauff",
+   "nom": "Plélauff",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 58,
@@ -5066,7 +5066,7 @@
    "flags": []
   },
   "22182": {
-   "nom": "PlÃ©lo",
+   "nom": "Plélo",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 18,
@@ -5093,7 +5093,7 @@
    "flags": []
   },
   "22183": {
-   "nom": "PlÃ©met",
+   "nom": "Plémet",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 43,
@@ -5120,7 +5120,7 @@
    "flags": []
   },
   "22184": {
-   "nom": "PlÃ©my",
+   "nom": "Plémy",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 25,
@@ -5147,7 +5147,7 @@
    "flags": []
   },
   "22185": {
-   "nom": "PlÃ©nÃ©e-Jugon",
+   "nom": "Plénée-Jugon",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 18,
@@ -5174,7 +5174,7 @@
    "flags": []
   },
   "22186": {
-   "nom": "PlÃ©neuf-Val-AndrÃ©",
+   "nom": "Pléneuf-Val-André",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 22,
@@ -5201,7 +5201,7 @@
    "flags": []
   },
   "22187": {
-   "nom": "PlÃ©rin",
+   "nom": "Plérin",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 11,
@@ -5255,7 +5255,7 @@
    "flags": []
   },
   "22189": {
-   "nom": "PlÃ©sidy",
+   "nom": "Plésidy",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 19,
@@ -5336,7 +5336,7 @@
    "flags": []
   },
   "22194": {
-   "nom": "Plestin-les-GrÃ¨ves",
+   "nom": "Plestin-les-Grèves",
    "dep": "22",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 24,
@@ -5498,7 +5498,7 @@
    "flags": []
   },
   "22201": {
-   "nom": "PlÃ©venon",
+   "nom": "Plévenon",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 36,
@@ -5525,7 +5525,7 @@
    "flags": []
   },
   "22202": {
-   "nom": "PlÃ©vin",
+   "nom": "Plévin",
    "dep": "22",
    "gare_tgv_proche": "Rosporden",
    "gare_tgv_min": 51,
@@ -5552,7 +5552,7 @@
    "flags": []
   },
   "22203": {
-   "nom": "PlÅ“uc-L'Hermitage",
+   "nom": "Plœuc-L'Hermitage",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 27,
@@ -5579,7 +5579,7 @@
    "flags": []
   },
   "22204": {
-   "nom": "PloÃ«zal",
+   "nom": "Ploëzal",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 26,
@@ -5633,7 +5633,7 @@
    "flags": []
   },
   "22206": {
-   "nom": "ChÃ¢telaudren-Plouagat",
+   "nom": "Châtelaudren-Plouagat",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 12,
@@ -5795,7 +5795,7 @@
    "flags": []
   },
   "22212": {
-   "nom": "PlouÃ«c-du-Trieux",
+   "nom": "Plouëc-du-Trieux",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 20,
@@ -5822,7 +5822,7 @@
    "flags": []
   },
   "22213": {
-   "nom": "PlouÃ«r-sur-Rance",
+   "nom": "Plouër-sur-Rance",
    "dep": "22",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 20,
@@ -5849,7 +5849,7 @@
    "flags": []
   },
   "22214": {
-   "nom": "PlouÃ©zec",
+   "nom": "Plouézec",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 33,
@@ -6011,7 +6011,7 @@
    "flags": []
   },
   "22220": {
-   "nom": "PlouguernÃ©vel",
+   "nom": "Plouguernével",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 51,
@@ -6200,7 +6200,7 @@
    "flags": []
   },
   "22227": {
-   "nom": "PlounÃ©rin",
+   "nom": "Plounérin",
    "dep": "22",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 13,
@@ -6227,7 +6227,7 @@
    "flags": []
   },
   "22228": {
-   "nom": "PlounÃ©vez-MoÃ«dec",
+   "nom": "Plounévez-Moëdec",
    "dep": "22",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 10,
@@ -6254,7 +6254,7 @@
    "flags": []
   },
   "22229": {
-   "nom": "PlounÃ©vez-Quintin",
+   "nom": "Plounévez-Quintin",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 40,
@@ -6389,7 +6389,7 @@
    "flags": []
   },
   "22235": {
-   "nom": "PlouzÃ©lambre",
+   "nom": "Plouzélambre",
    "dep": "22",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 15,
@@ -6848,7 +6848,7 @@
    "flags": []
   },
   "22255": {
-   "nom": "La PrÃ©nessaye",
+   "nom": "La Prénessaye",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 46,
@@ -6875,7 +6875,7 @@
    "flags": []
   },
   "22256": {
-   "nom": "Quemper-GuÃ©zennec",
+   "nom": "Quemper-Guézennec",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 23,
@@ -6956,7 +6956,7 @@
    "flags": []
   },
   "22259": {
-   "nom": "QuÃ©vert",
+   "nom": "Quévert",
    "dep": "22",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 30,
@@ -7334,7 +7334,7 @@
    "flags": []
   },
   "22274": {
-   "nom": "Saint-AndrÃ©-des-Eaux",
+   "nom": "Saint-André-des-Eaux",
    "dep": "22",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 41,
@@ -7361,7 +7361,7 @@
    "flags": []
   },
   "22275": {
-   "nom": "Saint-BarnabÃ©",
+   "nom": "Saint-Barnabé",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 47,
@@ -7496,7 +7496,7 @@
    "flags": []
   },
   "22280": {
-   "nom": "Saint-CarnÃ©",
+   "nom": "Saint-Carné",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 34,
@@ -7712,7 +7712,7 @@
    "flags": []
   },
   "22288": {
-   "nom": "Saint-Ã‰tienne-du-GuÃ©-de-l'Isle",
+   "nom": "Saint-Étienne-du-Gué-de-l'Isle",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 52,
@@ -7847,7 +7847,7 @@
    "flags": []
   },
   "22295": {
-   "nom": "Saint-Gilles-Vieux-MarchÃ©",
+   "nom": "Saint-Gilles-Vieux-Marché",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 42,
@@ -7901,7 +7901,7 @@
    "flags": []
   },
   "22299": {
-   "nom": "Saint-HÃ©len",
+   "nom": "Saint-Hélen",
    "dep": "22",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 24,
@@ -7928,7 +7928,7 @@
    "flags": []
   },
   "22300": {
-   "nom": "Saint-HervÃ©",
+   "nom": "Saint-Hervé",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 28,
@@ -8198,7 +8198,7 @@
    "flags": []
   },
   "22313": {
-   "nom": "Saint-Martin-des-PrÃ©s",
+   "nom": "Saint-Martin-des-Prés",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 32,
@@ -8306,7 +8306,7 @@
    "flags": []
   },
   "22317": {
-   "nom": "Saint-MÃ©loir-des-Bois",
+   "nom": "Saint-Méloir-des-Bois",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 25,
@@ -8333,7 +8333,7 @@
    "flags": []
   },
   "22318": {
-   "nom": "Saint-Michel-de-PlÃ©lan",
+   "nom": "Saint-Michel-de-Plélan",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 28,
@@ -8360,7 +8360,7 @@
    "flags": []
   },
   "22319": {
-   "nom": "Saint-Michel-en-GrÃ¨ve",
+   "nom": "Saint-Michel-en-Grève",
    "dep": "22",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 21,
@@ -8387,7 +8387,7 @@
    "flags": []
   },
   "22320": {
-   "nom": "Saint-NicodÃ¨me",
+   "nom": "Saint-Nicodème",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 43,
@@ -8414,7 +8414,7 @@
    "flags": []
   },
   "22321": {
-   "nom": "Saint-Nicolas-du-PÃ©lem",
+   "nom": "Saint-Nicolas-du-Pélem",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 41,
@@ -8441,7 +8441,7 @@
    "flags": []
   },
   "22322": {
-   "nom": "Saint-PÃ©ver",
+   "nom": "Saint-Péver",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 13,
@@ -8468,7 +8468,7 @@
    "flags": []
   },
   "22323": {
-   "nom": "Saint-PÃ´tan",
+   "nom": "Saint-Pôtan",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 26,
@@ -8630,7 +8630,7 @@
    "flags": []
   },
   "22330": {
-   "nom": "Saint-ThÃ©lo",
+   "nom": "Saint-Thélo",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 36,
@@ -8657,7 +8657,7 @@
    "flags": []
   },
   "22331": {
-   "nom": "Sainte-TrÃ©phine",
+   "nom": "Sainte-Tréphine",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 45,
@@ -8684,7 +8684,7 @@
    "flags": []
   },
   "22332": {
-   "nom": "Saint-TrimoÃ«l",
+   "nom": "Saint-Trimoël",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 15,
@@ -8765,7 +8765,7 @@
    "flags": []
   },
   "22335": {
-   "nom": "Senven-LÃ©hart",
+   "nom": "Senven-Léhart",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 22,
@@ -8792,7 +8792,7 @@
    "flags": []
   },
   "22337": {
-   "nom": "SÃ©vignac",
+   "nom": "Sévignac",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 21,
@@ -8873,7 +8873,7 @@
    "flags": []
   },
   "22340": {
-   "nom": "TonquÃ©dec",
+   "nom": "Tonquédec",
    "dep": "22",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 18,
@@ -8927,7 +8927,7 @@
    "flags": []
   },
   "22342": {
-   "nom": "TrÃ©bÃ©dan",
+   "nom": "Trébédan",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 28,
@@ -8954,7 +8954,7 @@
    "flags": []
   },
   "22343": {
-   "nom": "TrÃ©beurden",
+   "nom": "Trébeurden",
    "dep": "22",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 34,
@@ -8981,7 +8981,7 @@
    "flags": []
   },
   "22344": {
-   "nom": "TrÃ©brivan",
+   "nom": "Trébrivan",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 47,
@@ -9008,7 +9008,7 @@
    "flags": []
   },
   "22345": {
-   "nom": "TrÃ©bry",
+   "nom": "Trébry",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 20,
@@ -9035,7 +9035,7 @@
    "flags": []
   },
   "22346": {
-   "nom": "TrÃ©daniel",
+   "nom": "Trédaniel",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 17,
@@ -9062,7 +9062,7 @@
    "flags": []
   },
   "22347": {
-   "nom": "TrÃ©darzec",
+   "nom": "Trédarzec",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 39,
@@ -9089,7 +9089,7 @@
    "flags": []
   },
   "22348": {
-   "nom": "TrÃ©dias",
+   "nom": "Trédias",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 26,
@@ -9116,7 +9116,7 @@
    "flags": []
   },
   "22349": {
-   "nom": "TrÃ©drez-LocquÃ©meau",
+   "nom": "Trédrez-Locquémeau",
    "dep": "22",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 25,
@@ -9143,7 +9143,7 @@
    "flags": []
   },
   "22350": {
-   "nom": "TrÃ©duder",
+   "nom": "Tréduder",
    "dep": "22",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 18,
@@ -9197,7 +9197,7 @@
    "flags": []
   },
   "22352": {
-   "nom": "TrÃ©fumel",
+   "nom": "Tréfumel",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 41,
@@ -9224,7 +9224,7 @@
    "flags": []
   },
   "22353": {
-   "nom": "TrÃ©gastel",
+   "nom": "Trégastel",
    "dep": "22",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 36,
@@ -9251,7 +9251,7 @@
    "flags": []
   },
   "22354": {
-   "nom": "TrÃ©glamus",
+   "nom": "Tréglamus",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 13,
@@ -9278,7 +9278,7 @@
    "flags": []
   },
   "22356": {
-   "nom": "TrÃ©gomeur",
+   "nom": "Trégomeur",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 20,
@@ -9305,7 +9305,7 @@
    "flags": []
   },
   "22358": {
-   "nom": "TrÃ©gonneau",
+   "nom": "Trégonneau",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 13,
@@ -9332,7 +9332,7 @@
    "flags": []
   },
   "22359": {
-   "nom": "TrÃ©grom",
+   "nom": "Trégrom",
    "dep": "22",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 11,
@@ -9359,7 +9359,7 @@
    "flags": []
   },
   "22360": {
-   "nom": "TrÃ©gueux",
+   "nom": "Trégueux",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 9,
@@ -9386,7 +9386,7 @@
    "flags": []
   },
   "22361": {
-   "nom": "TrÃ©guidel",
+   "nom": "Tréguidel",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 23,
@@ -9413,7 +9413,7 @@
    "flags": []
   },
   "22362": {
-   "nom": "TrÃ©guier",
+   "nom": "Tréguier",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 37,
@@ -9440,7 +9440,7 @@
    "flags": []
   },
   "22363": {
-   "nom": "TrÃ©lÃ©vern",
+   "nom": "Trélévern",
    "dep": "22",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 37,
@@ -9467,7 +9467,7 @@
    "flags": []
   },
   "22364": {
-   "nom": "TrÃ©livan",
+   "nom": "Trélivan",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 28,
@@ -9494,7 +9494,7 @@
    "flags": []
   },
   "22365": {
-   "nom": "TrÃ©margat",
+   "nom": "Trémargat",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 39,
@@ -9521,7 +9521,7 @@
    "flags": []
   },
   "22366": {
-   "nom": "TrÃ©mel",
+   "nom": "Trémel",
    "dep": "22",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 20,
@@ -9548,7 +9548,7 @@
    "flags": []
   },
   "22368": {
-   "nom": "TrÃ©mÃ©reuc",
+   "nom": "Tréméreuc",
    "dep": "22",
    "gare_tgv_proche": "Saint-Malo",
    "gare_tgv_min": 18,
@@ -9575,7 +9575,7 @@
    "flags": []
   },
   "22369": {
-   "nom": "TrÃ©meur",
+   "nom": "Trémeur",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 23,
@@ -9602,7 +9602,7 @@
    "flags": []
   },
   "22370": {
-   "nom": "TrÃ©mÃ©ven",
+   "nom": "Tréméven",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 25,
@@ -9629,7 +9629,7 @@
    "flags": []
   },
   "22371": {
-   "nom": "TrÃ©morel",
+   "nom": "Trémorel",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 43,
@@ -9656,7 +9656,7 @@
    "flags": []
   },
   "22372": {
-   "nom": "TrÃ©muson",
+   "nom": "Trémuson",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 14,
@@ -9683,7 +9683,7 @@
    "flags": []
   },
   "22373": {
-   "nom": "TrÃ©ogan",
+   "nom": "Tréogan",
    "dep": "22",
    "gare_tgv_proche": "Rosporden",
    "gare_tgv_min": 43,
@@ -9737,7 +9737,7 @@
    "flags": []
   },
   "22376": {
-   "nom": "TrÃ©vÃ©",
+   "nom": "Trévé",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 38,
@@ -9764,7 +9764,7 @@
    "flags": []
   },
   "22377": {
-   "nom": "TrÃ©veneuc",
+   "nom": "Tréveneuc",
    "dep": "22",
    "gare_tgv_proche": "Saint-Brieuc",
    "gare_tgv_min": 30,
@@ -9791,7 +9791,7 @@
    "flags": []
   },
   "22378": {
-   "nom": "TrÃ©vÃ©rec",
+   "nom": "Trévérec",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 20,
@@ -9818,7 +9818,7 @@
    "flags": []
   },
   "22379": {
-   "nom": "TrÃ©vou-TrÃ©guignec",
+   "nom": "Trévou-Tréguignec",
    "dep": "22",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 39,
@@ -9845,7 +9845,7 @@
    "flags": []
   },
   "22380": {
-   "nom": "TrÃ©vron",
+   "nom": "Trévron",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 37,
@@ -9872,7 +9872,7 @@
    "flags": []
   },
   "22381": {
-   "nom": "TrÃ©zÃ©ny",
+   "nom": "Trézény",
    "dep": "22",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 32,
@@ -9899,7 +9899,7 @@
    "flags": []
   },
   "22383": {
-   "nom": "TroguÃ©ry",
+   "nom": "Troguéry",
    "dep": "22",
    "gare_tgv_proche": "Guingamp",
    "gare_tgv_min": 34,
@@ -9953,7 +9953,7 @@
    "flags": []
   },
   "22385": {
-   "nom": "La VicomtÃ©-sur-Rance",
+   "nom": "La Vicomté-sur-Rance",
    "dep": "22",
    "gare_tgv_proche": "Saint-Malo",
    "gare_tgv_min": 25,
@@ -10007,7 +10007,7 @@
    "flags": []
   },
   "22387": {
-   "nom": "Le Vieux-MarchÃ©",
+   "nom": "Le Vieux-Marché",
    "dep": "22",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 2,
@@ -10034,7 +10034,7 @@
    "flags": []
   },
   "22388": {
-   "nom": "VildÃ©-Guingalan",
+   "nom": "Vildé-Guingalan",
    "dep": "22",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 26,
@@ -10277,7 +10277,7 @@
    "flags": []
   },
   "29006": {
-   "nom": "BÃ©nodet",
+   "nom": "Bénodet",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 23,
@@ -10547,7 +10547,7 @@
    "flags": []
   },
   "29017": {
-   "nom": "BrÃ©lÃ¨s",
+   "nom": "Brélès",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 31,
@@ -10655,7 +10655,7 @@
    "flags": []
   },
   "29021": {
-   "nom": "PlounÃ©our-Brignogan-plages",
+   "nom": "Plounéour-Brignogan-plages",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 46,
@@ -10790,7 +10790,7 @@
    "flags": []
   },
   "29026": {
-   "nom": "ChÃ¢teaulin",
+   "nom": "Châteaulin",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 28,
@@ -10817,7 +10817,7 @@
    "flags": []
   },
   "29027": {
-   "nom": "ChÃ¢teauneuf-du-Faou",
+   "nom": "Châteauneuf-du-Faou",
    "dep": "29",
    "gare_tgv_proche": "Rosporden",
    "gare_tgv_min": 33,
@@ -10844,7 +10844,7 @@
    "flags": []
   },
   "29028": {
-   "nom": "ClÃ©den-Cap-Sizun",
+   "nom": "Cléden-Cap-Sizun",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 53,
@@ -10871,7 +10871,7 @@
    "flags": []
   },
   "29029": {
-   "nom": "ClÃ©den-Poher",
+   "nom": "Cléden-Poher",
    "dep": "29",
    "gare_tgv_proche": "Rosporden",
    "gare_tgv_min": 44,
@@ -10898,7 +10898,7 @@
    "flags": []
   },
   "29030": {
-   "nom": "ClÃ©der",
+   "nom": "Cléder",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 28,
@@ -10925,7 +10925,7 @@
    "flags": []
   },
   "29031": {
-   "nom": "Clohars-CarnoÃ«t",
+   "nom": "Clohars-Carnoët",
    "dep": "29",
    "gare_tgv_proche": "Quimperlé",
    "gare_tgv_min": 11,
@@ -10979,7 +10979,7 @@
    "flags": []
   },
   "29033": {
-   "nom": "Le CloÃ®tre-Pleyben",
+   "nom": "Le Cloître-Pleyben",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 38,
@@ -11006,7 +11006,7 @@
    "flags": []
   },
   "29034": {
-   "nom": "Le CloÃ®tre-Saint-ThÃ©gonnec",
+   "nom": "Le Cloître-Saint-Thégonnec",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 19,
@@ -11033,7 +11033,7 @@
    "flags": []
   },
   "29035": {
-   "nom": "Coat-MÃ©al",
+   "nom": "Coat-Méal",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 25,
@@ -11276,7 +11276,7 @@
    "flags": []
   },
   "29044": {
-   "nom": "DinÃ©ault",
+   "nom": "Dinéault",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 35,
@@ -11438,7 +11438,7 @@
    "flags": []
   },
   "29051": {
-   "nom": "ErguÃ©-GabÃ©ric",
+   "nom": "Ergué-Gabéric",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 9,
@@ -11492,7 +11492,7 @@
    "flags": []
   },
   "29054": {
-   "nom": "La FeuillÃ©e",
+   "nom": "La Feuillée",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 30,
@@ -11519,7 +11519,7 @@
    "flags": []
   },
   "29055": {
-   "nom": "Le FolgoÃ«t",
+   "nom": "Le Folgoët",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 33,
@@ -11573,7 +11573,7 @@
    "flags": []
   },
   "29057": {
-   "nom": "La ForÃªt-Fouesnant",
+   "nom": "La Forêt-Fouesnant",
    "dep": "29",
    "gare_tgv_proche": "Rosporden",
    "gare_tgv_min": 19,
@@ -11708,7 +11708,7 @@
    "flags": []
   },
   "29062": {
-   "nom": "GouÃ©zec",
+   "nom": "Gouézec",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 26,
@@ -12005,7 +12005,7 @@
    "flags": []
   },
   "29073": {
-   "nom": "GuimaÃ«c",
+   "nom": "Guimaëc",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 22,
@@ -12113,7 +12113,7 @@
    "flags": []
   },
   "29077": {
-   "nom": "GuissÃ©ny",
+   "nom": "Guissény",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 40,
@@ -12194,7 +12194,7 @@
    "flags": []
   },
   "29080": {
-   "nom": "HÃ´pital-Camfrout",
+   "nom": "Hôpital-Camfrout",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 28,
@@ -12248,7 +12248,7 @@
    "flags": []
   },
   "29082": {
-   "nom": "ÃŽle-de-Batz",
+   "nom": "Île-de-Batz",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 78,
@@ -12277,7 +12277,7 @@
    ]
   },
   "29083": {
-   "nom": "ÃŽle-de-Sein",
+   "nom": "Île-de-Sein",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 62,
@@ -12307,7 +12307,7 @@
    ]
   },
   "29084": {
-   "nom": "ÃŽle-MolÃ¨ne",
+   "nom": "Île-Molène",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 39,
@@ -12337,7 +12337,7 @@
    ]
   },
   "29085": {
-   "nom": "ÃŽle-Tudy",
+   "nom": "Île-Tudy",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 27,
@@ -12526,7 +12526,7 @@
    "flags": []
   },
   "29094": {
-   "nom": "KernouÃ«s",
+   "nom": "Kernouës",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 39,
@@ -12634,7 +12634,7 @@
    "flags": []
   },
   "29099": {
-   "nom": "Lampaul-PloudalmÃ©zeau",
+   "nom": "Lampaul-Ploudalmézeau",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 38,
@@ -12688,7 +12688,7 @@
    "flags": []
   },
   "29101": {
-   "nom": "LandÃ©da",
+   "nom": "Landéda",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 36,
@@ -12769,7 +12769,7 @@
    "flags": []
   },
   "29104": {
-   "nom": "LandÃ©vennec",
+   "nom": "Landévennec",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 51,
@@ -12823,7 +12823,7 @@
    "flags": []
   },
   "29106": {
-   "nom": "LandrÃ©varzec",
+   "nom": "Landrévarzec",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 16,
@@ -13039,7 +13039,7 @@
    "flags": []
   },
   "29114": {
-   "nom": "LannÃ©anou",
+   "nom": "Lannéanou",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 23,
@@ -13066,7 +13066,7 @@
    "flags": []
   },
   "29115": {
-   "nom": "LannÃ©dern",
+   "nom": "Lannédern",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 41,
@@ -13147,7 +13147,7 @@
    "flags": []
   },
   "29119": {
-   "nom": "LanrivoarÃ©",
+   "nom": "Lanrivoaré",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 26,
@@ -13174,7 +13174,7 @@
    "flags": []
   },
   "29120": {
-   "nom": "LanvÃ©oc",
+   "nom": "Lanvéoc",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 57,
@@ -13309,7 +13309,7 @@
    "flags": []
   },
   "29126": {
-   "nom": "Loc-BrÃ©valaire",
+   "nom": "Loc-Brévalaire",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 31,
@@ -13363,7 +13363,7 @@
    "flags": []
   },
   "29130": {
-   "nom": "Locmaria-PlouzanÃ©",
+   "nom": "Locmaria-Plouzané",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 25,
@@ -13390,7 +13390,7 @@
    "flags": []
   },
   "29131": {
-   "nom": "LocmÃ©lar",
+   "nom": "Locmélar",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 25,
@@ -13417,7 +13417,7 @@
    "flags": []
   },
   "29132": {
-   "nom": "LocquÃ©nolÃ©",
+   "nom": "Locquénolé",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 13,
@@ -13525,7 +13525,7 @@
    "flags": []
   },
   "29136": {
-   "nom": "LocunolÃ©",
+   "nom": "Locunolé",
    "dep": "29",
    "gare_tgv_proche": "Quimperlé",
    "gare_tgv_min": 17,
@@ -13579,7 +13579,7 @@
    "flags": []
   },
   "29139": {
-   "nom": "LopÃ©rec",
+   "nom": "Lopérec",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 35,
@@ -13849,7 +13849,7 @@
    "flags": []
   },
   "29150": {
-   "nom": "MoÃ«lan-sur-Mer",
+   "nom": "Moëlan-sur-Mer",
    "dep": "29",
    "gare_tgv_proche": "Quimperlé",
    "gare_tgv_min": 12,
@@ -13930,7 +13930,7 @@
    "flags": []
   },
   "29153": {
-   "nom": "NÃ©vez",
+   "nom": "Névez",
    "dep": "29",
    "gare_tgv_proche": "Rosporden",
    "gare_tgv_min": 22,
@@ -14203,7 +14203,7 @@
    "flags": []
   },
   "29166": {
-   "nom": "PloÃ©ven",
+   "nom": "Ploéven",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 29,
@@ -14392,7 +14392,7 @@
    "flags": []
   },
   "29173": {
-   "nom": "PlonÃ©is",
+   "nom": "Plonéis",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 13,
@@ -14419,7 +14419,7 @@
    "flags": []
   },
   "29174": {
-   "nom": "PlonÃ©our-Lanvern",
+   "nom": "Plonéour-Lanvern",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 22,
@@ -14446,7 +14446,7 @@
    "flags": []
   },
   "29175": {
-   "nom": "PlonÃ©vez-du-Faou",
+   "nom": "Plonévez-du-Faou",
    "dep": "29",
    "gare_tgv_proche": "Rosporden",
    "gare_tgv_min": 43,
@@ -14473,7 +14473,7 @@
    "flags": []
   },
   "29176": {
-   "nom": "PlonÃ©vez-Porzay",
+   "nom": "Plonévez-Porzay",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 24,
@@ -14527,7 +14527,7 @@
    "flags": []
   },
   "29178": {
-   "nom": "PloudalmÃ©zeau",
+   "nom": "Ploudalmézeau",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 35,
@@ -14608,7 +14608,7 @@
    "flags": []
   },
   "29181": {
-   "nom": "PlouÃ©dern",
+   "nom": "Plouédern",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 26,
@@ -14635,7 +14635,7 @@
    "flags": []
   },
   "29182": {
-   "nom": "PlouÃ©gat-GuÃ©rand",
+   "nom": "Plouégat-Guérand",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 20,
@@ -14662,7 +14662,7 @@
    "flags": []
   },
   "29183": {
-   "nom": "PlouÃ©gat-Moysan",
+   "nom": "Plouégat-Moysan",
    "dep": "29",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 16,
@@ -14689,7 +14689,7 @@
    "flags": []
   },
   "29184": {
-   "nom": "PlouÃ©nan",
+   "nom": "Plouénan",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 19,
@@ -15121,7 +15121,7 @@
    "flags": []
   },
   "29202": {
-   "nom": "PlounÃ©our-MÃ©nez",
+   "nom": "Plounéour-Ménez",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 22,
@@ -15148,7 +15148,7 @@
    "flags": []
   },
   "29204": {
-   "nom": "PlounÃ©venter",
+   "nom": "Plounéventer",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 29,
@@ -15175,7 +15175,7 @@
    "flags": []
   },
   "29205": {
-   "nom": "PlounÃ©vÃ©zel",
+   "nom": "Plounévézel",
    "dep": "29",
    "gare_tgv_proche": "Plouaret Trégor",
    "gare_tgv_min": 46,
@@ -15202,7 +15202,7 @@
    "flags": []
   },
   "29206": {
-   "nom": "PlounÃ©vez-Lochrist",
+   "nom": "Plounévez-Lochrist",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 40,
@@ -15229,7 +15229,7 @@
    "flags": []
   },
   "29207": {
-   "nom": "Plourin-lÃ¨s-Morlaix",
+   "nom": "Plourin-lès-Morlaix",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 10,
@@ -15337,7 +15337,7 @@
    "flags": []
   },
   "29211": {
-   "nom": "PlouyÃ©",
+   "nom": "Plouyé",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 41,
@@ -15364,7 +15364,7 @@
    "flags": []
   },
   "29212": {
-   "nom": "PlouzanÃ©",
+   "nom": "Plouzané",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 22,
@@ -15391,7 +15391,7 @@
    "flags": []
   },
   "29213": {
-   "nom": "PlouzÃ©vÃ©dÃ©",
+   "nom": "Plouzévédé",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 30,
@@ -15445,7 +15445,7 @@
    "flags": []
   },
   "29215": {
-   "nom": "PlozÃ©vet",
+   "nom": "Plozévet",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 31,
@@ -15553,7 +15553,7 @@
    "flags": []
   },
   "29220": {
-   "nom": "Pont-l'AbbÃ©",
+   "nom": "Pont-l'Abbé",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 20,
@@ -15769,7 +15769,7 @@
    "flags": []
   },
   "29229": {
-   "nom": "QuÃ©mÃ©nÃ©ven",
+   "nom": "Quéménéven",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 23,
@@ -15850,7 +15850,7 @@
    "flags": []
   },
   "29233": {
-   "nom": "QuimperlÃ©",
+   "nom": "Quimperlé",
    "dep": "29",
    "gare_tgv_proche": "Quimperlé",
    "gare_tgv_min": 2,
@@ -15877,7 +15877,7 @@
    "flags": []
   },
   "29234": {
-   "nom": "RÃ©denÃ©",
+   "nom": "Rédené",
    "dep": "29",
    "gare_tgv_proche": "Quimperlé",
    "gare_tgv_min": 11,
@@ -15931,7 +15931,7 @@
    "flags": []
   },
   "29236": {
-   "nom": "Riec-sur-BÃ©lon",
+   "nom": "Riec-sur-Bélon",
    "dep": "29",
    "gare_tgv_proche": "Quimperlé",
    "gare_tgv_min": 15,
@@ -16039,7 +16039,7 @@
    "flags": []
   },
   "29240": {
-   "nom": "RosnoÃ«n",
+   "nom": "Rosnoën",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 32,
@@ -16201,7 +16201,7 @@
    "flags": []
   },
   "29247": {
-   "nom": "Saint-Ã‰varzec",
+   "nom": "Saint-Évarzec",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 12,
@@ -16228,7 +16228,7 @@
    "flags": []
   },
   "29248": {
-   "nom": "Saint-FrÃ©gant",
+   "nom": "Saint-Frégant",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 39,
@@ -16390,7 +16390,7 @@
    "flags": []
   },
   "29255": {
-   "nom": "Saint-MÃ©en",
+   "nom": "Saint-Méen",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 35,
@@ -16471,7 +16471,7 @@
    "flags": []
   },
   "29259": {
-   "nom": "Saint-Pol-de-LÃ©on",
+   "nom": "Saint-Pol-de-Léon",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 20,
@@ -16579,7 +16579,7 @@
    "flags": []
   },
   "29263": {
-   "nom": "Saint-SÃ©gal",
+   "nom": "Saint-Ségal",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 29,
@@ -16633,7 +16633,7 @@
    "flags": []
   },
   "29265": {
-   "nom": "Sainte-SÃ¨ve",
+   "nom": "Sainte-Sève",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 8,
@@ -16660,7 +16660,7 @@
    "flags": []
   },
   "29266": {
-   "nom": "Saint-ThÃ©gonnec Loc-Eguiner",
+   "nom": "Saint-Thégonnec Loc-Eguiner",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 13,
@@ -16876,7 +16876,7 @@
    "flags": []
   },
   "29274": {
-   "nom": "ScaÃ«r",
+   "nom": "Scaër",
    "dep": "29",
    "gare_tgv_proche": "Rosporden",
    "gare_tgv_min": 17,
@@ -16984,7 +16984,7 @@
    "flags": []
   },
   "29278": {
-   "nom": "SpÃ©zet",
+   "nom": "Spézet",
    "dep": "29",
    "gare_tgv_proche": "Rosporden",
    "gare_tgv_min": 35,
@@ -17011,7 +17011,7 @@
    "flags": []
   },
   "29279": {
-   "nom": "TaulÃ©",
+   "nom": "Taulé",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 10,
@@ -17092,7 +17092,7 @@
    "flags": []
   },
   "29282": {
-   "nom": "TrÃ©babu",
+   "nom": "Trébabu",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 31,
@@ -17146,7 +17146,7 @@
    "flags": []
   },
   "29285": {
-   "nom": "TrÃ©flaouÃ©nan",
+   "nom": "Tréflaouénan",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 29,
@@ -17173,7 +17173,7 @@
    "flags": []
   },
   "29286": {
-   "nom": "TrÃ©flÃ©vÃ©nez",
+   "nom": "Tréflévénez",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 33,
@@ -17200,7 +17200,7 @@
    "flags": []
   },
   "29287": {
-   "nom": "TrÃ©flez",
+   "nom": "Tréflez",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 44,
@@ -17227,7 +17227,7 @@
    "flags": []
   },
   "29288": {
-   "nom": "TrÃ©garantec",
+   "nom": "Trégarantec",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 32,
@@ -17254,7 +17254,7 @@
    "flags": []
   },
   "29289": {
-   "nom": "TrÃ©garvan",
+   "nom": "Trégarvan",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 44,
@@ -17281,7 +17281,7 @@
    "flags": []
   },
   "29290": {
-   "nom": "TrÃ©glonou",
+   "nom": "Tréglonou",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 29,
@@ -17308,7 +17308,7 @@
    "flags": []
   },
   "29291": {
-   "nom": "TrÃ©gourez",
+   "nom": "Trégourez",
    "dep": "29",
    "gare_tgv_proche": "Rosporden",
    "gare_tgv_min": 20,
@@ -17335,7 +17335,7 @@
    "flags": []
   },
   "29292": {
-   "nom": "TrÃ©guennec",
+   "nom": "Tréguennec",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 27,
@@ -17362,7 +17362,7 @@
    "flags": []
   },
   "29293": {
-   "nom": "TrÃ©gunc",
+   "nom": "Trégunc",
    "dep": "29",
    "gare_tgv_proche": "Rosporden",
    "gare_tgv_min": 21,
@@ -17389,7 +17389,7 @@
    "flags": []
   },
   "29294": {
-   "nom": "Le TrÃ©hou",
+   "nom": "Le Tréhou",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 33,
@@ -17416,7 +17416,7 @@
    "flags": []
   },
   "29295": {
-   "nom": "TrÃ©maouÃ©zan",
+   "nom": "Trémaouézan",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 28,
@@ -17443,7 +17443,7 @@
    "flags": []
   },
   "29296": {
-   "nom": "TrÃ©mÃ©oc",
+   "nom": "Tréméoc",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 17,
@@ -17470,7 +17470,7 @@
    "flags": []
   },
   "29297": {
-   "nom": "TrÃ©mÃ©ven",
+   "nom": "Tréméven",
    "dep": "29",
    "gare_tgv_proche": "Quimperlé",
    "gare_tgv_min": 7,
@@ -17497,7 +17497,7 @@
    "flags": []
   },
   "29298": {
-   "nom": "TrÃ©ogat",
+   "nom": "Tréogat",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 26,
@@ -17524,7 +17524,7 @@
    "flags": []
   },
   "29299": {
-   "nom": "TrÃ©ouergat",
+   "nom": "Tréouergat",
    "dep": "29",
    "gare_tgv_proche": "Brest",
    "gare_tgv_min": 28,
@@ -17551,7 +17551,7 @@
    "flags": []
   },
   "29300": {
-   "nom": "Le TrÃ©voux",
+   "nom": "Le Trévoux",
    "dep": "29",
    "gare_tgv_proche": "Quimperlé",
    "gare_tgv_min": 10,
@@ -17578,7 +17578,7 @@
    "flags": []
   },
   "29301": {
-   "nom": "TrÃ©zilidÃ©",
+   "nom": "Trézilidé",
    "dep": "29",
    "gare_tgv_proche": "Morlaix",
    "gare_tgv_min": 27,
@@ -17605,7 +17605,7 @@
    "flags": []
   },
   "29302": {
-   "nom": "Pont-de-Buis-lÃ¨s-Quimerch",
+   "nom": "Pont-de-Buis-lès-Quimerch",
    "dep": "29",
    "gare_tgv_proche": "Quimper",
    "gare_tgv_min": 31,
@@ -17632,7 +17632,7 @@
    "flags": []
   },
   "35001": {
-   "nom": "AcignÃ©",
+   "nom": "Acigné",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 21,
@@ -17686,7 +17686,7 @@
    "flags": []
   },
   "35003": {
-   "nom": "AndouillÃ©-Neuville",
+   "nom": "Andouillé-Neuville",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 33,
@@ -17767,7 +17767,7 @@
    "flags": []
   },
   "35006": {
-   "nom": "ArgentrÃ©-du-Plessis",
+   "nom": "Argentré-du-Plessis",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 15,
@@ -17794,7 +17794,7 @@
    "flags": []
   },
   "35007": {
-   "nom": "AubignÃ©",
+   "nom": "Aubigné",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 34,
@@ -17983,7 +17983,7 @@
    "flags": []
   },
   "35015": {
-   "nom": "BalazÃ©",
+   "nom": "Balazé",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 10,
@@ -18064,7 +18064,7 @@
    "flags": []
   },
   "35018": {
-   "nom": "La Bazouge-du-DÃ©sert",
+   "nom": "La Bazouge-du-Désert",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 47,
@@ -18091,7 +18091,7 @@
    "flags": []
   },
   "35019": {
-   "nom": "Bazouges-la-PÃ©rouse",
+   "nom": "Bazouges-la-Pérouse",
    "dep": "35",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 27,
@@ -18118,7 +18118,7 @@
    "flags": []
   },
   "35021": {
-   "nom": "BeaucÃ©",
+   "nom": "Beaucé",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 32,
@@ -18145,7 +18145,7 @@
    "flags": []
   },
   "35022": {
-   "nom": "BÃ©cherel",
+   "nom": "Bécherel",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 38,
@@ -18172,7 +18172,7 @@
    "flags": []
   },
   "35023": {
-   "nom": "BÃ©dÃ©e",
+   "nom": "Bédée",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 24,
@@ -18226,7 +18226,7 @@
    "flags": []
   },
   "35025": {
-   "nom": "BillÃ©",
+   "nom": "Billé",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 24,
@@ -18253,7 +18253,7 @@
    "flags": []
   },
   "35026": {
-   "nom": "BlÃ©ruais",
+   "nom": "Bléruais",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 44,
@@ -18388,7 +18388,7 @@
    "flags": []
   },
   "35031": {
-   "nom": "La BouÃ«xiÃ¨re",
+   "nom": "La Bouëxière",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 23,
@@ -18415,7 +18415,7 @@
    "flags": []
   },
   "35032": {
-   "nom": "BourgbarrÃ©",
+   "nom": "Bourgbarré",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 22,
@@ -18523,7 +18523,7 @@
    "flags": []
   },
   "35037": {
-   "nom": "BrÃ©al-sous-Montfort",
+   "nom": "Bréal-sous-Montfort",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 25,
@@ -18550,7 +18550,7 @@
    "flags": []
   },
   "35038": {
-   "nom": "BrÃ©al-sous-VitrÃ©",
+   "nom": "Bréal-sous-Vitré",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 17,
@@ -18577,7 +18577,7 @@
    "flags": []
   },
   "35039": {
-   "nom": "BrÃ©cÃ©",
+   "nom": "Brécé",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 21,
@@ -18847,7 +18847,7 @@
    "flags": []
   },
   "35051": {
-   "nom": "Cesson-SÃ©vignÃ©",
+   "nom": "Cesson-Sévigné",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 17,
@@ -18955,7 +18955,7 @@
    "flags": []
   },
   "35056": {
-   "nom": "La Chapelle-aux-FiltzmÃ©ens",
+   "nom": "La Chapelle-aux-Filtzméens",
    "dep": "35",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 27,
@@ -18982,7 +18982,7 @@
    "flags": []
   },
   "35057": {
-   "nom": "La Chapelle-BouÃ«xic",
+   "nom": "La Chapelle-Bouëxic",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 34,
@@ -19009,7 +19009,7 @@
    "flags": []
   },
   "35058": {
-   "nom": "La Chapelle-ChaussÃ©e",
+   "nom": "La Chapelle-Chaussée",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 31,
@@ -19090,7 +19090,7 @@
    "flags": []
   },
   "35061": {
-   "nom": "La Chapelle-ErbrÃ©e",
+   "nom": "La Chapelle-Erbrée",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 14,
@@ -19117,7 +19117,7 @@
    "flags": []
   },
   "35062": {
-   "nom": "La Chapelle-FleurignÃ©",
+   "nom": "La Chapelle-Fleurigné",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 37,
@@ -19252,7 +19252,7 @@
    "flags": []
   },
   "35067": {
-   "nom": "ChasnÃ©-sur-Illet",
+   "nom": "Chasné-sur-Illet",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 31,
@@ -19279,7 +19279,7 @@
    "flags": []
   },
   "35068": {
-   "nom": "ChÃ¢teaubourg",
+   "nom": "Châteaubourg",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 19,
@@ -19306,7 +19306,7 @@
    "flags": []
   },
   "35069": {
-   "nom": "ChÃ¢teaugiron",
+   "nom": "Châteaugiron",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 23,
@@ -19333,7 +19333,7 @@
    "flags": []
   },
   "35070": {
-   "nom": "ChÃ¢teauneuf-d'Ille-et-Vilaine",
+   "nom": "Châteauneuf-d'Ille-et-Vilaine",
    "dep": "35",
    "gare_tgv_proche": "Saint-Malo",
    "gare_tgv_min": 12,
@@ -19360,7 +19360,7 @@
    "flags": []
   },
   "35071": {
-   "nom": "Le ChÃ¢tellier",
+   "nom": "Le Châtellier",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 43,
@@ -19387,7 +19387,7 @@
    "flags": []
   },
   "35072": {
-   "nom": "ChÃ¢tillon-en-Vendelais",
+   "nom": "Châtillon-en-Vendelais",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 16,
@@ -19414,7 +19414,7 @@
    "flags": []
   },
   "35075": {
-   "nom": "ChauvignÃ©",
+   "nom": "Chauvigné",
    "dep": "35",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 39,
@@ -19522,7 +19522,7 @@
    "flags": []
   },
   "35079": {
-   "nom": "ChevaignÃ©",
+   "nom": "Chevaigné",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 25,
@@ -19549,7 +19549,7 @@
    "flags": []
   },
   "35080": {
-   "nom": "CintrÃ©",
+   "nom": "Cintré",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 29,
@@ -19603,7 +19603,7 @@
    "flags": []
   },
   "35082": {
-   "nom": "CoÃ«smes",
+   "nom": "Coësmes",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 36,
@@ -19684,7 +19684,7 @@
    "flags": []
   },
   "35086": {
-   "nom": "CombourtillÃ©",
+   "nom": "Combourtillé",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 22,
@@ -19711,7 +19711,7 @@
    "flags": []
   },
   "35087": {
-   "nom": "CornillÃ©",
+   "nom": "Cornillé",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 15,
@@ -19765,7 +19765,7 @@
    "flags": []
   },
   "35089": {
-   "nom": "La CouyÃ¨re",
+   "nom": "La Couyère",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 35,
@@ -19900,7 +19900,7 @@
    "flags": []
   },
   "35094": {
-   "nom": "DingÃ©",
+   "nom": "Dingé",
    "dep": "35",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 28,
@@ -19954,7 +19954,7 @@
    "flags": []
   },
   "35096": {
-   "nom": "DomagnÃ©",
+   "nom": "Domagné",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 22,
@@ -20116,7 +20116,7 @@
    "flags": []
   },
   "35103": {
-   "nom": "EancÃ©",
+   "nom": "Eancé",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 43,
@@ -20170,7 +20170,7 @@
    "flags": []
   },
   "35105": {
-   "nom": "ErbrÃ©e",
+   "nom": "Erbrée",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 13,
@@ -20197,7 +20197,7 @@
    "flags": []
   },
   "35106": {
-   "nom": "ErcÃ©-en-LamÃ©e",
+   "nom": "Ercé-en-Lamée",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 41,
@@ -20224,7 +20224,7 @@
    "flags": []
   },
   "35107": {
-   "nom": "ErcÃ©-prÃ¨s-LiffrÃ©",
+   "nom": "Ercé-près-Liffré",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 33,
@@ -20251,7 +20251,7 @@
    "flags": []
   },
   "35108": {
-   "nom": "EssÃ©",
+   "nom": "Essé",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 35,
@@ -20278,7 +20278,7 @@
    "flags": []
   },
   "35109": {
-   "nom": "Ã‰trelles",
+   "nom": "Étrelles",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 12,
@@ -20332,7 +20332,7 @@
    "flags": []
   },
   "35111": {
-   "nom": "Le FerrÃ©",
+   "nom": "Le Ferré",
    "dep": "35",
    "gare_tgv_proche": "Villedieu-les-Poêles",
    "gare_tgv_min": 35,
@@ -20359,7 +20359,7 @@
    "flags": []
   },
   "35114": {
-   "nom": "Forges-la-ForÃªt",
+   "nom": "Forges-la-Forêt",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 34,
@@ -20386,7 +20386,7 @@
    "flags": []
   },
   "35115": {
-   "nom": "FougÃ¨res",
+   "nom": "Fougères",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 32,
@@ -20440,7 +20440,7 @@
    "flags": []
   },
   "35117": {
-   "nom": "GaÃ«l",
+   "nom": "Gaël",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 44,
@@ -20521,7 +20521,7 @@
    "flags": []
   },
   "35120": {
-   "nom": "GÃ©vezÃ©",
+   "nom": "Gévezé",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 25,
@@ -20548,7 +20548,7 @@
    "flags": []
   },
   "35121": {
-   "nom": "GosnÃ©",
+   "nom": "Gosné",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 33,
@@ -20575,7 +20575,7 @@
    "flags": []
   },
   "35122": {
-   "nom": "La GouesniÃ¨re",
+   "nom": "La Gouesnière",
    "dep": "35",
    "gare_tgv_proche": "Saint-Malo",
    "gare_tgv_min": 14,
@@ -20764,7 +20764,7 @@
    "flags": []
   },
   "35130": {
-   "nom": "HÃ©dÃ©-Bazouges",
+   "nom": "Hédé-Bazouges",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 28,
@@ -20899,7 +20899,7 @@
    "flags": []
   },
   "35135": {
-   "nom": "IrodouÃ«r",
+   "nom": "Irodouër",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 32,
@@ -20926,7 +20926,7 @@
    "flags": []
   },
   "35136": {
-   "nom": "JanzÃ©",
+   "nom": "Janzé",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 27,
@@ -20953,7 +20953,7 @@
    "flags": []
   },
   "35137": {
-   "nom": "JavenÃ©",
+   "nom": "Javené",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 29,
@@ -21007,7 +21007,7 @@
    "flags": []
   },
   "35139": {
-   "nom": "LaillÃ©",
+   "nom": "Laillé",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 20,
@@ -21088,7 +21088,7 @@
    "flags": []
   },
   "35142": {
-   "nom": "LandÃ©an",
+   "nom": "Landéan",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 40,
@@ -21277,7 +21277,7 @@
    "flags": []
   },
   "35150": {
-   "nom": "LÃ©cousse",
+   "nom": "Lécousse",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 36,
@@ -21331,7 +21331,7 @@
    "flags": []
   },
   "35152": {
-   "nom": "LiffrÃ©",
+   "nom": "Liffré",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 28,
@@ -21385,7 +21385,7 @@
    "flags": []
   },
   "35154": {
-   "nom": "LivrÃ©-sur-Changeon",
+   "nom": "Livré-sur-Changeon",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 21,
@@ -21412,7 +21412,7 @@
    "flags": []
   },
   "35155": {
-   "nom": "LohÃ©ac",
+   "nom": "Lohéac",
    "dep": "35",
    "gare_tgv_proche": "Redon",
    "gare_tgv_min": 26,
@@ -21547,7 +21547,7 @@
    "flags": []
   },
   "35161": {
-   "nom": "LouvignÃ©-de-Bais",
+   "nom": "Louvigné-de-Bais",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 17,
@@ -21574,7 +21574,7 @@
    "flags": []
   },
   "35162": {
-   "nom": "LouvignÃ©-du-DÃ©sert",
+   "nom": "Louvigné-du-Désert",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 49,
@@ -21601,7 +21601,7 @@
    "flags": []
   },
   "35163": {
-   "nom": "LuitrÃ©-Dompierre",
+   "nom": "Luitré-Dompierre",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 25,
@@ -21628,7 +21628,7 @@
    "flags": []
   },
   "35164": {
-   "nom": "MarcillÃ©-Raoul",
+   "nom": "Marcillé-Raoul",
    "dep": "35",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 33,
@@ -21655,7 +21655,7 @@
    "flags": []
   },
   "35165": {
-   "nom": "MarcillÃ©-Robert",
+   "nom": "Marcillé-Robert",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 34,
@@ -21682,7 +21682,7 @@
    "flags": []
   },
   "35166": {
-   "nom": "MarpirÃ©",
+   "nom": "Marpiré",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 15,
@@ -21709,7 +21709,7 @@
    "flags": []
   },
   "35167": {
-   "nom": "MartignÃ©-Ferchaud",
+   "nom": "Martigné-Ferchaud",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 41,
@@ -21790,7 +21790,7 @@
    "flags": []
   },
   "35170": {
-   "nom": "MecÃ©",
+   "nom": "Mecé",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 21,
@@ -21817,7 +21817,7 @@
    "flags": []
   },
   "35171": {
-   "nom": "MÃ©drÃ©ac",
+   "nom": "Médréac",
    "dep": "35",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 35,
@@ -21898,7 +21898,7 @@
    "flags": []
   },
   "35174": {
-   "nom": "MellÃ©",
+   "nom": "Mellé",
    "dep": "35",
    "gare_tgv_proche": "Villedieu-les-Poêles",
    "gare_tgv_min": 43,
@@ -21979,7 +21979,7 @@
    "flags": []
   },
   "35177": {
-   "nom": "La MÃ©ziÃ¨re",
+   "nom": "La Mézière",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 22,
@@ -22006,7 +22006,7 @@
    "flags": []
   },
   "35178": {
-   "nom": "MÃ©ziÃ¨res-sur-Couesnon",
+   "nom": "Mézières-sur-Couesnon",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 35,
@@ -22060,7 +22060,7 @@
    "flags": []
   },
   "35180": {
-   "nom": "Miniac-sous-BÃ©cherel",
+   "nom": "Miniac-sous-Bécherel",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 38,
@@ -22411,7 +22411,7 @@
    "flags": []
   },
   "35194": {
-   "nom": "Montreuil-sous-PÃ©rouse",
+   "nom": "Montreuil-sous-Pérouse",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 8,
@@ -22492,7 +22492,7 @@
    "flags": []
   },
   "35197": {
-   "nom": "MouazÃ©",
+   "nom": "Mouazé",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 27,
@@ -22546,7 +22546,7 @@
    "flags": []
   },
   "35199": {
-   "nom": "MoussÃ©",
+   "nom": "Moussé",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 29,
@@ -22627,7 +22627,7 @@
    "flags": []
   },
   "35202": {
-   "nom": "La NoÃ«-Blanche",
+   "nom": "La Noë-Blanche",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 37,
@@ -22735,7 +22735,7 @@
    "flags": []
   },
   "35206": {
-   "nom": "Noyal-ChÃ¢tillon-sur-Seiche",
+   "nom": "Noyal-Châtillon-sur-Seiche",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 14,
@@ -22789,7 +22789,7 @@
    "flags": []
   },
   "35208": {
-   "nom": "OrgÃ¨res",
+   "nom": "Orgères",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 19,
@@ -22816,7 +22816,7 @@
    "flags": []
   },
   "35210": {
-   "nom": "PacÃ©",
+   "nom": "Pacé",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 16,
@@ -22870,7 +22870,7 @@
    "flags": []
   },
   "35212": {
-   "nom": "PancÃ©",
+   "nom": "Pancé",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 26,
@@ -22897,7 +22897,7 @@
    "flags": []
   },
   "35214": {
-   "nom": "ParcÃ©",
+   "nom": "Parcé",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 26,
@@ -22924,7 +22924,7 @@
    "flags": []
   },
   "35215": {
-   "nom": "ParignÃ©",
+   "nom": "Parigné",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 46,
@@ -23059,7 +23059,7 @@
    "flags": []
   },
   "35220": {
-   "nom": "PirÃ©-ChancÃ©",
+   "nom": "Piré-Chancé",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 25,
@@ -23086,7 +23086,7 @@
    "flags": []
   },
   "35221": {
-   "nom": "PlÃ©chÃ¢tel",
+   "nom": "Pléchâtel",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 34,
@@ -23113,7 +23113,7 @@
    "flags": []
   },
   "35222": {
-   "nom": "Pleine-FougÃ¨res",
+   "nom": "Pleine-Fougères",
    "dep": "35",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 20,
@@ -23140,7 +23140,7 @@
    "flags": []
   },
   "35223": {
-   "nom": "PlÃ©lan-le-Grand",
+   "nom": "Plélan-le-Grand",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 35,
@@ -23302,7 +23302,7 @@
    "flags": []
   },
   "35229": {
-   "nom": "PocÃ©-les-Bois",
+   "nom": "Pocé-les-Bois",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 6,
@@ -23356,7 +23356,7 @@
    "flags": []
   },
   "35231": {
-   "nom": "PolignÃ©",
+   "nom": "Poligné",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 24,
@@ -23383,7 +23383,7 @@
    "flags": []
   },
   "35232": {
-   "nom": "PrincÃ©",
+   "nom": "Princé",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 22,
@@ -23410,7 +23410,7 @@
    "flags": []
   },
   "35233": {
-   "nom": "QuÃ©briac",
+   "nom": "Québriac",
    "dep": "35",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 33,
@@ -23437,7 +23437,7 @@
    "flags": []
   },
   "35234": {
-   "nom": "QuÃ©dillac",
+   "nom": "Quédillac",
    "dep": "35",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 30,
@@ -23464,7 +23464,7 @@
    "flags": []
   },
   "35235": {
-   "nom": "RannÃ©e",
+   "nom": "Rannée",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 28,
@@ -23680,7 +23680,7 @@
    "flags": []
   },
   "35243": {
-   "nom": "RomagnÃ©",
+   "nom": "Romagné",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 37,
@@ -23734,7 +23734,7 @@
    "flags": []
   },
   "35245": {
-   "nom": "RomillÃ©",
+   "nom": "Romillé",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 26,
@@ -23896,7 +23896,7 @@
    "flags": []
   },
   "35251": {
-   "nom": "Saint-Aubin-d'AubignÃ©",
+   "nom": "Saint-Aubin-d'Aubigné",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 30,
@@ -23977,7 +23977,7 @@
    "flags": []
   },
   "35255": {
-   "nom": "Saint-BenoÃ®t-des-Ondes",
+   "nom": "Saint-Benoît-des-Ondes",
    "dep": "35",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 17,
@@ -24328,7 +24328,7 @@
    "flags": []
   },
   "35270": {
-   "nom": "Saint-Georges-de-GrÃ©haigne",
+   "nom": "Saint-Georges-de-Gréhaigne",
    "dep": "35",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 18,
@@ -24409,7 +24409,7 @@
    "flags": []
   },
   "35273": {
-   "nom": "Saint-Germain-en-CoglÃ¨s",
+   "nom": "Saint-Germain-en-Coglès",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 40,
@@ -24544,7 +24544,7 @@
    "flags": []
   },
   "35278": {
-   "nom": "Saint-GrÃ©goire",
+   "nom": "Saint-Grégoire",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 17,
@@ -24706,7 +24706,7 @@
    "flags": []
   },
   "35284": {
-   "nom": "Saint-Jouan-des-GuÃ©rets",
+   "nom": "Saint-Jouan-des-Guérets",
    "dep": "35",
    "gare_tgv_proche": "Saint-Malo",
    "gare_tgv_min": 10,
@@ -24760,7 +24760,7 @@
    "flags": []
   },
   "35286": {
-   "nom": "Saint-LÃ©ger-des-PrÃ©s",
+   "nom": "Saint-Léger-des-Prés",
    "dep": "35",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 29,
@@ -25003,7 +25003,7 @@
    "flags": []
   },
   "35296": {
-   "nom": "Saint-MÃ©dard-sur-Ille",
+   "nom": "Saint-Médard-sur-Ille",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 33,
@@ -25030,7 +25030,7 @@
    "flags": []
   },
   "35297": {
-   "nom": "Saint-MÃ©en-le-Grand",
+   "nom": "Saint-Méen-le-Grand",
    "dep": "35",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 40,
@@ -25057,7 +25057,7 @@
    "flags": []
   },
   "35299": {
-   "nom": "Saint-MÃ©loir-des-Ondes",
+   "nom": "Saint-Méloir-des-Ondes",
    "dep": "35",
    "gare_tgv_proche": "Saint-Malo",
    "gare_tgv_min": 12,
@@ -25084,7 +25084,7 @@
    "flags": []
   },
   "35300": {
-   "nom": "Saint-M'HervÃ©",
+   "nom": "Saint-M'Hervé",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 13,
@@ -25165,7 +25165,7 @@
    "flags": []
   },
   "35305": {
-   "nom": "Saint-PÃ©ran",
+   "nom": "Saint-Péran",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 38,
@@ -25192,7 +25192,7 @@
    "flags": []
   },
   "35306": {
-   "nom": "Saint-PÃ¨re-Marc-en-Poulet",
+   "nom": "Saint-Père-Marc-en-Poulet",
    "dep": "35",
    "gare_tgv_proche": "Saint-Malo",
    "gare_tgv_min": 13,
@@ -25273,7 +25273,7 @@
    "flags": []
   },
   "35309": {
-   "nom": "Saint-RÃ©my-du-Plain",
+   "nom": "Saint-Rémy-du-Plain",
    "dep": "35",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 34,
@@ -25327,7 +25327,7 @@
    "flags": []
   },
   "35311": {
-   "nom": "Saint-SÃ©glin",
+   "nom": "Saint-Séglin",
    "dep": "35",
    "gare_tgv_proche": "Redon",
    "gare_tgv_min": 33,
@@ -25408,7 +25408,7 @@
    "flags": []
   },
   "35315": {
-   "nom": "Saint-Sulpice-la-ForÃªt",
+   "nom": "Saint-Sulpice-la-Forêt",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 28,
@@ -25570,7 +25570,7 @@
    "flags": []
   },
   "35321": {
-   "nom": "SaulniÃ¨res",
+   "nom": "Saulnières",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 31,
@@ -25624,7 +25624,7 @@
    "flags": []
   },
   "35324": {
-   "nom": "La Selle-en-LuitrÃ©",
+   "nom": "La Selle-en-Luitré",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 32,
@@ -25894,7 +25894,7 @@
    "flags": []
   },
   "35334": {
-   "nom": "ThorignÃ©-Fouillard",
+   "nom": "Thorigné-Fouillard",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 21,
@@ -25975,7 +25975,7 @@
    "flags": []
   },
   "35337": {
-   "nom": "TintÃ©niac",
+   "nom": "Tinténiac",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 31,
@@ -26002,7 +26002,7 @@
    "flags": []
   },
   "35338": {
-   "nom": "TorcÃ©",
+   "nom": "Torcé",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 14,
@@ -26029,7 +26029,7 @@
    "flags": []
   },
   "35339": {
-   "nom": "Trans-la-ForÃªt",
+   "nom": "Trans-la-Forêt",
    "dep": "35",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 19,
@@ -26083,7 +26083,7 @@
    "flags": []
   },
   "35342": {
-   "nom": "TrÃ©meheuc",
+   "nom": "Trémeheuc",
    "dep": "35",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 24,
@@ -26110,7 +26110,7 @@
    "flags": []
   },
   "35343": {
-   "nom": "TresbÅ“uf",
+   "nom": "Tresbœuf",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 34,
@@ -26137,7 +26137,7 @@
    "flags": []
   },
   "35345": {
-   "nom": "TrÃ©vÃ©rien",
+   "nom": "Trévérien",
    "dep": "35",
    "gare_tgv_proche": "Dol-de-Bretagne",
    "gare_tgv_min": 33,
@@ -26191,7 +26191,7 @@
    "flags": []
   },
   "35347": {
-   "nom": "Val-d'IzÃ©",
+   "nom": "Val-d'Izé",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 13,
@@ -26218,7 +26218,7 @@
    "flags": []
   },
   "35350": {
-   "nom": "VergÃ©al",
+   "nom": "Vergéal",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 18,
@@ -26407,7 +26407,7 @@
    "flags": []
   },
   "35357": {
-   "nom": "VillamÃ©e",
+   "nom": "Villamée",
    "dep": "35",
    "gare_tgv_proche": "Villedieu-les-Poêles",
    "gare_tgv_min": 41,
@@ -26434,7 +26434,7 @@
    "flags": []
   },
   "35358": {
-   "nom": "La Ville-Ã¨s-Nonais",
+   "nom": "La Ville-ès-Nonais",
    "dep": "35",
    "gare_tgv_proche": "Saint-Malo",
    "gare_tgv_min": 16,
@@ -26488,7 +26488,7 @@
    "flags": []
   },
   "35360": {
-   "nom": "VitrÃ©",
+   "nom": "Vitré",
    "dep": "35",
    "gare_tgv_proche": "Vitré",
    "gare_tgv_min": 2,
@@ -26569,7 +26569,7 @@
    "flags": []
   },
   "35363": {
-   "nom": "Pont-PÃ©an",
+   "nom": "Pont-Péan",
    "dep": "35",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 16,
@@ -26596,7 +26596,7 @@
    "flags": []
   },
   "38001": {
-   "nom": "Les Abrets en DauphinÃ©",
+   "nom": "Les Abrets en Dauphiné",
    "dep": "38",
    "gare_tgv_proche": "Chambéry - Challes-les-Eaux",
    "gare_tgv_min": 32,
@@ -27001,7 +27001,7 @@
    "flags": []
   },
   "38019": {
-   "nom": "Auberives-sur-VarÃ¨ze",
+   "nom": "Auberives-sur-Varèze",
    "dep": "38",
    "gare_tgv_proche": "Lyon Perrache",
    "gare_tgv_min": 42,
@@ -27055,7 +27055,7 @@
    "flags": []
   },
   "38022": {
-   "nom": "Les AveniÃ¨res Veyrins-Thuellin",
+   "nom": "Les Avenières Veyrins-Thuellin",
    "dep": "38",
    "gare_tgv_proche": "Chambéry - Challes-les-Eaux",
    "gare_tgv_min": 39,
@@ -27163,7 +27163,7 @@
    "flags": []
   },
   "38029": {
-   "nom": "La BÃ¢tie-Montgascon",
+   "nom": "La Bâtie-Montgascon",
    "dep": "38",
    "gare_tgv_proche": "Chambéry - Challes-les-Eaux",
    "gare_tgv_min": 34,
@@ -27514,7 +27514,7 @@
    "flags": []
   },
   "38042": {
-   "nom": "BÃ©venais",
+   "nom": "Bévenais",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 37,
@@ -27757,7 +27757,7 @@
    "flags": []
   },
   "38051": {
-   "nom": "BougÃ©-Chambalud",
+   "nom": "Bougé-Chambalud",
    "dep": "38",
    "gare_tgv_proche": "Valence Ville",
    "gare_tgv_min": 45,
@@ -27946,7 +27946,7 @@
    "flags": []
   },
   "38058": {
-   "nom": "BrÃ©zins",
+   "nom": "Brézins",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 36,
@@ -27973,7 +27973,7 @@
    "flags": []
   },
   "38059": {
-   "nom": "BriÃ©-et-Angonnes",
+   "nom": "Brié-et-Angonnes",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 22,
@@ -28054,7 +28054,7 @@
    "flags": []
   },
   "38062": {
-   "nom": "La BuissiÃ¨re",
+   "nom": "La Buissière",
    "dep": "38",
    "gare_tgv_proche": "Chambéry - Challes-les-Eaux",
    "gare_tgv_min": 22,
@@ -28135,7 +28135,7 @@
    "flags": []
   },
   "38065": {
-   "nom": "ChÃ¢bons",
+   "nom": "Châbons",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 35,
@@ -28270,7 +28270,7 @@
    "flags": []
   },
   "38070": {
-   "nom": "Le Champ-prÃ¨s-Froges",
+   "nom": "Le Champ-près-Froges",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 27,
@@ -28351,7 +28351,7 @@
    "flags": []
   },
   "38073": {
-   "nom": "ChantepÃ©rier",
+   "nom": "Chantepérier",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 67,
@@ -28621,7 +28621,7 @@
    "flags": []
   },
   "38084": {
-   "nom": "CharnÃ¨cles",
+   "nom": "Charnècles",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 26,
@@ -28702,7 +28702,7 @@
    "flags": []
   },
   "38087": {
-   "nom": "Chasse-sur-RhÃ´ne",
+   "nom": "Chasse-sur-Rhône",
    "dep": "38",
    "gare_tgv_proche": "Lyon Perrache",
    "gare_tgv_min": 27,
@@ -28756,7 +28756,7 @@
    "flags": []
   },
   "38090": {
-   "nom": "ChÃ¢teau-Bernard",
+   "nom": "Château-Bernard",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 43,
@@ -28783,7 +28783,7 @@
    "flags": []
   },
   "38091": {
-   "nom": "ChÃ¢teauvilain",
+   "nom": "Châteauvilain",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 31,
@@ -28810,7 +28810,7 @@
    "flags": []
   },
   "38092": {
-   "nom": "ChÃ¢telus",
+   "nom": "Châtelus",
    "dep": "38",
    "gare_tgv_proche": "Valence TGV Rhône-Alpes Sud",
    "gare_tgv_min": 41,
@@ -28837,7 +28837,7 @@
    "flags": []
   },
   "38093": {
-   "nom": "ChÃ¢tenay",
+   "nom": "Châtenay",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 45,
@@ -28864,7 +28864,7 @@
    "flags": []
   },
   "38094": {
-   "nom": "ChÃ¢tonnay",
+   "nom": "Châtonnay",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 43,
@@ -28945,7 +28945,7 @@
    "flags": []
   },
   "38098": {
-   "nom": "ChÃ©lieu",
+   "nom": "Chélieu",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 39,
@@ -28972,7 +28972,7 @@
    "flags": []
   },
   "38099": {
-   "nom": "ChevriÃ¨res",
+   "nom": "Chevrières",
    "dep": "38",
    "gare_tgv_proche": "Valence TGV Rhône-Alpes Sud",
    "gare_tgv_min": 37,
@@ -29053,7 +29053,7 @@
    "flags": []
   },
   "38102": {
-   "nom": "ChÃ¨zeneuve",
+   "nom": "Chèzeneuve",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 29,
@@ -29377,7 +29377,7 @@
    "flags": []
   },
   "38114": {
-   "nom": "Clonas-sur-VarÃ¨ze",
+   "nom": "Clonas-sur-Varèze",
    "dep": "38",
    "gare_tgv_proche": "Lyon Perrache",
    "gare_tgv_min": 43,
@@ -29593,7 +29593,7 @@
    "flags": []
   },
   "38127": {
-   "nom": "Cornillon-en-TriÃ¨ves",
+   "nom": "Cornillon-en-Trièves",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 46,
@@ -29647,7 +29647,7 @@
    "flags": []
   },
   "38129": {
-   "nom": "CorrenÃ§on-en-Vercors",
+   "nom": "Corrençon-en-Vercors",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 49,
@@ -29674,7 +29674,7 @@
    "flags": []
   },
   "38130": {
-   "nom": "La CÃ´te-Saint-AndrÃ©",
+   "nom": "La Côte-Saint-André",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 41,
@@ -29701,7 +29701,7 @@
    "flags": []
   },
   "38131": {
-   "nom": "Les CÃ´tes-d'Arey",
+   "nom": "Les Côtes-d'Arey",
    "dep": "38",
    "gare_tgv_proche": "Lyon Perrache",
    "gare_tgv_min": 38,
@@ -29728,7 +29728,7 @@
    "flags": []
   },
   "38132": {
-   "nom": "Les CÃ´tes-de-Corps",
+   "nom": "Les Côtes-de-Corps",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 68,
@@ -29890,7 +29890,7 @@
    "flags": []
   },
   "38138": {
-   "nom": "CrÃ©mieu",
+   "nom": "Crémieu",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 21,
@@ -29917,7 +29917,7 @@
    "flags": []
   },
   "38139": {
-   "nom": "Creys-MÃ©pieu",
+   "nom": "Creys-Mépieu",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 51,
@@ -29998,7 +29998,7 @@
    "flags": []
   },
   "38144": {
-   "nom": "DiÃ©moz",
+   "nom": "Diémoz",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 19,
@@ -30133,7 +30133,7 @@
    "flags": []
   },
   "38150": {
-   "nom": "DomÃ¨ne",
+   "nom": "Domène",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 18,
@@ -30160,7 +30160,7 @@
    "flags": []
   },
   "38151": {
-   "nom": "Ã‰chirolles",
+   "nom": "Échirolles",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 12,
@@ -30187,7 +30187,7 @@
    "flags": []
   },
   "38152": {
-   "nom": "Eclose-BadiniÃ¨res",
+   "nom": "Eclose-Badinières",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 34,
@@ -30295,7 +30295,7 @@
    "flags": []
   },
   "38156": {
-   "nom": "Les Ã‰parres",
+   "nom": "Les Éparres",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 31,
@@ -30484,7 +30484,7 @@
    "flags": []
   },
   "38163": {
-   "nom": "Le Haut-BrÃ©da",
+   "nom": "Le Haut-Bréda",
    "dep": "38",
    "gare_tgv_proche": "Chambéry - Challes-les-Eaux",
    "gare_tgv_min": 50,
@@ -30511,7 +30511,7 @@
    "flags": []
   },
   "38166": {
-   "nom": "La FlachÃ¨re",
+   "nom": "La Flachère",
    "dep": "38",
    "gare_tgv_proche": "Chambéry - Challes-les-Eaux",
    "gare_tgv_min": 24,
@@ -30538,7 +30538,7 @@
    "flags": []
   },
   "38167": {
-   "nom": "FlachÃ¨res",
+   "nom": "Flachères",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 40,
@@ -30808,7 +30808,7 @@
    "flags": []
   },
   "38179": {
-   "nom": "GiÃ¨res",
+   "nom": "Gières",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 14,
@@ -31105,7 +31105,7 @@
    "flags": []
   },
   "38190": {
-   "nom": "HiÃ¨res-sur-Amby",
+   "nom": "Hières-sur-Amby",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 31,
@@ -31159,7 +31159,7 @@
    "flags": []
   },
   "38192": {
-   "nom": "HurtiÃ¨res",
+   "nom": "Hurtières",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 32,
@@ -31942,7 +31942,7 @@
    "flags": []
   },
   "38225": {
-   "nom": "Autrans-MÃ©audre en Vercors",
+   "nom": "Autrans-Méaudre en Vercors",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 45,
@@ -32050,7 +32050,7 @@
    "flags": []
   },
   "38230": {
-   "nom": "MeyriÃ©",
+   "nom": "Meyrié",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 27,
@@ -32077,7 +32077,7 @@
    "flags": []
   },
   "38231": {
-   "nom": "Meyrieu-les-Ã‰tangs",
+   "nom": "Meyrieu-les-Étangs",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 36,
@@ -32131,7 +32131,7 @@
    "flags": []
   },
   "38235": {
-   "nom": "Miribel-LanchÃ¢tre",
+   "nom": "Miribel-Lanchâtre",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 34,
@@ -32158,7 +32158,7 @@
    "flags": []
   },
   "38236": {
-   "nom": "Miribel-les-Ã‰chelles",
+   "nom": "Miribel-les-Échelles",
    "dep": "38",
    "gare_tgv_proche": "Chambéry - Challes-les-Eaux",
    "gare_tgv_min": 37,
@@ -32185,7 +32185,7 @@
    "flags": []
   },
   "38237": {
-   "nom": "MizoÃ«n",
+   "nom": "Mizoën",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 69,
@@ -32212,7 +32212,7 @@
    "flags": []
   },
   "38238": {
-   "nom": "Moidieu-DÃ©tourbe",
+   "nom": "Moidieu-Détourbe",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 33,
@@ -33238,7 +33238,7 @@
    "flags": []
   },
   "38279": {
-   "nom": "Notre-Dame-de-MÃ©sage",
+   "nom": "Notre-Dame-de-Mésage",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 23,
@@ -33724,7 +33724,7 @@
    "flags": []
   },
   "38298": {
-   "nom": "Le PÃ©age-de-Roussillon",
+   "nom": "Le Péage-de-Roussillon",
    "dep": "38",
    "gare_tgv_proche": "Valence Ville",
    "gare_tgv_min": 42,
@@ -33859,7 +33859,7 @@
    "flags": []
   },
   "38304": {
-   "nom": "Pierre-ChÃ¢tel",
+   "nom": "Pierre-Châtel",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 39,
@@ -33967,7 +33967,7 @@
    "flags": []
   },
   "38310": {
-   "nom": "PoliÃ©nas",
+   "nom": "Poliénas",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 35,
@@ -34102,7 +34102,7 @@
    "flags": []
   },
   "38316": {
-   "nom": "Pont-de-ChÃ©ruy",
+   "nom": "Pont-de-Chéruy",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 17,
@@ -34156,7 +34156,7 @@
    "flags": []
   },
   "38318": {
-   "nom": "Pont-Ã‰vÃªque",
+   "nom": "Pont-Évêque",
    "dep": "38",
    "gare_tgv_proche": "Lyon Perrache",
    "gare_tgv_min": 35,
@@ -34237,7 +34237,7 @@
    "flags": []
   },
   "38321": {
-   "nom": "PrÃ©bois",
+   "nom": "Prébois",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 54,
@@ -34372,7 +34372,7 @@
    "flags": []
   },
   "38326": {
-   "nom": "PruniÃ¨res",
+   "nom": "Prunières",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 48,
@@ -34480,7 +34480,7 @@
    "flags": []
   },
   "38331": {
-   "nom": "RÃ©aumont",
+   "nom": "Réaumont",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 29,
@@ -34669,7 +34669,7 @@
    "flags": []
   },
   "38338": {
-   "nom": "La RiviÃ¨re",
+   "nom": "La Rivière",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 29,
@@ -34993,7 +34993,7 @@
    "flags": []
   },
   "38350": {
-   "nom": "Sainte-AgnÃ¨s",
+   "nom": "Sainte-Agnès",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 27,
@@ -35074,7 +35074,7 @@
    "flags": []
   },
   "38353": {
-   "nom": "Saint-Alban-du-RhÃ´ne",
+   "nom": "Saint-Alban-du-Rhône",
    "dep": "38",
    "gare_tgv_proche": "Lyon Perrache",
    "gare_tgv_min": 48,
@@ -35128,7 +35128,7 @@
    "flags": []
   },
   "38355": {
-   "nom": "Saint-AndÃ©ol",
+   "nom": "Saint-Andéol",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 49,
@@ -35155,7 +35155,7 @@
    "flags": []
   },
   "38356": {
-   "nom": "Saint-AndrÃ©-en-Royans",
+   "nom": "Saint-André-en-Royans",
    "dep": "38",
    "gare_tgv_proche": "Valence TGV Rhône-Alpes Sud",
    "gare_tgv_min": 36,
@@ -35182,7 +35182,7 @@
    "flags": []
   },
   "38357": {
-   "nom": "Saint-AndrÃ©-le-Gaz",
+   "nom": "Saint-André-le-Gaz",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 35,
@@ -35344,7 +35344,7 @@
    "flags": []
   },
   "38363": {
-   "nom": "Saint-BarthÃ©lemy",
+   "nom": "Saint-Barthélemy",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 53,
@@ -35371,7 +35371,7 @@
    "flags": []
   },
   "38364": {
-   "nom": "Saint-BarthÃ©lemy-de-SÃ©chilienne",
+   "nom": "Saint-Barthélemy-de-Séchilienne",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 34,
@@ -35695,7 +35695,7 @@
    "flags": []
   },
   "38378": {
-   "nom": "Saint-Clair-du-RhÃ´ne",
+   "nom": "Saint-Clair-du-Rhône",
    "dep": "38",
    "gare_tgv_proche": "Lyon Perrache",
    "gare_tgv_min": 45,
@@ -35803,7 +35803,7 @@
    "flags": []
   },
   "38382": {
-   "nom": "Saint-Ã‰grÃ¨ve",
+   "nom": "Saint-Égrève",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 12,
@@ -35830,7 +35830,7 @@
    "flags": []
   },
   "38383": {
-   "nom": "Saint-Ã‰tienne-de-Crossey",
+   "nom": "Saint-Étienne-de-Crossey",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 32,
@@ -35857,7 +35857,7 @@
    "flags": []
   },
   "38384": {
-   "nom": "Saint-Ã‰tienne-de-Saint-Geoirs",
+   "nom": "Saint-Étienne-de-Saint-Geoirs",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 36,
@@ -35965,7 +35965,7 @@
    "flags": []
   },
   "38389": {
-   "nom": "Saint-Georges-d'EspÃ©ranche",
+   "nom": "Saint-Georges-d'Espéranche",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 26,
@@ -36073,7 +36073,7 @@
    "flags": []
   },
   "38393": {
-   "nom": "Saint-Hilaire-de-la-CÃ´te",
+   "nom": "Saint-Hilaire-de-la-Côte",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 36,
@@ -36154,7 +36154,7 @@
    "flags": []
   },
   "38396": {
-   "nom": "Saint-HonorÃ©",
+   "nom": "Saint-Honoré",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 42,
@@ -36343,7 +36343,7 @@
    "flags": []
   },
   "38403": {
-   "nom": "Saint-Jean-d'HÃ©rans",
+   "nom": "Saint-Jean-d'Hérans",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 51,
@@ -36397,7 +36397,7 @@
    "flags": []
   },
   "38405": {
-   "nom": "Saint-Joseph-de-RiviÃ¨re",
+   "nom": "Saint-Joseph-de-Rivière",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 31,
@@ -36802,7 +36802,7 @@
    "flags": []
   },
   "38421": {
-   "nom": "Saint-Martin-d'HÃ¨res",
+   "nom": "Saint-Martin-d'Hères",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 10,
@@ -36883,7 +36883,7 @@
    "flags": []
   },
   "38424": {
-   "nom": "Saint-Maurice-en-TriÃ¨ves",
+   "nom": "Saint-Maurice-en-Trièves",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 55,
@@ -37234,7 +37234,7 @@
    "flags": []
   },
   "38438": {
-   "nom": "Saint-Paul-lÃ¨s-Monestier",
+   "nom": "Saint-Paul-lès-Monestier",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 35,
@@ -37261,7 +37261,7 @@
    "flags": []
   },
   "38439": {
-   "nom": "CrÃªts en Belledonne",
+   "nom": "Crêts en Belledonne",
    "dep": "38",
    "gare_tgv_proche": "Chambéry - Challes-les-Eaux",
    "gare_tgv_min": 35,
@@ -37342,7 +37342,7 @@
    "flags": []
   },
   "38443": {
-   "nom": "Saint-Pierre-de-ChÃ©rennes",
+   "nom": "Saint-Pierre-de-Chérennes",
    "dep": "38",
    "gare_tgv_proche": "Valence TGV Rhône-Alpes Sud",
    "gare_tgv_min": 31,
@@ -37369,7 +37369,7 @@
    "flags": []
   },
   "38444": {
-   "nom": "Saint-Pierre-de-MÃ©aroz",
+   "nom": "Saint-Pierre-de-Méaroz",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 57,
@@ -37396,7 +37396,7 @@
    "flags": []
   },
   "38445": {
-   "nom": "Saint-Pierre-de-MÃ©sage",
+   "nom": "Saint-Pierre-de-Mésage",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 25,
@@ -37504,7 +37504,7 @@
    "flags": []
   },
   "38450": {
-   "nom": "Saint-Quentin-sur-IsÃ¨re",
+   "nom": "Saint-Quentin-sur-Isère",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 24,
@@ -37666,7 +37666,7 @@
    "flags": []
   },
   "38456": {
-   "nom": "ChÃ¢tel-en-TriÃ¨ves",
+   "nom": "Châtel-en-Trièves",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 58,
@@ -37693,7 +37693,7 @@
    "flags": []
   },
   "38457": {
-   "nom": "Saint-SimÃ©on-de-Bressieux",
+   "nom": "Saint-Siméon-de-Bressieux",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 42,
@@ -37801,7 +37801,7 @@
    "flags": []
   },
   "38462": {
-   "nom": "Saint-ThÃ©offrey",
+   "nom": "Saint-Théoffrey",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 34,
@@ -37828,7 +37828,7 @@
    "flags": []
   },
   "38463": {
-   "nom": "Saint-VÃ©rand",
+   "nom": "Saint-Vérand",
    "dep": "38",
    "gare_tgv_proche": "Valence TGV Rhône-Alpes Sud",
    "gare_tgv_min": 31,
@@ -38179,7 +38179,7 @@
    "flags": []
   },
   "38476": {
-   "nom": "Savas-MÃ©pin",
+   "nom": "Savas-Mépin",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 37,
@@ -38206,7 +38206,7 @@
    "flags": []
   },
   "38478": {
-   "nom": "SÃ©chilienne",
+   "nom": "Séchilienne",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 32,
@@ -38260,7 +38260,7 @@
    "flags": []
   },
   "38480": {
-   "nom": "SeptÃ¨me",
+   "nom": "Septème",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 27,
@@ -38287,7 +38287,7 @@
    "flags": []
   },
   "38481": {
-   "nom": "SÃ©rÃ©zin-de-la-Tour",
+   "nom": "Sérézin-de-la-Tour",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 29,
@@ -38314,7 +38314,7 @@
    "flags": []
   },
   "38483": {
-   "nom": "SermÃ©rieu",
+   "nom": "Sermérieu",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 38,
@@ -38476,7 +38476,7 @@
    "flags": []
   },
   "38489": {
-   "nom": "SiÃ©voz",
+   "nom": "Siévoz",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 53,
@@ -38584,7 +38584,7 @@
    "flags": []
   },
   "38495": {
-   "nom": "La SÃ´ne",
+   "nom": "La Sône",
    "dep": "38",
    "gare_tgv_proche": "Valence TGV Rhône-Alpes Sud",
    "gare_tgv_min": 32,
@@ -38719,7 +38719,7 @@
    "flags": []
   },
   "38500": {
-   "nom": "TÃªche",
+   "nom": "Têche",
    "dep": "38",
    "gare_tgv_proche": "Valence TGV Rhône-Alpes Sud",
    "gare_tgv_min": 30,
@@ -38962,7 +38962,7 @@
    "flags": []
   },
   "38512": {
-   "nom": "TramolÃ©",
+   "nom": "Tramolé",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 34,
@@ -39016,7 +39016,7 @@
    "flags": []
   },
   "38514": {
-   "nom": "TrÃ©minis",
+   "nom": "Tréminis",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 68,
@@ -39286,7 +39286,7 @@
    "flags": []
   },
   "38524": {
-   "nom": "Varces-AlliÃ¨res-et-Risset",
+   "nom": "Varces-Allières-et-Risset",
    "dep": "38",
    "gare_tgv_proche": "Grenoble",
    "gare_tgv_min": 18,
@@ -39502,7 +39502,7 @@
    "flags": []
   },
   "38532": {
-   "nom": "VÃ©nÃ©rieu",
+   "nom": "Vénérieu",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 31,
@@ -39610,7 +39610,7 @@
    "flags": []
   },
   "38537": {
-   "nom": "La VerpilliÃ¨re",
+   "nom": "La Verpillière",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 16,
@@ -39745,7 +39745,7 @@
    "flags": []
   },
   "38543": {
-   "nom": "VÃ©zeronce-Curtin",
+   "nom": "Vézeronce-Curtin",
    "dep": "38",
    "gare_tgv_proche": "Lyon Saint-Exupéry TGV",
    "gare_tgv_min": 42,
@@ -40419,6 +40419,870 @@
    "source_temps": "osrm",
    "flags": []
   },
+  "44036": {
+   "nom": "Châteaubriant",
+   "dep": "44",
+   "gare_tgv_proche": "Rennes",
+   "gare_tgv_min": 53,
+   "gare_tgv_km": 59.2,
+   "gare_tgv_trains_jour": 26.3,
+   "gare_frequente": "Rennes",
+   "gare_frequente_min": 53,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 55,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 55,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 55,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 53,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 185,
+   "porte_a_porte_gare": "Rennes",
+   "porte_a_porte_route_min": 53,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "44051": {
+   "nom": "Derval",
+   "dep": "44",
+   "gare_tgv_proche": "Redon",
+   "gare_tgv_min": 40,
+   "gare_tgv_km": 33.7,
+   "gare_tgv_trains_jour": 3.8,
+   "gare_frequente": "Rennes",
+   "gare_frequente_min": 42,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 43,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 43,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 43,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 40,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 174,
+   "porte_a_porte_gare": "Rennes",
+   "porte_a_porte_route_min": 42,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "44058": {
+   "nom": "Fercé",
+   "dep": "44",
+   "gare_tgv_proche": "Rennes",
+   "gare_tgv_min": 50,
+   "gare_tgv_km": 57.1,
+   "gare_tgv_trains_jour": 26.3,
+   "gare_frequente": "Rennes",
+   "gare_frequente_min": 50,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 52,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 52,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 52,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 50,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 182,
+   "porte_a_porte_gare": "Rennes",
+   "porte_a_porte_route_min": 50,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "44086": {
+   "nom": "Lusanger",
+   "dep": "44",
+   "gare_tgv_proche": "Redon",
+   "gare_tgv_min": 47,
+   "gare_tgv_km": 40.3,
+   "gare_tgv_trains_jour": 3.8,
+   "gare_frequente": "Rennes",
+   "gare_frequente_min": 50,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 50,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 50,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 50,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 47,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 182,
+   "porte_a_porte_gare": "Rennes",
+   "porte_a_porte_route_min": 50,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "44105": {
+   "nom": "Mouais",
+   "dep": "44",
+   "gare_tgv_proche": "Redon",
+   "gare_tgv_min": 44,
+   "gare_tgv_km": 38.0,
+   "gare_tgv_trains_jour": 3.8,
+   "gare_frequente": "Rennes",
+   "gare_frequente_min": 47,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 47,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 47,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 47,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 44,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 179,
+   "porte_a_porte_gare": "Rennes",
+   "porte_a_porte_route_min": 47,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "44112": {
+   "nom": "Noyal-sur-Brutz",
+   "dep": "44",
+   "gare_tgv_proche": "Rennes",
+   "gare_tgv_min": 45,
+   "gare_tgv_km": 52.6,
+   "gare_tgv_trains_jour": 26.3,
+   "gare_frequente": "Rennes",
+   "gare_frequente_min": 45,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 48,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 48,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 48,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 45,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 177,
+   "porte_a_porte_gare": "Rennes",
+   "porte_a_porte_route_min": 45,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "44123": {
+   "nom": "Pierric",
+   "dep": "44",
+   "gare_tgv_proche": "Redon",
+   "gare_tgv_min": 37,
+   "gare_tgv_km": 31.0,
+   "gare_tgv_trains_jour": 3.8,
+   "gare_frequente": "Rennes",
+   "gare_frequente_min": 42,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 43,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 43,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 43,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 37,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 174,
+   "porte_a_porte_gare": "Rennes",
+   "porte_a_porte_route_min": 42,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "44146": {
+   "nom": "Rougé",
+   "dep": "44",
+   "gare_tgv_proche": "Rennes",
+   "gare_tgv_min": 50,
+   "gare_tgv_km": 48.0,
+   "gare_tgv_trains_jour": 26.3,
+   "gare_frequente": "Rennes",
+   "gare_frequente_min": 50,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 51,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 51,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 51,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 50,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 182,
+   "porte_a_porte_gare": "Rennes",
+   "porte_a_porte_route_min": 50,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "44148": {
+   "nom": "Ruffigné",
+   "dep": "44",
+   "gare_tgv_proche": "Rennes",
+   "gare_tgv_min": 50,
+   "gare_tgv_km": 50.1,
+   "gare_tgv_trains_jour": 26.3,
+   "gare_frequente": "Rennes",
+   "gare_frequente_min": 50,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 50,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 50,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 50,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 50,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 182,
+   "porte_a_porte_gare": "Rennes",
+   "porte_a_porte_route_min": 50,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "44153": {
+   "nom": "Saint-Aubin-des-Châteaux",
+   "dep": "44",
+   "gare_tgv_proche": "Rennes",
+   "gare_tgv_min": 56,
+   "gare_tgv_km": 54.5,
+   "gare_tgv_trains_jour": 26.3,
+   "gare_frequente": "Rennes",
+   "gare_frequente_min": 56,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 57,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 57,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 57,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 56,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 188,
+   "porte_a_porte_gare": "Rennes",
+   "porte_a_porte_route_min": 56,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "44197": {
+   "nom": "Sion-les-Mines",
+   "dep": "44",
+   "gare_tgv_proche": "Rennes",
+   "gare_tgv_min": 49,
+   "gare_tgv_km": 50.0,
+   "gare_tgv_trains_jour": 26.3,
+   "gare_frequente": "Rennes",
+   "gare_frequente_min": 49,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 50,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 50,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 50,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 49,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 181,
+   "porte_a_porte_gare": "Rennes",
+   "porte_a_porte_route_min": 49,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "44200": {
+   "nom": "Soulvache",
+   "dep": "44",
+   "gare_tgv_proche": "Rennes",
+   "gare_tgv_min": 44,
+   "gare_tgv_km": 42.9,
+   "gare_tgv_trains_jour": 26.3,
+   "gare_frequente": "Rennes",
+   "gare_frequente_min": 44,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 47,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 47,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 47,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 44,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 176,
+   "porte_a_porte_gare": "Rennes",
+   "porte_a_porte_route_min": 44,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "44218": {
+   "nom": "Villepot",
+   "dep": "44",
+   "gare_tgv_proche": "Rennes",
+   "gare_tgv_min": 46,
+   "gare_tgv_km": 54.4,
+   "gare_tgv_trains_jour": 26.3,
+   "gare_frequente": "Rennes",
+   "gare_frequente_min": 46,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 48,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 48,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 48,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 46,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 176,
+   "porte_a_porte_gare": "Laval",
+   "porte_a_porte_route_min": 59,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "50019": {
+   "nom": "Aucey-la-Plaine",
+   "dep": "50",
+   "gare_tgv_proche": "Dol-de-Bretagne",
+   "gare_tgv_min": 24,
+   "gare_tgv_km": 25.5,
+   "gare_tgv_trains_jour": 2.1,
+   "gare_frequente": "Rennes",
+   "gare_frequente_min": 61,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 63,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 63,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 63,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 24,
+   "acces_1h_par": "tgv",
+   "porte_a_porte_paris_min": 193,
+   "porte_a_porte_gare": "Rennes",
+   "porte_a_porte_route_min": 61,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "50443": {
+   "nom": "Sacey",
+   "dep": "50",
+   "gare_tgv_proche": "Dol-de-Bretagne",
+   "gare_tgv_min": 28,
+   "gare_tgv_km": 28.8,
+   "gare_tgv_trains_jour": 2.1,
+   "gare_frequente": "Rennes",
+   "gare_frequente_min": 60,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 62,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 62,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 62,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 28,
+   "acces_1h_par": "tgv",
+   "porte_a_porte_paris_min": 192,
+   "porte_a_porte_gare": "Rennes",
+   "porte_a_porte_route_min": 60,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "53040": {
+   "nom": "Bourgon",
+   "dep": "53",
+   "gare_tgv_proche": "Vitré",
+   "gare_tgv_min": 19,
+   "gare_tgv_km": 12.9,
+   "gare_tgv_trains_jour": 1.5,
+   "gare_frequente": "Laval",
+   "gare_frequente_min": 37,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 62,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 62,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 62,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 19,
+   "acces_1h_par": "tgv",
+   "porte_a_porte_paris_min": 154,
+   "porte_a_porte_gare": "Laval",
+   "porte_a_porte_route_min": 37,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "53041": {
+   "nom": "Brains-sur-les-Marches",
+   "dep": "53",
+   "gare_tgv_proche": "Vitré",
+   "gare_tgv_min": 34,
+   "gare_tgv_km": 29.2,
+   "gare_tgv_trains_jour": 1.5,
+   "gare_frequente": "Laval",
+   "gare_frequente_min": 50,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 57,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 57,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 57,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 34,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 167,
+   "porte_a_porte_gare": "Laval",
+   "porte_a_porte_route_min": 50,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "53086": {
+   "nom": "La Croixille",
+   "dep": "53",
+   "gare_tgv_proche": "Vitré",
+   "gare_tgv_min": 19,
+   "gare_tgv_km": 15.4,
+   "gare_tgv_trains_jour": 1.5,
+   "gare_frequente": "Laval",
+   "gare_frequente_min": 34,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 62,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 62,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 62,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 19,
+   "acces_1h_par": "tgv",
+   "porte_a_porte_paris_min": 151,
+   "porte_a_porte_gare": "Laval",
+   "porte_a_porte_route_min": 34,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "53088": {
+   "nom": "Cuillé",
+   "dep": "53",
+   "gare_tgv_proche": "Vitré",
+   "gare_tgv_min": 27,
+   "gare_tgv_km": 19.9,
+   "gare_tgv_trains_jour": 1.5,
+   "gare_frequente": "Laval",
+   "gare_frequente_min": 39,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 57,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 57,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 57,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 27,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 156,
+   "porte_a_porte_gare": "Laval",
+   "porte_a_porte_route_min": 39,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "53098": {
+   "nom": "Fontaine-Couverte",
+   "dep": "53",
+   "gare_tgv_proche": "Vitré",
+   "gare_tgv_min": 35,
+   "gare_tgv_km": 31.3,
+   "gare_tgv_trains_jour": 1.5,
+   "gare_frequente": "Laval",
+   "gare_frequente_min": 46,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 58,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 58,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 58,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 35,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 163,
+   "porte_a_porte_gare": "Laval",
+   "porte_a_porte_route_min": 46,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "53102": {
+   "nom": "Gastines",
+   "dep": "53",
+   "gare_tgv_proche": "Vitré",
+   "gare_tgv_min": 30,
+   "gare_tgv_km": 22.2,
+   "gare_tgv_trains_jour": 1.5,
+   "gare_frequente": "Laval",
+   "gare_frequente_min": 39,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 60,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 60,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 60,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 30,
+   "acces_1h_par": "tgv",
+   "porte_a_porte_paris_min": 156,
+   "porte_a_porte_gare": "Laval",
+   "porte_a_porte_route_min": 39,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "53108": {
+   "nom": "La Gravelle",
+   "dep": "53",
+   "gare_tgv_proche": "Vitré",
+   "gare_tgv_min": 20,
+   "gare_tgv_km": 16.8,
+   "gare_tgv_trains_jour": 1.5,
+   "gare_frequente": "Laval",
+   "gare_frequente_min": 21,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 50,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 50,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 50,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 20,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 138,
+   "porte_a_porte_gare": "Laval",
+   "porte_a_porte_route_min": 21,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "53123": {
+   "nom": "Juvigné",
+   "dep": "53",
+   "gare_tgv_proche": "Vitré",
+   "gare_tgv_min": 24,
+   "gare_tgv_km": 19.5,
+   "gare_tgv_trains_jour": 1.5,
+   "gare_frequente": "Laval",
+   "gare_frequente_min": 33,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 67,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 67,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 67,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 24,
+   "acces_1h_par": "tgv",
+   "porte_a_porte_paris_min": 150,
+   "porte_a_porte_gare": "Laval",
+   "porte_a_porte_route_min": 33,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "53128": {
+   "nom": "Laubrières",
+   "dep": "53",
+   "gare_tgv_proche": "Vitré",
+   "gare_tgv_min": 32,
+   "gare_tgv_km": 24.2,
+   "gare_tgv_trains_jour": 1.5,
+   "gare_frequente": "Laval",
+   "gare_frequente_min": 37,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 63,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 63,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 63,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 32,
+   "acces_1h_par": "tgv",
+   "porte_a_porte_paris_min": 154,
+   "porte_a_porte_gare": "Laval",
+   "porte_a_porte_route_min": 37,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "53129": {
+   "nom": "Launay-Villiers",
+   "dep": "53",
+   "gare_tgv_proche": "Vitré",
+   "gare_tgv_min": 24,
+   "gare_tgv_km": 16.8,
+   "gare_tgv_trains_jour": 1.5,
+   "gare_frequente": "Laval",
+   "gare_frequente_min": 29,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 61,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 61,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 61,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 24,
+   "acces_1h_par": "tgv",
+   "porte_a_porte_paris_min": 146,
+   "porte_a_porte_gare": "Laval",
+   "porte_a_porte_route_min": 29,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "53191": {
+   "nom": "La Roë",
+   "dep": "53",
+   "gare_tgv_proche": "Vitré",
+   "gare_tgv_min": 37,
+   "gare_tgv_km": 33.8,
+   "gare_tgv_trains_jour": 1.5,
+   "gare_frequente": "Laval",
+   "gare_frequente_min": 43,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 60,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 60,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 60,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 37,
+   "acces_1h_par": "tgv",
+   "porte_a_porte_paris_min": 160,
+   "porte_a_porte_gare": "Laval",
+   "porte_a_porte_route_min": 43,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "53192": {
+   "nom": "La Rouaudière",
+   "dep": "53",
+   "gare_tgv_proche": "Vitré",
+   "gare_tgv_min": 42,
+   "gare_tgv_km": 37.8,
+   "gare_tgv_trains_jour": 1.5,
+   "gare_frequente": "Rennes",
+   "gare_frequente_min": 55,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 58,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 58,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 58,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 42,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 174,
+   "porte_a_porte_gare": "Laval",
+   "porte_a_porte_route_min": 57,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "53209": {
+   "nom": "Saint-Cyr-le-Gravelais",
+   "dep": "53",
+   "gare_tgv_proche": "Vitré",
+   "gare_tgv_min": 28,
+   "gare_tgv_km": 22.2,
+   "gare_tgv_trains_jour": 1.5,
+   "gare_frequente": "Laval",
+   "gare_frequente_min": 30,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 59,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 59,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 59,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 28,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 147,
+   "porte_a_porte_gare": "Laval",
+   "porte_a_porte_route_min": 30,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "53242": {
+   "nom": "Saint-Michel-de-la-Roë",
+   "dep": "53",
+   "gare_tgv_proche": "Vitré",
+   "gare_tgv_min": 38,
+   "gare_tgv_km": 33.8,
+   "gare_tgv_trains_jour": 1.5,
+   "gare_frequente": "Laval",
+   "gare_frequente_min": 45,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 62,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 62,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 62,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 38,
+   "acces_1h_par": "tgv",
+   "porte_a_porte_paris_min": 162,
+   "porte_a_porte_gare": "Laval",
+   "porte_a_porte_route_min": 45,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "53247": {
+   "nom": "Saint-Pierre-la-Cour",
+   "dep": "53",
+   "gare_tgv_proche": "Vitré",
+   "gare_tgv_min": 21,
+   "gare_tgv_km": 16.3,
+   "gare_tgv_trains_jour": 1.5,
+   "gare_frequente": "Laval",
+   "gare_frequente_min": 29,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 54,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 54,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 54,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 21,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 146,
+   "porte_a_porte_gare": "Laval",
+   "porte_a_porte_route_min": 29,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "53250": {
+   "nom": "Saint-Poix",
+   "dep": "53",
+   "gare_tgv_proche": "Laval",
+   "gare_tgv_min": 32,
+   "gare_tgv_km": 30.3,
+   "gare_tgv_trains_jour": 8.1,
+   "gare_frequente": "Laval",
+   "gare_frequente_min": 32,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 63,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 63,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 63,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 32,
+   "acces_1h_par": "tgv",
+   "porte_a_porte_paris_min": 149,
+   "porte_a_porte_gare": "Laval",
+   "porte_a_porte_route_min": 32,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
+  "53259": {
+   "nom": "Senonnes",
+   "dep": "53",
+   "gare_tgv_proche": "Vitré",
+   "gare_tgv_min": 43,
+   "gare_tgv_km": 40.1,
+   "gare_tgv_trains_jour": 1.5,
+   "gare_frequente": "Rennes",
+   "gare_frequente_min": 55,
+   "aeroport_proche": "Rennes-Saint-Jacques Airport",
+   "aeroport_min": 58,
+   "aeroport_paris_flights": true,
+   "aeroport_qualifiant": "Rennes-Saint-Jacques Airport",
+   "aeroport_qualifiant_min": 58,
+   "aeroport_vols_paris": "Rennes-Saint-Jacques Airport",
+   "aeroport_vols_paris_min": 58,
+   "acces_1h": true,
+   "acces_1h_strict": true,
+   "acces_1h_min": 43,
+   "acces_1h_par": "tgv+aeroport",
+   "porte_a_porte_paris_min": 176,
+   "porte_a_porte_gare": "Laval",
+   "porte_a_porte_route_min": 59,
+   "ideal_430": true,
+   "source_temps": "osrm",
+   "flags": []
+  },
   "56001": {
    "nom": "Allaire",
    "dep": "56",
@@ -40692,7 +41556,7 @@
    "flags": []
   },
   "56011": {
-   "nom": "BÃ©ganne",
+   "nom": "Béganne",
    "dep": "56",
    "gare_tgv_proche": "Redon",
    "gare_tgv_min": 17,
@@ -40773,7 +41637,7 @@
    "flags": []
   },
   "56014": {
-   "nom": "BernÃ©",
+   "nom": "Berné",
    "dep": "56",
    "gare_tgv_proche": "Quimperlé",
    "gare_tgv_min": 29,
@@ -40935,7 +41799,7 @@
    "flags": []
   },
   "56021": {
-   "nom": "BrandÃ©rion",
+   "nom": "Brandérion",
    "dep": "56",
    "gare_tgv_proche": "Lorient",
    "gare_tgv_min": 18,
@@ -41016,7 +41880,7 @@
    "flags": []
   },
   "56024": {
-   "nom": "BrÃ©han",
+   "nom": "Bréhan",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 53,
@@ -41097,7 +41961,7 @@
    "flags": []
   },
   "56027": {
-   "nom": "BulÃ©on",
+   "nom": "Buléon",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 33,
@@ -41178,7 +42042,7 @@
    "flags": []
   },
   "56030": {
-   "nom": "CamoÃ«l",
+   "nom": "Camoël",
    "dep": "56",
    "gare_tgv_proche": "La Baule-Escoublac",
    "gare_tgv_min": 33,
@@ -41232,7 +42096,7 @@
    "flags": []
   },
   "56032": {
-   "nom": "CampÃ©nÃ©ac",
+   "nom": "Campénéac",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 44,
@@ -41394,7 +42258,7 @@
    "flags": []
   },
   "56040": {
-   "nom": "ClÃ©guer",
+   "nom": "Cléguer",
    "dep": "56",
    "gare_tgv_proche": "Lorient",
    "gare_tgv_min": 19,
@@ -41421,7 +42285,7 @@
    "flags": []
   },
   "56041": {
-   "nom": "ClÃ©guÃ©rec",
+   "nom": "Cléguérec",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 54,
@@ -41583,7 +42447,7 @@
    "flags": []
   },
   "56047": {
-   "nom": "CrÃ©din",
+   "nom": "Crédin",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 46,
@@ -41637,7 +42501,7 @@
    "flags": []
   },
   "56050": {
-   "nom": "La Croix-HellÃ©an",
+   "nom": "La Croix-Helléan",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 46,
@@ -41772,7 +42636,7 @@
    "flags": []
   },
   "56055": {
-   "nom": "Ã‰tel",
+   "nom": "Étel",
    "dep": "56",
    "gare_tgv_proche": "Auray",
    "gare_tgv_min": 24,
@@ -41799,7 +42663,7 @@
    "flags": []
   },
   "56056": {
-   "nom": "Ã‰vriguet",
+   "nom": "Évriguet",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 58,
@@ -41826,7 +42690,7 @@
    "flags": []
   },
   "56057": {
-   "nom": "Le FaouÃ«t",
+   "nom": "Le Faouët",
    "dep": "56",
    "gare_tgv_proche": "Quimperlé",
    "gare_tgv_min": 27,
@@ -41853,7 +42717,7 @@
    "flags": []
   },
   "56058": {
-   "nom": "FÃ©rel",
+   "nom": "Férel",
    "dep": "56",
    "gare_tgv_proche": "La Baule-Escoublac",
    "gare_tgv_min": 31,
@@ -41880,7 +42744,7 @@
    "flags": []
   },
   "56060": {
-   "nom": "Les FougerÃªts",
+   "nom": "Les Fougerêts",
    "dep": "56",
    "gare_tgv_proche": "Redon",
    "gare_tgv_min": 19,
@@ -41934,7 +42798,7 @@
    "flags": []
   },
   "56062": {
-   "nom": "GÃ¢vres",
+   "nom": "Gâvres",
    "dep": "56",
    "gare_tgv_proche": "Lorient",
    "gare_tgv_min": 30,
@@ -42069,7 +42933,7 @@
    "flags": []
   },
   "56068": {
-   "nom": "La GrÃ©e-Saint-Laurent",
+   "nom": "La Grée-Saint-Laurent",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 45,
@@ -42125,7 +42989,7 @@
    ]
   },
   "56070": {
-   "nom": "GuÃ©gon",
+   "nom": "Guégon",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 41,
@@ -42152,7 +43016,7 @@
    "flags": []
   },
   "56071": {
-   "nom": "GuÃ©henno",
+   "nom": "Guéhenno",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 33,
@@ -42206,7 +43070,7 @@
    "flags": []
   },
   "56073": {
-   "nom": "GuÃ©menÃ©-sur-Scorff",
+   "nom": "Guémené-sur-Scorff",
    "dep": "56",
    "gare_tgv_proche": "Lorient",
    "gare_tgv_min": 47,
@@ -42233,7 +43097,7 @@
    "flags": []
   },
   "56074": {
-   "nom": "GuÃ©nin",
+   "nom": "Guénin",
    "dep": "56",
    "gare_tgv_proche": "Lorient",
    "gare_tgv_min": 34,
@@ -42449,7 +43313,7 @@
    "flags": []
   },
   "56082": {
-   "nom": "HellÃ©an",
+   "nom": "Helléan",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 48,
@@ -42503,7 +43367,7 @@
    "flags": []
   },
   "56084": {
-   "nom": "Le HÃ©zo",
+   "nom": "Le Hézo",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 19,
@@ -42530,7 +43394,7 @@
    "flags": []
   },
   "56085": {
-   "nom": "HÅ“dic",
+   "nom": "Hœdic",
    "dep": "56",
    "gare_tgv_proche": "Auray",
    "gare_tgv_min": 135,
@@ -42560,7 +43424,7 @@
    ]
   },
   "56086": {
-   "nom": "ÃŽle-d'Houat",
+   "nom": "Île-d'Houat",
    "dep": "56",
    "gare_tgv_proche": "Auray",
    "gare_tgv_min": 125,
@@ -42589,7 +43453,7 @@
    ]
   },
   "56087": {
-   "nom": "ÃŽle-aux-Moines",
+   "nom": "Île-aux-Moines",
    "dep": "56",
    "gare_tgv_proche": "Auray",
    "gare_tgv_min": 128,
@@ -42618,7 +43482,7 @@
    ]
   },
   "56088": {
-   "nom": "ÃŽle-d'Arz",
+   "nom": "Île-d'Arz",
    "dep": "56",
    "gare_tgv_proche": "Auray",
    "gare_tgv_min": 132,
@@ -42836,7 +43700,7 @@
    "flags": []
   },
   "56097": {
-   "nom": "LandÃ©vant",
+   "nom": "Landévant",
    "dep": "56",
    "gare_tgv_proche": "Auray",
    "gare_tgv_min": 14,
@@ -42890,7 +43754,7 @@
    "flags": []
   },
   "56099": {
-   "nom": "LangoÃ«lan",
+   "nom": "Langoëlan",
    "dep": "56",
    "gare_tgv_proche": "Lorient",
    "gare_tgv_min": 58,
@@ -42971,7 +43835,7 @@
    "flags": []
   },
   "56102": {
-   "nom": "Forges de LanouÃ©e",
+   "nom": "Forges de Lanouée",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 48,
@@ -43052,7 +43916,7 @@
    "flags": []
   },
   "56105": {
-   "nom": "LanvÃ©nÃ©gen",
+   "nom": "Lanvénégen",
    "dep": "56",
    "gare_tgv_proche": "Quimperlé",
    "gare_tgv_min": 22,
@@ -43133,7 +43997,7 @@
    "flags": []
   },
   "56108": {
-   "nom": "LarrÃ©",
+   "nom": "Larré",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 23,
@@ -43378,7 +44242,7 @@
    "flags": []
   },
   "56117": {
-   "nom": "LocminÃ©",
+   "nom": "Locminé",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 25,
@@ -43405,7 +44269,7 @@
    "flags": []
   },
   "56118": {
-   "nom": "LocmiquÃ©lic",
+   "nom": "Locmiquélic",
    "dep": "56",
    "gare_tgv_proche": "Lorient",
    "gare_tgv_min": 18,
@@ -43594,7 +44458,7 @@
    "flags": []
   },
   "56125": {
-   "nom": "MalguÃ©nac",
+   "nom": "Malguénac",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 55,
@@ -43702,7 +44566,7 @@
    "flags": []
   },
   "56129": {
-   "nom": "MÃ©nÃ©ac",
+   "nom": "Ménéac",
    "dep": "56",
    "gare_tgv_proche": "Lamballe",
    "gare_tgv_min": 50,
@@ -43972,7 +44836,7 @@
    "flags": []
   },
   "56140": {
-   "nom": "MorÃ©ac",
+   "nom": "Moréac",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 29,
@@ -44053,7 +44917,7 @@
    "flags": []
   },
   "56144": {
-   "nom": "Ã‰vellys",
+   "nom": "Évellys",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 37,
@@ -44080,7 +44944,7 @@
    "flags": []
   },
   "56145": {
-   "nom": "NÃ©ant-sur-Yvel",
+   "nom": "Néant-sur-Yvel",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 48,
@@ -44271,7 +45135,7 @@
    ]
   },
   "56153": {
-   "nom": "PÃ©aule",
+   "nom": "Péaule",
    "dep": "56",
    "gare_tgv_proche": "Redon",
    "gare_tgv_min": 29,
@@ -44325,7 +45189,7 @@
    "flags": []
   },
   "56155": {
-   "nom": "PÃ©nestin",
+   "nom": "Pénestin",
    "dep": "56",
    "gare_tgv_proche": "La Baule-Escoublac",
    "gare_tgv_min": 35,
@@ -44541,7 +45405,7 @@
    "flags": []
   },
   "56163": {
-   "nom": "PloÃ«rdut",
+   "nom": "Ploërdut",
    "dep": "56",
    "gare_tgv_proche": "Quimperlé",
    "gare_tgv_min": 51,
@@ -44595,7 +45459,7 @@
    "flags": []
   },
   "56165": {
-   "nom": "PloÃ«rmel",
+   "nom": "Ploërmel",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 36,
@@ -44811,7 +45675,7 @@
    "flags": []
   },
   "56173": {
-   "nom": "PlumÃ©liau-Bieuzy",
+   "nom": "Pluméliau-Bieuzy",
    "dep": "56",
    "gare_tgv_proche": "Lorient",
    "gare_tgv_min": 39,
@@ -45108,7 +45972,7 @@
    "flags": []
   },
   "56185": {
-   "nom": "QuÃ©ven",
+   "nom": "Quéven",
    "dep": "56",
    "gare_tgv_proche": "Lorient",
    "gare_tgv_min": 13,
@@ -45216,7 +46080,7 @@
    "flags": []
   },
   "56190": {
-   "nom": "RÃ©guiny",
+   "nom": "Réguiny",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 37,
@@ -45243,7 +46107,7 @@
    "flags": []
   },
   "56191": {
-   "nom": "RÃ©miniac",
+   "nom": "Réminiac",
    "dep": "56",
    "gare_tgv_proche": "Redon",
    "gare_tgv_min": 39,
@@ -45621,7 +46485,7 @@
    "flags": []
   },
   "56206": {
-   "nom": "Saint-AvÃ©",
+   "nom": "Saint-Avé",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 9,
@@ -45648,7 +46512,7 @@
    "flags": []
   },
   "56207": {
-   "nom": "Saint-BarthÃ©lemy",
+   "nom": "Saint-Barthélemy",
    "dep": "56",
    "gare_tgv_proche": "Lorient",
    "gare_tgv_min": 38,
@@ -45729,7 +46593,7 @@
    "flags": []
   },
   "56210": {
-   "nom": "Saint-Caradec-TrÃ©gomel",
+   "nom": "Saint-Caradec-Trégomel",
    "dep": "56",
    "gare_tgv_proche": "Quimperlé",
    "gare_tgv_min": 38,
@@ -45810,7 +46674,7 @@
    "flags": []
   },
   "56213": {
-   "nom": "Saint-GÃ©rand-Croixanvec",
+   "nom": "Saint-Gérand-Croixanvec",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 49,
@@ -45918,7 +46782,7 @@
    "flags": []
   },
   "56218": {
-   "nom": "Saint-GravÃ©",
+   "nom": "Saint-Gravé",
    "dep": "56",
    "gare_tgv_proche": "Redon",
    "gare_tgv_min": 21,
@@ -45972,7 +46836,7 @@
    "flags": []
   },
   "56220": {
-   "nom": "Sainte-HÃ©lÃ¨ne",
+   "nom": "Sainte-Hélène",
    "dep": "56",
    "gare_tgv_proche": "Lorient",
    "gare_tgv_min": 19,
@@ -46026,7 +46890,7 @@
    "flags": []
   },
   "56222": {
-   "nom": "Saint-Jean-BrÃ©velay",
+   "nom": "Saint-Jean-Brévelay",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 23,
@@ -46107,7 +46971,7 @@
    "flags": []
   },
   "56225": {
-   "nom": "Saint-LÃ©ry",
+   "nom": "Saint-Léry",
    "dep": "56",
    "gare_tgv_proche": "Rennes",
    "gare_tgv_min": 50,
@@ -46541,7 +47405,7 @@
    ]
   },
   "56242": {
-   "nom": "SÃ©glien",
+   "nom": "Séglien",
    "dep": "56",
    "gare_tgv_proche": "Lorient",
    "gare_tgv_min": 55,
@@ -46568,7 +47432,7 @@
    "flags": []
   },
   "56243": {
-   "nom": "SÃ©nÃ©",
+   "nom": "Séné",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 11,
@@ -46595,7 +47459,7 @@
    "flags": []
   },
   "56244": {
-   "nom": "SÃ©rent",
+   "nom": "Sérent",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 28,
@@ -46757,7 +47621,7 @@
    "flags": []
   },
   "56250": {
-   "nom": "ThÃ©hillac",
+   "nom": "Théhillac",
    "dep": "56",
    "gare_tgv_proche": "Redon",
    "gare_tgv_min": 17,
@@ -46838,7 +47702,7 @@
    "flags": []
   },
   "56253": {
-   "nom": "TrÃ©al",
+   "nom": "Tréal",
    "dep": "56",
    "gare_tgv_proche": "Redon",
    "gare_tgv_min": 34,
@@ -46865,7 +47729,7 @@
    "flags": []
   },
   "56254": {
-   "nom": "TrÃ©dion",
+   "nom": "Trédion",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 24,
@@ -46892,7 +47756,7 @@
    "flags": []
   },
   "56255": {
-   "nom": "TrefflÃ©an",
+   "nom": "Treffléan",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 15,
@@ -46919,7 +47783,7 @@
    "flags": []
   },
   "56256": {
-   "nom": "TrÃ©horenteuc",
+   "nom": "Tréhorenteuc",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 53,
@@ -46946,7 +47810,7 @@
    "flags": []
   },
   "56257": {
-   "nom": "La TrinitÃ©-PorhoÃ«t",
+   "nom": "La Trinité-Porhoët",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 57,
@@ -46973,7 +47837,7 @@
    "flags": []
   },
   "56258": {
-   "nom": "La TrinitÃ©-sur-Mer",
+   "nom": "La Trinité-sur-Mer",
    "dep": "56",
    "gare_tgv_proche": "Auray",
    "gare_tgv_min": 18,
@@ -47000,7 +47864,7 @@
    "flags": []
   },
   "56259": {
-   "nom": "La TrinitÃ©-Surzur",
+   "nom": "La Trinité-Surzur",
    "dep": "56",
    "gare_tgv_proche": "Vannes",
    "gare_tgv_min": 16,
@@ -47135,7 +47999,7 @@
    "flags": []
   },
   "56264": {
-   "nom": "KernasclÃ©den",
+   "nom": "Kernascléden",
    "dep": "56",
    "gare_tgv_proche": "Quimperlé",
    "gare_tgv_min": 36,
@@ -47162,7 +48026,7 @@
    "flags": []
   },
   "85001": {
-   "nom": "L'Aiguillon-la-Presqu'Ã®le",
+   "nom": "L'Aiguillon-la-Presqu'île",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 51,
@@ -47351,7 +48215,7 @@
    "flags": []
   },
   "85009": {
-   "nom": "Auchay-sur-VendÃ©e",
+   "nom": "Auchay-sur-Vendée",
    "dep": "85",
    "gare_tgv_proche": "Niort",
    "gare_tgv_min": 42,
@@ -47378,7 +48242,7 @@
    "flags": []
   },
   "85010": {
-   "nom": "AvrillÃ©",
+   "nom": "Avrillé",
    "dep": "85",
    "gare_tgv_proche": "Les Sables-d'Olonne",
    "gare_tgv_min": 27,
@@ -47405,7 +48269,7 @@
    "flags": []
   },
   "85011": {
-   "nom": "BarbÃ¢tre",
+   "nom": "Barbâtre",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 69,
@@ -47729,7 +48593,7 @@
    "flags": []
   },
   "85024": {
-   "nom": "Bois-de-CÃ©nÃ©",
+   "nom": "Bois-de-Céné",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 43,
@@ -47756,7 +48620,7 @@
    "flags": []
   },
   "85025": {
-   "nom": "La BoissiÃ¨re-de-Montaigu",
+   "nom": "La Boissière-de-Montaigu",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 44,
@@ -47783,7 +48647,7 @@
    "flags": []
   },
   "85026": {
-   "nom": "La BoissiÃ¨re-des-Landes",
+   "nom": "La Boissière-des-Landes",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 17,
@@ -47810,7 +48674,7 @@
    "flags": []
   },
   "85028": {
-   "nom": "BouillÃ©-Courdault",
+   "nom": "Bouillé-Courdault",
    "dep": "85",
    "gare_tgv_proche": "Niort",
    "gare_tgv_min": 27,
@@ -47864,7 +48728,7 @@
    "flags": []
   },
   "85031": {
-   "nom": "Le BoupÃ¨re",
+   "nom": "Le Boupère",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 48,
@@ -47972,7 +48836,7 @@
    "flags": []
   },
   "85036": {
-   "nom": "La BretonniÃ¨re-la-Claye",
+   "nom": "La Bretonnière-la-Claye",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 39,
@@ -48026,7 +48890,7 @@
    "flags": []
   },
   "85039": {
-   "nom": "La BruffiÃ¨re",
+   "nom": "La Bruffière",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 47,
@@ -48053,7 +48917,7 @@
    "flags": []
   },
   "85040": {
-   "nom": "La CaillÃ¨re-Saint-Hilaire",
+   "nom": "La Caillère-Saint-Hilaire",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 48,
@@ -48080,7 +48944,7 @@
    "flags": []
   },
   "85042": {
-   "nom": "ChaillÃ©-les-Marais",
+   "nom": "Chaillé-les-Marais",
    "dep": "85",
    "gare_tgv_proche": "La Rochelle",
    "gare_tgv_min": 39,
@@ -48188,7 +49052,7 @@
    "flags": []
   },
   "85049": {
-   "nom": "ChampagnÃ©-les-Marais",
+   "nom": "Champagné-les-Marais",
    "dep": "85",
    "gare_tgv_proche": "La Rochelle",
    "gare_tgv_min": 34,
@@ -48215,7 +49079,7 @@
    "flags": []
   },
   "85050": {
-   "nom": "Le Champ-Saint-PÃ¨re",
+   "nom": "Le Champ-Saint-Père",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 30,
@@ -48323,7 +49187,7 @@
    "flags": []
   },
   "85056": {
-   "nom": "La Chapelle-ThÃ©mer",
+   "nom": "La Chapelle-Thémer",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 44,
@@ -48377,7 +49241,7 @@
    "flags": []
   },
   "85059": {
-   "nom": "La ChÃ¢taigneraie",
+   "nom": "La Châtaigneraie",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 56,
@@ -48404,7 +49268,7 @@
    "flags": []
   },
   "85061": {
-   "nom": "ChÃ¢teau-Guibert",
+   "nom": "Château-Guibert",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 28,
@@ -48431,7 +49295,7 @@
    "flags": []
   },
   "85062": {
-   "nom": "ChÃ¢teauneuf",
+   "nom": "Châteauneuf",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 45,
@@ -48458,7 +49322,7 @@
    "flags": []
   },
   "85064": {
-   "nom": "ChauchÃ©",
+   "nom": "Chauché",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 31,
@@ -48566,7 +49430,7 @@
    "flags": []
   },
   "85070": {
-   "nom": "CoÃ«x",
+   "nom": "Coëx",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 28,
@@ -48620,7 +49484,7 @@
    "flags": []
   },
   "85072": {
-   "nom": "La CopechagniÃ¨re",
+   "nom": "La Copechagnière",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 26,
@@ -48701,7 +49565,7 @@
    "flags": []
   },
   "85076": {
-   "nom": "Cugand-la-BernardiÃ¨re",
+   "nom": "Cugand-la-Bernardière",
    "dep": "85",
    "gare_tgv_proche": "Nantes",
    "gare_tgv_min": 41,
@@ -48782,7 +49646,7 @@
    "flags": []
   },
   "85080": {
-   "nom": "Doix lÃ¨s Fontaines",
+   "nom": "Doix lès Fontaines",
    "dep": "85",
    "gare_tgv_proche": "Niort",
    "gare_tgv_min": 41,
@@ -48863,7 +49727,7 @@
    "flags": []
   },
   "85083": {
-   "nom": "L'Ã‰pine",
+   "nom": "L'Épine",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 73,
@@ -48998,7 +49862,7 @@
    "flags": []
   },
   "85089": {
-   "nom": "La FerriÃ¨re",
+   "nom": "La Ferrière",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 15,
@@ -49025,7 +49889,7 @@
    "flags": []
   },
   "85090": {
-   "nom": "SÃ¨vremont",
+   "nom": "Sèvremont",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 57,
@@ -49079,7 +49943,7 @@
    "flags": []
   },
   "85093": {
-   "nom": "FougerÃ©",
+   "nom": "Fougeré",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 17,
@@ -49106,7 +49970,7 @@
    "flags": []
   },
   "85094": {
-   "nom": "Foussais-PayrÃ©",
+   "nom": "Foussais-Payré",
    "dep": "85",
    "gare_tgv_proche": "Niort",
    "gare_tgv_min": 44,
@@ -49187,7 +50051,7 @@
    "flags": []
   },
   "85097": {
-   "nom": "La GaubretiÃ¨re",
+   "nom": "La Gaubretière",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 39,
@@ -49214,7 +50078,7 @@
    "flags": []
   },
   "85098": {
-   "nom": "La GenÃ©touze",
+   "nom": "La Genétouze",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 13,
@@ -49403,7 +50267,7 @@
    "flags": []
   },
   "85105": {
-   "nom": "Le GuÃ©-de-Velluire",
+   "nom": "Le Gué-de-Velluire",
    "dep": "85",
    "gare_tgv_proche": "La Rochelle",
    "gare_tgv_min": 43,
@@ -49430,7 +50294,7 @@
    "flags": []
   },
   "85106": {
-   "nom": "La GuÃ©riniÃ¨re",
+   "nom": "La Guérinière",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 71,
@@ -49538,7 +50402,7 @@
    "flags": []
   },
   "85111": {
-   "nom": "L'ÃŽle-d'Elle",
+   "nom": "L'Île-d'Elle",
    "dep": "85",
    "gare_tgv_proche": "La Rochelle",
    "gare_tgv_min": 34,
@@ -49565,7 +50429,7 @@
    "flags": []
   },
   "85112": {
-   "nom": "L'ÃŽle-d'Olonne",
+   "nom": "L'Île-d'Olonne",
    "dep": "85",
    "gare_tgv_proche": "Les Sables-d'Olonne",
    "gare_tgv_min": 11,
@@ -49592,7 +50456,7 @@
    "flags": []
   },
   "85113": {
-   "nom": "L'ÃŽle-d'Yeu",
+   "nom": "L'Île-d'Yeu",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 93,
@@ -49648,7 +50512,7 @@
    "flags": []
   },
   "85115": {
-   "nom": "La JaudonniÃ¨re",
+   "nom": "La Jaudonnière",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 41,
@@ -49675,7 +50539,7 @@
    "flags": []
   },
   "85116": {
-   "nom": "La JonchÃ¨re",
+   "nom": "La Jonchère",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 33,
@@ -49891,7 +50755,7 @@
    "flags": []
   },
   "85126": {
-   "nom": "LongÃ¨ves",
+   "nom": "Longèves",
    "dep": "85",
    "gare_tgv_proche": "Niort",
    "gare_tgv_min": 41,
@@ -49945,7 +50809,7 @@
    "flags": []
   },
   "85128": {
-   "nom": "LuÃ§on",
+   "nom": "Luçon",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 42,
@@ -49999,7 +50863,7 @@
    "flags": []
   },
   "85130": {
-   "nom": "MachÃ©",
+   "nom": "Maché",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 22,
@@ -50053,7 +50917,7 @@
    "flags": []
   },
   "85132": {
-   "nom": "MaillÃ©",
+   "nom": "Maillé",
    "dep": "85",
    "gare_tgv_proche": "Surgères",
    "gare_tgv_min": 37,
@@ -50107,7 +50971,7 @@
    "flags": []
   },
   "85134": {
-   "nom": "MalliÃ¨vre",
+   "nom": "Mallièvre",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 53,
@@ -50188,7 +51052,7 @@
    "flags": []
   },
   "85137": {
-   "nom": "Marsais-Sainte-RadÃ©gonde",
+   "nom": "Marsais-Sainte-Radégonde",
    "dep": "85",
    "gare_tgv_proche": "Niort",
    "gare_tgv_min": 48,
@@ -50323,7 +51187,7 @@
    "flags": []
   },
   "85142": {
-   "nom": "La MerlatiÃ¨re",
+   "nom": "La Merlatière",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 22,
@@ -50377,7 +51241,7 @@
    "flags": []
   },
   "85144": {
-   "nom": "Mesnard-la-BarotiÃ¨re",
+   "nom": "Mesnard-la-Barotière",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 39,
@@ -50431,7 +51295,7 @@
    "flags": []
   },
   "85146": {
-   "nom": "Montaigu-VendÃ©e",
+   "nom": "Montaigu-Vendée",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 36,
@@ -50539,7 +51403,7 @@
    "flags": []
   },
   "85151": {
-   "nom": "Mortagne-sur-SÃ¨vre",
+   "nom": "Mortagne-sur-Sèvre",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 45,
@@ -50863,7 +51727,7 @@
    "flags": []
   },
   "85163": {
-   "nom": "Noirmoutier-en-l'ÃŽle",
+   "nom": "Noirmoutier-en-l'Île",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 75,
@@ -50998,7 +51862,7 @@
    "flags": []
   },
   "85171": {
-   "nom": "PÃ©ault",
+   "nom": "Péault",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 37,
@@ -51133,7 +51997,7 @@
    "flags": []
   },
   "85177": {
-   "nom": "Les Velluire-sur-VendÃ©e",
+   "nom": "Les Velluire-sur-Vendée",
    "dep": "85",
    "gare_tgv_proche": "Niort",
    "gare_tgv_min": 41,
@@ -51160,7 +52024,7 @@
    "flags": []
   },
   "85178": {
-   "nom": "Le PoirÃ©-sur-Vie",
+   "nom": "Le Poiré-sur-Vie",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 18,
@@ -51214,7 +52078,7 @@
    "flags": []
   },
   "85181": {
-   "nom": "PouillÃ©",
+   "nom": "Pouillé",
    "dep": "85",
    "gare_tgv_proche": "Niort",
    "gare_tgv_min": 44,
@@ -51322,7 +52186,7 @@
    "flags": []
   },
   "85186": {
-   "nom": "La RabateliÃ¨re",
+   "nom": "La Rabatelière",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 32,
@@ -51349,7 +52213,7 @@
    "flags": []
   },
   "85187": {
-   "nom": "RÃ©aumur",
+   "nom": "Réaumur",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 54,
@@ -51376,7 +52240,7 @@
    "flags": []
   },
   "85188": {
-   "nom": "La RÃ©orthe",
+   "nom": "La Réorthe",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 37,
@@ -51430,7 +52294,7 @@
    "flags": []
   },
   "85190": {
-   "nom": "RocheserviÃ¨re",
+   "nom": "Rocheservière",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 34,
@@ -51565,7 +52429,7 @@
    "flags": []
   },
   "85196": {
-   "nom": "Saint-AndrÃ©-Goule-d'Oie",
+   "nom": "Saint-André-Goule-d'Oie",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 33,
@@ -51592,7 +52456,7 @@
    "flags": []
   },
   "85197": {
-   "nom": "MontrÃ©verd",
+   "nom": "Montréverd",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 28,
@@ -51727,7 +52591,7 @@
    "flags": []
   },
   "85202": {
-   "nom": "Sainte-CÃ©cile",
+   "nom": "Sainte-Cécile",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 36,
@@ -51781,7 +52645,7 @@
    "flags": []
   },
   "85205": {
-   "nom": "Saint-Cyr-des-GÃ¢ts",
+   "nom": "Saint-Cyr-des-Gâts",
    "dep": "85",
    "gare_tgv_proche": "Niort",
    "gare_tgv_min": 53,
@@ -51835,7 +52699,7 @@
    "flags": []
   },
   "85207": {
-   "nom": "Saint-Denis-du-PayrÃ©",
+   "nom": "Saint-Denis-du-Payré",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 48,
@@ -51889,7 +52753,7 @@
    "flags": []
   },
   "85209": {
-   "nom": "Saint-Ã‰tienne-de-Brillouet",
+   "nom": "Saint-Étienne-de-Brillouet",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 40,
@@ -51916,7 +52780,7 @@
    "flags": []
   },
   "85210": {
-   "nom": "Saint-Ã‰tienne-du-Bois",
+   "nom": "Saint-Étienne-du-Bois",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 29,
@@ -52132,7 +52996,7 @@
    "flags": []
   },
   "85220": {
-   "nom": "Saint-Germain-de-PrinÃ§ay",
+   "nom": "Saint-Germain-de-Prinçay",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 36,
@@ -52321,7 +53185,7 @@
    "flags": []
   },
   "85231": {
-   "nom": "Saint-Hilaire-la-ForÃªt",
+   "nom": "Saint-Hilaire-la-Forêt",
    "dep": "85",
    "gare_tgv_proche": "Les Sables-d'Olonne",
    "gare_tgv_min": 29,
@@ -52483,7 +53347,7 @@
    "flags": []
   },
   "85238": {
-   "nom": "Saint-Laurent-sur-SÃ¨vre",
+   "nom": "Saint-Laurent-sur-Sèvre",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 48,
@@ -52537,7 +53401,7 @@
    "flags": []
   },
   "85240": {
-   "nom": "Saint-MalÃ´-du-Bois",
+   "nom": "Saint-Malô-du-Bois",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 47,
@@ -52564,7 +53428,7 @@
    "flags": []
   },
   "85242": {
-   "nom": "Saint-Mars-la-RÃ©orthe",
+   "nom": "Saint-Mars-la-Réorthe",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 50,
@@ -53104,7 +53968,7 @@
    "flags": []
   },
   "85267": {
-   "nom": "Sainte-RadÃ©gonde-des-Noyers",
+   "nom": "Sainte-Radégonde-des-Noyers",
    "dep": "85",
    "gare_tgv_proche": "La Rochelle",
    "gare_tgv_min": 35,
@@ -53131,7 +53995,7 @@
    "flags": []
   },
   "85268": {
-   "nom": "Saint-RÃ©vÃ©rend",
+   "nom": "Saint-Révérend",
    "dep": "85",
    "gare_tgv_proche": "Les Sables-d'Olonne",
    "gare_tgv_min": 31,
@@ -53212,7 +54076,7 @@
    "flags": []
   },
   "85274": {
-   "nom": "Saint-ValÃ©rien",
+   "nom": "Saint-Valérien",
    "dep": "85",
    "gare_tgv_proche": "Niort",
    "gare_tgv_min": 48,
@@ -53347,7 +54211,7 @@
    "flags": []
   },
   "85281": {
-   "nom": "SÃ©rignÃ©",
+   "nom": "Sérigné",
    "dep": "85",
    "gare_tgv_proche": "Niort",
    "gare_tgv_min": 42,
@@ -53455,7 +54319,7 @@
    "flags": []
   },
   "85286": {
-   "nom": "La TaillÃ©e",
+   "nom": "La Taillée",
    "dep": "85",
    "gare_tgv_proche": "La Rochelle",
    "gare_tgv_min": 41,
@@ -53563,7 +54427,7 @@
    "flags": []
   },
   "85290": {
-   "nom": "ThirÃ©",
+   "nom": "Thiré",
    "dep": "85",
    "gare_tgv_proche": "La Roche-sur-Yon",
    "gare_tgv_min": 39,
@@ -53779,7 +54643,7 @@
    "flags": []
   },
   "85298": {
-   "nom": "VairÃ©",
+   "nom": "Vairé",
    "dep": "85",
    "gare_tgv_proche": "Les Sables-d'Olonne",
    "gare_tgv_min": 14,
@@ -53914,7 +54778,7 @@
    "flags": []
   },
   "85304": {
-   "nom": "VouillÃ©-les-Marais",
+   "nom": "Vouillé-les-Marais",
    "dep": "85",
    "gare_tgv_proche": "La Rochelle",
    "gare_tgv_min": 38,

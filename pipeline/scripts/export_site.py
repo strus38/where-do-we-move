@@ -19,9 +19,13 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(
 
 SERVICES = ("supermarche", "alimentation", "boulangerie", "medecin", "pharmacie", "urgences", "maternite",
             "ecole", "college", "lycee", "poste", "gare", "piscine", "cinema")
-DEPS = ("22", "29", "35", "56", "85", "38")
+DEPS = ("22", "29", "35", "56", "85", "38", "44", "53", "50")
+RISQUES = ("ppri", "azi", "pprmt", "rq_inond", "rq_crue", "rq_crue_rapide", "rq_ruissellement", "rq_nappe",
+           "rq_submersion", "rq_terrain", "rq_littoral", "rq_tempete", "rq_feu", "rq_avalanche", "rq_seisme",
+           "rq_barrage", "rq_industriel", "rq_nucleaire", "rq_nb")
+# 44, 53, 50 : seulement les communes à 50 km ou moins de Rennes (ref_perimetre.py), rangées avec la Bretagne
 ZONE = {"22": "Bretagne", "29": "Bretagne", "35": "Bretagne", "56": "Bretagne",
-        "85": "Vendée", "38": "Isère"}
+        "85": "Vendée", "38": "Isère", "44": "Bretagne", "53": "Bretagne", "50": "Bretagne"}
 
 
 def charger(nom, cle="communes"):
@@ -79,6 +83,7 @@ def main():
     relief, _ = charger("relief.json")
     services, serv_j = charger("services.json")
     terr, terr_j = charger("territoire.json")
+    cps, _ = charger("base/codes_postaux.json", None)
 
     lignes = []
     for code, b in sorted(alti.items()):
@@ -98,7 +103,7 @@ def main():
 
         l = {
             "c": code, "n": n.get("nom", code), "d": code[:2], "z": ZONE[code[:2]],
-            "pop": n.get("population"), "alt": b["alt"], "lon": b["lon"], "lat": b["lat"],
+            "pop": n.get("population"), "cp": (cps.get(code) or [None])[0], "alt": b["alt"], "lon": b["lon"], "lat": b["lat"],
             "m": 1 if s.get("montagne") else 0, "zm": 1 if s.get("zone_montagne") else 0, "ile": 1 if ile else 0,
             # Prix (DVF 2022-2025)
             "prix_m2": p.get("prix_m2_retenu"), "prix_lisse": 1 if p.get("lisse") else 0,
@@ -130,7 +135,11 @@ def main():
             "fibre": t.get("fibre_pct"), "apl": t.get("apl_mg"),
             "catnat": t.get("catnat_total"), "catnat_inond": t.get("catnat_inond"),
             "catnat_inond_rec": t.get("catnat_inond_recent"), "catnat_terrain": t.get("catnat_terrain"),
+            "catnat_tempete": t.get("catnat_tempete"),
         }
+        # Risques recensés (Géorisques GASPAR) : 1 = oui, 0 = non
+        for k in RISQUES:
+            l[k] = t.get(k)
         # Services (Insee BPE 2025) : distance à vol d'oiseau, km
         for g in SERVICES:
             l["s_" + g] = sv.get(g + "_km")
