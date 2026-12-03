@@ -1,4 +1,6 @@
-"""Summer direct-sun duration limited by relief, for Isere communes.
+"""Summer direct-sun duration limited by relief, for Isere communes and mountain communes around Tain-Tournon.
+
+Only communes not yet in relief.json are computed (pass --tout to recompute all); mountain = ski.json "montagne".
 
 Usage (from pipeline/; data dir = pipeline/data or $ETUDE_DATA):
   uv run --no-project --with numpy python -I scripts/relief_soleil.py            # all communes -> relief.json
@@ -205,11 +207,23 @@ def main():
         res["horizon_5deg"] = {int(a): round(float(h), 1) for a, h in zip(AZ, hz) if a % 5 == 0}
         print(json.dumps(res, ensure_ascii=False, indent=1))
         return
-    pts = {p["code"]: p for p in json.load(open(os.path.join(ROOT, "base/geo/pts_38.json")))}
-    geo = {f["properties"]["code"]: f["geometry"]
-           for f in json.load(open(os.path.join(ROOT, "base/geo/com_38.geojson")))["features"]}
-    communes = {}; horizons = {}
-    for k, code in enumerate(sorted(pts)):
+    alti = json.load(open(os.path.join(ROOT, "base/alti.json"), encoding="utf-8"))
+    ski = json.load(open(os.path.join(ROOT, "ski.json"), encoding="utf-8"))["communes"]
+    pts, geo = {}, {}
+    for d in ("38", "26", "07", "42", "43", "69"):
+        for p in json.load(open(os.path.join(ROOT, f"base/geo/pts_{d}.json"), encoding="utf-8")):
+            # Isère : toutes les communes ; ailleurs, les communes de montagne du périmètre
+            if p["code"] in alti and (d == "38" or (ski.get(p["code"]) or {}).get("montagne")):
+                pts[p["code"]] = p
+        for f in json.load(open(os.path.join(ROOT, f"base/geo/com_{d}.geojson"), encoding="utf-8"))["features"]:
+            geo[f["properties"]["code"]] = f["geometry"]
+    communes, horizons = {}, {}
+    if "--tout" not in sys.argv and os.path.exists(os.path.join(ROOT, "relief.json")):
+        communes = json.load(open(os.path.join(ROOT, "relief.json"), encoding="utf-8"))["communes"]
+        hp = os.path.join(ROOT, "relief_cache/horizons_mairies.json")
+        if os.path.exists(hp):
+            horizons = json.load(open(hp))["horizons"]
+    for k, code in enumerate(c for c in sorted(pts) if c not in communes):
         p = pts[code]
         lon, lat = p["mairie"]["coordinates"]
         main_res, hz = analyse_point(dem, lon, lat, full=True)
@@ -256,7 +270,7 @@ def main():
         "annee": YEAR,
     }
     json.dump({"methode": methode, "communes": communes},
-              open(os.path.join(ROOT, "relief.json"), "w"), ensure_ascii=False, indent=1)
+              open(os.path.join(ROOT, "relief.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump({"azimuts_deg": list(range(0, 360, 5)), "horizons": horizons},
               open(os.path.join(ROOT, "relief_cache/horizons_mairies.json"), "w"))
     print("done", len(communes))

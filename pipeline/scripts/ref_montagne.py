@@ -19,7 +19,8 @@ XLSX = os.path.join(DATA, "sources", "montagne", "loi_montagne_cog2022.xlsx")
 OUT = os.path.join(DATA, "ref", "montagne.json")
 URL = ("https://static.data.gouv.fr/resources/communes-de-la-loi-montagne-au-code-officiel-geographique-cog-2020-2022/"
        "20220323-152301/dgaln-icapp-sidauh-opendata-loi-montagne-1985-cog-2022.xlsx")
-DEPS = {"22", "29", "35", "56", "85", "38"}
+DEPS_ENTIERS = {"22", "29", "35", "56", "85", "38"}
+DEPS = DEPS_ENTIERS | {"44", "53", "50", "26", "07", "42", "43", "69"}
 
 
 def main():
@@ -36,6 +37,8 @@ def main():
         if x.get("INSEE_DEP") in DEPS:
             codes[x["INSEE_COM"]] = {"nom": x["NOM_COM"], "texte": x.get("Réglementation", "").strip()}
     alti = json.load(open(os.path.join(DATA, "base", "alti.json"), encoding="utf-8"))
+    # Départements pris en partie (communes à moins de 50 km de Rennes ou de Tain-Tournon) : on ne garde que le périmètre.
+    codes = {c: v for c, v in codes.items() if c in alti or c[:2] in DEPS_ENTIERS}
     absents = sorted(c for c in codes if c not in alti)
     meta = {"source": "DGALN, Communes de la loi Montagne au COG 2022 (data.gouv.fr), Licence Ouverte 2.0",
             "url": URL, "genere": date.today().isoformat(), "codes_absents_du_cog_etudie": absents}

@@ -13,7 +13,7 @@ import csv, gzip, io, json, os, sys, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get("ETUDE_DATA") or os.path.join(os.path.dirname(HERE), "data")
 OUT = os.path.join(DATA, "dvf_raw")
-DEPS = ("22", "29", "35", "56", "85", "38", "44", "53", "50")
+DEPS = ("22", "29", "35", "56", "85", "38", "44", "53", "50", "26", "07", "42", "43", "69")
 API = "https://www.data.gouv.fr/api/1/datasets/demandes-de-valeurs-foncieres-geolocalisees/"
 UA = {"User-Agent": "etude-communes/1.0 (script de données publiques)"}
 

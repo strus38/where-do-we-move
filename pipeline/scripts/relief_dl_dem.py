@@ -1,16 +1,16 @@
 """Download a DTM grid (IGN RGE ALTI, layer ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES)
 from the public IGN Geoplateforme WMS-R as raw float32 BIL tiles, cached in relief_cache/dem/.
-Grid: lon 4.30..6.75 (5 tiles x 700 px, 0.0007 deg ~55 m), lat 44.44..46.12 (4 tiles x 840 px, 0.0005 deg ~56 m).
+Grid: lon 3.81..6.75 (6 tiles x 700 px, 0.0007 deg ~55 m), lat 44.44..46.12 (4 tiles x 840 px, 0.0005 deg ~56 m).
 Usage: python3 -I relief_dl_dem.py <cache_dir>
 """
 import os, sys, time, urllib.request, json
 
 CACHE = sys.argv[1]
 os.makedirs(CACHE, exist_ok=True)
-LON0, LAT1 = 4.30, 46.12
+LON0, LAT1 = 3.81, 46.12  # 3.81 : ouest de l'Ardèche et de la Haute-Loire (Tain-Tournon), horizon 25 km compris
 TW, TH = 0.49, 0.42
 NX, NY = 700, 840
-NTX, NTY = 5, 4
+NTX, NTY = 6, 4
 URL = ("https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap"
        "&LAYERS=ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES&STYLES=&CRS=EPSG:4326"
        "&BBOX={s:.4f},{w:.4f},{n:.4f},{e:.4f}&WIDTH={nx}&HEIGHT={ny}&FORMAT=image/x-bil;bits=32")

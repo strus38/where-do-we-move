@@ -60,14 +60,24 @@ de départements différents. Les arrêtés CatNat tempête datent surtout de 19
 
 | Champ | Source |
 |---|---|
-| `tf_taux` | DGFiP, fichier REI 2025 (`data/sources/dgfip/REI-2025.zip`) : taux de taxe foncière bâtie applicable = commune (E12) + syndicats (E22) + intercommunalité (E32) + TSE (E52) + GEMAPI (E52gGEMAPI), hors ordures ménagères. Renseigné pour les 1 999 communes |
+| `tf_taux` | DGFiP, fichier REI 2025 (`data/sources/dgfip/REI-2025.zip`) : taux de taxe foncière bâtie applicable = commune (E12) + syndicats (E22) + intercommunalité (E32) + TSE (E52) + GEMAPI (E52gGEMAPI), hors ordures ménagères. Renseigné pour les 2 390 communes |
 | `cambriolages`, `violences` | Ministère de l'Intérieur (SSMSI), base communale de la délinquance enregistrée 2016-2025 (`data/sources/ssmsi/delinquance_com.csv.gz`) : moyenne 2023-2025 des taux pour 1 000 logements (cambriolages) ou 1 000 habitants (violences physiques hors cadre familial). Vide si une des trois années n'est pas diffusée (petits nombres) : environ 430 communes renseignées |
 | `ips`, `ips_ecoles` | Éducation nationale, IPS des écoles à partir de 2022 (`data/sources/education/ips_ecoles.csv`) : moyenne simple des écoles de la commune, rentrée la plus récente (2024-2025). 1 553 communes ont au moins une école |
+
+## proximites.json : `scripts/ind_proximites.py`
+
+Distance à vol d'oiseau de la mairie à la centrale nucléaire et au centre de données les plus proches
+(© contributeurs OpenStreetMap, ODbL, via l'API Overpass ; réponses brutes dans `data/sources/osm/`).
+
+| Champ | Contenu |
+|---|---|
+| `nucleaire_km`, `nucleaire_nom` | `power=plant` + `plant:source=nuclear`, en France et aux frontières ; sites `disused` / `abandoned` écartés. Le réacteur de recherche de l'ILL (Grenoble, 57 MW) est gardé et signalé « réacteur de recherche ». Brennilis, à l'arrêt, n'est pas compté |
+| `datacenter_km`, `datacenter_nom`, `datacenter_10km` | `telecom=data_center` ou `building=data_center` (un même site saisi deux fois n'est compté qu'une fois). OSM n'est pas exhaustif : la distance réelle peut être plus courte |
 
 ## photos.json : `scripts/photos_wikidata.py`
 
 Image principale (P18) de l'élément Wikidata de chaque commune (code Insee P374), vignette 960 px, auteur et licence
-lus dans Wikimedia Commons. Les 1 999 communes ont une image. Le site affiche l'auteur, la licence et le lien du fichier.
+lus dans Wikimedia Commons. Les 2 390 communes ont une image. Le site affiche l'auteur, la licence et le lien du fichier.
 
 **Non disponible** : jours de rafales ≥ 100 km/h et jours de pluie ≥ 50 mm. Ils figurent dans les fichiers
 mensuels Météo-France (MENSQ, champs NBJFXI28 et NBJRR50) déjà utilisés pour le climat, mais ces fichiers n'ont

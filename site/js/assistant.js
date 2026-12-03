@@ -7,7 +7,7 @@ const kEur = v => `${nombre(Math.round(v / 1000))} k€`;
 const ACCES = [[30, "30 min"], [45, "45 min"], [60, "1 h"], [90, "1 h 30"], [null, "Peu importe"]];
 const CADRES = {
   mer: ["🌊", "Mer et campagne", "Bretagne, Vendée et autour de Rennes"],
-  montagne: ["🏔️", "Montagne", "Isère : ski, soleil, relief"],
+  montagne: ["🏔️", "Montagne", "Isère, Ardèche, Drôme : ski, soleil, relief"],
   tout: ["🧭", "Je ne sais pas encore", "Tout le monde reste en lice"],
 };
 
@@ -104,7 +104,7 @@ export function ouvrirAssistant(api, {premiere = false} = {}) {
     if (etape < ETAPES.length - 1) { etape++; dessiner(); return; }
     api.remplacerCriteres(assistantCriteria(rep));
     api.choisirRelief(rep.cadre === "mer" ? "0" : rep.cadre === "montagne" ? "1" : "");
-    api.choisirZone(rep.cadre === "montagne" ? "Isère" : "");
+    api.choisirZone("");
     dlg.close();
     api.ouvrirPanneau("panneau-classement");
     api.toast("🎯 C'est parti !", "Vos règles sont dans ⚙️ Règles : ajustez-les quand vous voulez. Essayez aussi 🃏 Découvrir.");

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Domaines de ski alpin autour de l'Isère, depuis OpenSkiMap et OpenStreetMap.
+"""Domaines de ski alpin autour de l'Isère et de Tain-Tournon (Vercors, Ardèche, Haute-Loire, Loire), depuis OpenSkiMap et OpenStreetMap.
 
 Sources (© contributeurs OpenStreetMap, ODbL ; skimap.org) :
   - OpenSkiMap, export des domaines : https://tiles.openskimap.org/csv/ski_areas.csv
@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get("ETUDE_DATA") or os.path.join(os.path.dirname(HERE), "data")
 SRC = os.path.join(DATA, "sources", "openskimap")
 OUT = os.path.join(DATA, "ref", "stations_ski.json")
-BOX = (44.45, 4.9, 45.85, 6.55)  # sud, ouest, nord, est
+BOX = (44.1, 3.6, 45.9, 6.55)  # sud, ouest, nord, est (Isère + 50 km autour de Tain-Tournon, avec marge)
 TYPES_EXCLUS = {"magic_carpet", "zip_line", "goods", "station", "pylon"}
 MAX_POINTS, ECART_KM = 3, 2.0
 

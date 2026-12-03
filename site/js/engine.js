@@ -6,7 +6,7 @@ const kEur = v => `${Math.round(v / 1000).toLocaleString("fr-FR")} k€`;
 const hMin = v => `${Math.floor(v / 60)} h ${String(Math.round(v % 60)).padStart(2, "0")}`;
 const num = (v, dec = 0) => v.toLocaleString("fr-FR", {maximumFractionDigits: dec, minimumFractionDigits: 0});
 
-const ISERE = "Isère uniquement";
+const ISERE = "Isère et montagne autour de Tain-Tournon";
 export function kmVol(lat1, lon1, lat2, lon2) {
   const dy = (lat2 - lat1) * 111.2, dx = (lon2 - lon1) * 111.2 * Math.cos((lat1 + lat2) / 2 * Math.PI / 180);
   return Math.hypot(dx, dy);
@@ -15,7 +15,7 @@ const BPE = "Distance à vol d'oiseau de la mairie au plus proche, dans ou hors 
 const CATNAT = "Nombre d'arrêtés de catastrophe naturelle publiés pour la commune (base GASPAR). Mesure les sinistres reconnus, pas l'exposition de chaque parcelle : consulter Géorisques.";
 const GASPAR = "Source : Géorisques, base GASPAR (novembre 2026).";
 const DDRM = "Risque listé pour la commune dans le dossier départemental des risques majeurs (DDRM, base GASPAR de Géorisques) : la commune est concernée, pas forcément chaque terrain. Chaque préfecture remplit ce dossier à sa façon.";
-const SKI = "Domaines skiables en activité OpenSkiMap / OpenStreetMap, route OSRM jusqu'au pied des remontées, sans neige ni fermeture de col. Isère uniquement.";
+const SKI = "Domaines skiables en activité OpenSkiMap / OpenStreetMap, route OSRM jusqu'au pied des remontées, sans neige ni fermeture de col. Isère et montagne autour de Tain-Tournon.";
 
 // Indicateurs disponibles. op = sens par défaut (le : plus bas = mieux, ge : plus haut = mieux).
 export const METRICS = [
@@ -112,6 +112,12 @@ export const METRICS = [
    desc: `Site Seveso ou équivalent à proximité. ${DDRM}`},
   {id: "rq_nucleaire", group: "Risques", label: "Risque nucléaire recensé", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
    desc: `${DDRM}`},
+  {id: "nucl_km", group: "Risques", label: "Distance à la centrale nucléaire la plus proche", unit: "km", op: "ge",
+   fmt: v => `${num(v)} km`, ctx: d => d.nucl_nom,
+   desc: "À vol d'oiseau depuis la mairie. Centrales en service en France et aux frontières, plus le réacteur de recherche de Grenoble. OpenStreetMap (ODbL)."},
+  {id: "dc_km", group: "Risques", label: "Distance au centre de données le plus proche", unit: "km", op: "ge",
+   fmt: v => `${num(v, 1)} km`, ctx: d => [d.dc_nom, d.dc_10km ? `${d.dc_10km} à moins de 10 km` : null].filter(Boolean).join(" · "),
+   desc: "À vol d'oiseau depuis la mairie. Centres de données cartographiés dans OpenStreetMap (ODbL) : la carte n'est pas complète, un centre peut manquer."},
   {id: "rq_nb", group: "Risques", label: "Nombre de risques naturels recensés", unit: "risques", op: "le",
    fmt: v => `${num(v)} risque${v > 1 ? "s" : ""}`, desc: `Parmi : débordement de cours d'eau, ruissellement, nappe, submersion, mouvement de terrain, tempête, feu de forêt, avalanche, séisme. ${DDRM}`},
   {id: "catnat_tempete", group: "Risques", label: "Arrêtés CatNat tempête depuis 1982", unit: "arrêtés", op: "le",

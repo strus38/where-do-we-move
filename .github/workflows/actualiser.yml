@@ -1,0 +1,74 @@
+name: Actualisation des données (lundi et jeudi)
+
+# Télécharge les sources publiques, recalcule les indicateurs, exporte le site, lance les tests,
+# versionne les données si elles ont changé et republie le site.
+# Un push fait avec GITHUB_TOKEN ne déclenche pas pages.yml : la publication se fait donc ici.
+
+on:
+  schedule:
+    - cron: "17 3 * * 1,4"   # lundi et jeudi, 3 h 17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualiser
+  cancel-in-progress: false
+
+jobs:
+  actualiser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    outputs:
+      change: ${{ steps.commit.outputs.change }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Télécharger les sources et recalculer
+        run: python3 -I pipeline/scripts/actualiser.py
+      - name: Tests
+        run: npm test
+      - name: Versionner les données
+        id: commit
+        run: |
+          git add -A pipeline/data site/data
+          if git diff --cached --quiet; then
+            echo "Aucune donnée nouvelle."
+            echo "change=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Données : actualisation automatique du $(date -u +%F)"
+          git push
+          echo "change=true" >> "$GITHUB_OUTPUT"
+
+  publier:
+    needs: actualiser
+    if: needs.actualiser.outputs.change == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

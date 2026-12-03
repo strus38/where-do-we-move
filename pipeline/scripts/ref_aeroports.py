@@ -37,6 +37,7 @@ ZONES = {  # mêmes zones que ref_gares.py (marge comprise)
     "bzh": (-5.3, -0.5, 47.0, 49.0),
     "vendee": (-2.6, 0.6, 45.9, 47.6),
     "isere": (4.4, 6.5, 44.4, 46.0),
+    "rhone": (3.5, 6.2, 44.1, 46.1),  # 50 km autour de Tain-Tournon + marge
 }
 
 

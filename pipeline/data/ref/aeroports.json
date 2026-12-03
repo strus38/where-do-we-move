@@ -18,7 +18,8 @@
    "lat": 45.725996,
    "lon": 5.090139,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
    ],
    "pax_annee": 10655927,
    "mois_avec_trafic": 12,
@@ -84,7 +85,8 @@
    "lat": 45.3629,
    "lon": 5.32937,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
    ],
    "pax_annee": 259076,
    "mois_avec_trafic": 5,
@@ -97,7 +99,8 @@
    "lat": 45.6381,
    "lon": 5.88023,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
    ],
    "pax_annee": 188823,
    "mois_avec_trafic": 5,
@@ -132,12 +135,38 @@
    "vols_paris": false
   },
   {
+   "oaci": "LFMH",
+   "nom": "Saint-Étienne-Bouthéon Airport",
+   "lat": 45.5406,
+   "lon": 4.29639,
+   "zones": [
+    "rhone"
+   ],
+   "pax_annee": 1491,
+   "mois_avec_trafic": 1,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
    "oaci": "LFBN",
    "nom": "Niort - Marais Poitevin Airport",
    "lat": 46.313477,
    "lon": -0.394529,
    "zones": [
     "vendee"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFHO",
+   "nom": "Aubenas-South Ardèche Airport",
+   "lat": 44.544367,
+   "lon": 4.372194,
+   "zones": [
+    "rhone"
    ],
    "pax_annee": 0,
    "mois_avec_trafic": 0,
@@ -158,12 +187,26 @@
    "vols_paris": false
   },
   {
+   "oaci": "LFLO",
+   "nom": "Roanne-Renaison Airport",
+   "lat": 46.053818,
+   "lon": 3.999023,
+   "zones": [
+    "rhone"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
    "oaci": "LFLP",
    "nom": "Annecy Meythet airport",
    "lat": 45.928947,
    "lon": 6.0987,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
    ],
    "pax_annee": 0,
    "mois_avec_trafic": 0,
@@ -176,7 +219,8 @@
    "lat": 44.9216,
    "lon": 4.9699,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
    ],
    "pax_annee": 0,
    "mois_avec_trafic": 0,
@@ -189,7 +233,34 @@
    "lat": 45.727947,
    "lon": 4.943991,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFMO",
+   "nom": "Orange-Caritat (BA 115) Air Base",
+   "lat": 44.140499,
+   "lon": 4.86672,
+   "zones": [
+    "rhone"
+   ],
+   "pax_annee": 0,
+   "mois_avec_trafic": 0,
+   "vols_reguliers": false,
+   "vols_paris": false
+  },
+  {
+   "oaci": "LFNB",
+   "nom": "Mende-Brenoux Airfield",
+   "lat": 44.502102,
+   "lon": 3.53282,
+   "zones": [
+    "rhone"
    ],
    "pax_annee": 0,
    "mois_avec_trafic": 0,
@@ -372,7 +443,8 @@
    "lat": 45.987301,
    "lon": 5.32844,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
    ],
    "pax_annee": 0,
    "mois_avec_trafic": 0,

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Où poser nos valises ? Communes et critères</title>
-<meta name="description" content="Explorez sur une carte 1 999 communes de Bretagne (et autour de Rennes), Vendée et Isère selon vos propres critères : prix, accès à Paris, services, fibre, risques, climat, ski, soleil.">
+<meta name="description" content="Explorez sur une carte 2 390 communes de Bretagne (et autour de Rennes), Vendée, Isère et autour de Tain-Tournon selon vos propres critères : prix, accès à Paris, services, fibre, risques, climat, ski, soleil.">
 <meta name="theme-color" content="#0b1020">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css"
  integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
@@ -20,7 +20,7 @@
 <header class="hud" id="hud">
  <div class="logo">
   <span class="logo-icone" aria-hidden="true">🏡</span>
-  <div><h1>Où poser nos valises&nbsp;?</h1><small><span id="nb-total">…</span> communes · Bretagne · Vendée · Isère</small></div>
+  <div><h1>Où poser nos valises&nbsp;?</h1><small><span id="nb-total">…</span> communes · Bretagne · Vendée · Isère · Drôme-Ardèche</small></div>
  </div>
  <div class="gemmes" role="group" aria-label="Statuts affichés (cliquer pour masquer ou montrer)">
   <button type="button" class="gemme g-eligible" data-s="eligible" aria-pressed="true"><b id="n-eligible">0</b><span>éligibles</span></button>
@@ -37,6 +37,7 @@
   <button type="button" data-z="Bretagne">⚓ Bretagne</button>
   <button type="button" data-z="Vendée">🌊 Vendée</button>
   <button type="button" data-z="Isère">🏔️ Isère</button>
+  <button type="button" data-z="Drôme-Ardèche" title="Drôme-Ardèche (50 km autour de Tain-Tournon)">🍇 Drôme<span class="pas-etroit">-Ardèche</span></button>
  </nav>
 </header>
 
@@ -134,10 +135,10 @@
   <li><b>À lire d'abord</b> : tout est calculé à l'échelle de la commune, au point de la mairie. C'est une aide pour repérer où chercher, pas un avis sur un bien.</li>
   <li><b>Prix</b> : DVF (ventes notariées) 2022-2025, maisons seules ; médiane €/m². Lissé sur les communes voisines quand moins de 5 ventes. Un €/m² médian appliqué à une grande surface surestime souvent le prix.</li>
   <li><b>Accès</b> : temps de route OSRM sur les données OpenStreetMap, en circulation fluide (souvent 10 à 25 % trop optimistes). Gares : au moins un train direct par jour vers Paris dans les horaires SNCF (GTFS, déc. 2026-mai 2027). Aéroports : trafic toute l'année et ≥ 50 000 passagers (DGAC 2025). Îles sans pont : accès non calculé.</li>
-  <li><b>Ski et soleil</b> : Isère uniquement. Montagne = zone loi Montagne (DGALN) et mairie ≥ 600 m. Stations OpenSkiMap / OpenStreetMap ; certaines petites stations ferment faute de neige. Soleil : horizon calculé sur le relief IGN RGE ALTI (grille 55 m), sans arbres, bâtiments ni nuages.</li>
+  <li><b>Ski et soleil</b> : Isère et communes de montagne autour de Tain-Tournon (Ardèche, Drôme, Loire, Haute-Loire). Montagne = zone loi Montagne (DGALN) et mairie ≥ 600 m. Stations OpenSkiMap / OpenStreetMap ; certaines petites stations ferment faute de neige. Soleil : horizon calculé sur le relief IGN RGE ALTI (grille 55 m), sans arbres, bâtiments ni nuages.</li>
   <li><b>Climat</b> : Météo-France, données mensuelles 2011-2025, interpolées avec correction d'altitude. Le modèle ignore la distance à la mer : prudence sur le littoral.</li>
   <li><b>Services et risques</b> : distances à vol d'oiseau aux équipements (Insee BPE 2025) ; fibre (Arcep, 2026 T2) ; accès aux médecins (APL Drees 2024) ; arrêtés de catastrophe naturelle et risques listés par commune dans les dossiers départementaux des risques majeurs, plans de prévention et atlas des zones inondables (Géorisques, base GASPAR). Ils décrivent la commune, pas un terrain : consulter Géorisques pour un bien précis. Chaque préfecture remplit son dossier à sa façon (ex. tempête notée partout en Ille-et-Vilaine, nulle part en Vendée).</li>
-  <li><b>Périmètre</b> : Bretagne (22, 29, 35, 56), Vendée, Isère, et les 32 communes de Loire-Atlantique, Mayenne et Manche dont la mairie est à 50 km ou moins de Rennes (rangées avec la Bretagne).</li>
+  <li><b>Périmètre</b> : Bretagne (22, 29, 35, 56), Vendée, Isère, et les 32 communes de Loire-Atlantique, Mayenne et Manche dont la mairie est à 50 km ou moins de Rennes (rangées avec la Bretagne). Zone « Drôme-Ardèche » : les 391 communes de Drôme, Ardèche, Loire, Haute-Loire et Rhône dont la mairie est à 50 km ou moins du milieu Tain-l'Hermitage / Tournon-sur-Rhône. Climat : pas de station Météo-France de l'Ardèche ni de la Haute-Loire dans nos données, valeurs interpolées depuis la Drôme, la Loire et l'Isère avec correction d'altitude.</li>
   <li><b>Biens en vente</b> : les boutons de la fiche ouvrent Leboncoin et Bien'ici filtrés sur la commune. Il n'existe pas de données ouvertes des annonces : rien n'est copié ici. « Voir les ventes » liste les ventes passées (DVF) sans leur adresse, comme le demandent les conditions d'utilisation de DVF.</li>
   <li><b>Vie locale</b> : taxe foncière bâtie 2025, taux cumulé commune + intercommunalité + syndicats + TSE + GEMAPI (DGFiP, REI) ; cambriolages et violences physiques hors famille enregistrés par la police et la gendarmerie, moyenne 2023-2025 (ministère de l'Intérieur, SSMSI ; petits nombres non publiés) ; indice de position sociale des écoles, rentrée 2024 (Éducation nationale), qui décrit le milieu social des familles, pas la qualité de l'enseignement.</li>
   <li><b>Photos</b> : image principale de la commune sur Wikidata, hébergée par Wikimedia Commons ; auteur et licence sous chaque photo. Relief 3D : Mapzen Terrain Tiles (AWS Open Data).</li>

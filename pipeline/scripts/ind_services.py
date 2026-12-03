@@ -38,7 +38,7 @@ GROUPES = {
     "cinema": ("Cinéma", {"F303"}),
 }
 TYPES = {t: g for g, (_, ts) in GROUPES.items() for t in ts}
-DEPS = ("22", "29", "35", "56", "85", "38")
+DEPS = ("22", "29", "35", "56", "85", "38", "44", "53", "50", "26", "07", "42", "43", "69")
 BOX = (-6.0, 1.5, 44.0, 49.5)   # ouest de la France
 BOX_ISERE = (4.0, 7.0, 44.0, 46.5)
 CELL = 0.1

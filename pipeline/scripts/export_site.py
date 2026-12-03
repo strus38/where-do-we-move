@@ -19,13 +19,14 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(
 
 SERVICES = ("supermarche", "alimentation", "boulangerie", "medecin", "pharmacie", "hopital", "urgences", "maternite",
             "ecole", "college", "lycee", "poste", "gare", "piscine", "cinema")
-DEPS = ("22", "29", "35", "56", "85", "38", "44", "53", "50")
+DEPS = ("22", "29", "35", "56", "85", "38", "44", "53", "50", "26", "07", "42", "43", "69")
 RISQUES = ("ppri", "azi", "pprmt", "rq_inond", "rq_crue", "rq_crue_rapide", "rq_ruissellement", "rq_nappe",
            "rq_submersion", "rq_terrain", "rq_littoral", "rq_tempete", "rq_feu", "rq_avalanche", "rq_seisme",
            "rq_barrage", "rq_industriel", "rq_nucleaire", "rq_nb")
 # 44, 53, 50 : seulement les communes à 50 km ou moins de Rennes (ref_perimetre.py), rangées avec la Bretagne
 ZONE = {"22": "Bretagne", "29": "Bretagne", "35": "Bretagne", "56": "Bretagne",
-        "85": "Vendée", "38": "Isère", "44": "Bretagne", "53": "Bretagne", "50": "Bretagne"}
+        "85": "Vendée", "38": "Isère", "44": "Bretagne", "53": "Bretagne", "50": "Bretagne",
+        "26": "Drôme-Ardèche", "07": "Drôme-Ardèche", "42": "Drôme-Ardèche", "43": "Drôme-Ardèche", "69": "Drôme-Ardèche"}
 
 
 def charger(nom, cle="communes"):
@@ -51,15 +52,29 @@ def arrondir(coords, n=3):
     return out
 
 
+def valide(g):
+    """Arrondit une géométrie et retire les anneaux réduits à moins de 4 points par l'arrondi (îlots) :
+    la carte ignorait toute la commune pour un seul anneau dégénéré (ex. Quiberon, Brest)."""
+    polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+    garde = []
+    for p in polys:
+        anneaux = [r for r in arrondir(p) if len(r) >= 4 and r[0] == r[-1]]
+        if anneaux and anneaux[0] == arrondir(p[0]):  # l'anneau extérieur doit rester
+            garde.append(anneaux)
+    if not garde:
+        return None
+    return {"type": "Polygon", "coordinates": garde[0]} if len(garde) == 1 else {"type": "MultiPolygon", "coordinates": garde}
+
+
 def exporter_contours(sortie):
     """Contours simplifiés des communes et limites départementales, pour la carte du site."""
     reg, _ = charger("base/regions.json", None)
     feats, lignes = [], []
     for r in (reg.get("regions") or {}).values():
         for f in r["communes"]["features"]:
-            g = f["geometry"]
-            feats.append({"type": "Feature", "properties": {"c": f["properties"]["c"]},
-                          "geometry": {"type": g["type"], "coordinates": arrondir(g["coordinates"])}})
+            g = valide(f["geometry"])
+            if g:
+                feats.append({"type": "Feature", "properties": {"c": f["properties"]["c"]}, "geometry": g})
         dl = r.get("depLines")
         if dl:
             lignes.extend(dl["features"] if isinstance(dl, dict) else dl)
@@ -84,6 +99,7 @@ def main():
     services, serv_j = charger("services.json")
     terr, terr_j = charger("territoire.json")
     vie, _ = charger("vie_locale.json")
+    prox, _ = charger("proximites.json")
     cps, _ = charger("base/codes_postaux.json", None)
 
     lignes = []
@@ -141,6 +157,10 @@ def main():
             "tf_taux": (vie.get(code) or {}).get("tf_taux"), "cambriolages": (vie.get(code) or {}).get("cambriolages"),
             "violences": (vie.get(code) or {}).get("violences"), "ips": (vie.get(code) or {}).get("ips"),
             "ips_ecoles": (vie.get(code) or {}).get("ips_ecoles"),
+            # Proximités (OpenStreetMap, ODbL) : centrale nucléaire, centre de données, à vol d'oiseau
+            "nucl_km": (prox.get(code) or {}).get("nucleaire_km"), "nucl_nom": (prox.get(code) or {}).get("nucleaire_nom"),
+            "dc_km": (prox.get(code) or {}).get("datacenter_km"), "dc_nom": (prox.get(code) or {}).get("datacenter_nom"),
+            "dc_10km": (prox.get(code) or {}).get("datacenter_10km"),
         }
         # Risques recensés (Géorisques GASPAR) : 1 = oui, 0 = non
         for k in RISQUES:
@@ -174,11 +194,15 @@ def exporter_annexes(dossier):
     """Fichiers chargés à la demande par le site : ventes DVF par département, photos."""
     ventes, _ = charger("ventes.json")
     os.makedirs(os.path.join(dossier, "ventes"), exist_ok=True)
-    for d in DEPS:
+    if not ventes:  # ventes.json non versionné : sans lui, on garde les fichiers déjà publiés
+        print("ventes : ventes.json absent, site/data/ventes/ inchangé")
+        ventes = None
+    for d in DEPS if ventes is not None else ():
         part = {c: v for c, v in ventes.items() if c.startswith(d)}
         with open(os.path.join(dossier, "ventes", f"{d}.json"), "w", encoding="utf-8") as f:
             json.dump(part, f, separators=(",", ":"))
-    print("ventes :", sum(map(len, ventes.values())), "ventes en", len(DEPS), "fichiers")
+    if ventes is not None:
+        print("ventes :", sum(map(len, ventes.values())), "ventes en", len(DEPS), "fichiers")
     photos, _ = charger("photos.json")
     with open(os.path.join(dossier, "photos.json"), "w", encoding="utf-8") as f:
         json.dump(photos, f, ensure_ascii=False, separators=(",", ":"))

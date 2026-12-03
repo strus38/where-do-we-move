@@ -1,6 +1,6 @@
 # Ensoleillement direct d'été limité par le relief : communes de l'Isère
 
-Fichier : `relief.json` (512 communes, toutes celles de l'Isère). Cela couvre uniquement le **masque du relief** : les arbres, les bâtiments, les nuages et l'orientation de la façade sont ignorés. C'est un indicateur à l'échelle de la commune, pas une vérification à l'adresse.
+Fichier : `relief.json` (607 communes : les 512 de l'Isère et les 95 communes de montagne autour de Tain-Tournon ; grille IGN élargie à l'ouest jusqu'à 3,81 E). Cela couvre uniquement le **masque du relief** : les arbres, les bâtiments, les nuages et l'orientation de la façade sont ignorés. C'est un indicateur à l'échelle de la commune, pas une vérification à l'adresse.
 
 ## Méthode
 - **MNT** : IGN RGE ALTI (terrain nu), couche WMS-R `ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES` de la Géoplateforme (publique, sans clé). Elle est téléchargée en raster float32 BIL, rééchantillonnée par le serveur sur une grille de 0,0007° × 0,0005° (environ 55 m). L'emprise va de lon 4,30 à 6,75 et de lat 44,44 à 46,12, soit au moins 25 km autour de l'Isère (Savoie, Écrins, Drôme comprises). Le cache est dans `relief_cache/dem/` (20 tuiles + meta.json), téléchargé par `scripts/relief_dl_dem.py`.

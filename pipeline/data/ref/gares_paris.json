@@ -484,7 +484,8 @@
    "lat": 45.721109,
    "lon": 5.074969,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
    ],
    "min_paris": 110,
    "median_paris": 113,
@@ -501,7 +502,8 @@
    "lat": 45.760596,
    "lon": 4.859409,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
    ],
    "min_paris": 112,
    "median_paris": 124,
@@ -519,7 +521,8 @@
    "lat": 44.991907,
    "lon": 4.978652,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
    ],
    "min_paris": 130,
    "median_paris": 133,
@@ -536,7 +539,8 @@
    "lat": 45.748508,
    "lon": 4.825777,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
    ],
    "min_paris": 130,
    "median_paris": 136,
@@ -554,7 +558,8 @@
    "lat": 44.928081,
    "lon": 4.893288,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
    ],
    "min_paris": 137,
    "median_paris": 157,
@@ -571,7 +576,8 @@
    "lat": 45.571302,
    "lon": 5.919547,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
    ],
    "min_paris": 163,
    "median_paris": 176,
@@ -587,7 +593,8 @@
    "lat": 45.191491,
    "lon": 5.714548,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
    ],
    "min_paris": 168,
    "median_paris": 180,
@@ -604,7 +611,8 @@
    "lat": 44.558936,
    "lon": 4.744726,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
    ],
    "min_paris": 178,
    "median_paris": 182,
@@ -620,7 +628,8 @@
    "lat": 45.688161,
    "lon": 5.909371,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
    ],
    "min_paris": 180,
    "median_paris": 197,
@@ -669,7 +678,8 @@
    "lat": 45.902047,
    "lon": 6.121826,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
    ],
    "min_paris": 223,
    "median_paris": 227,
@@ -685,7 +695,8 @@
    "lat": 45.984482,
    "lon": 4.720798,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
    ],
    "min_paris": 282,
    "median_paris": 287,
@@ -701,7 +712,8 @@
    "lat": 45.888431,
    "lon": 4.804206,
    "zones": [
-    "isere"
+    "isere",
+    "rhone"
    ],
    "min_paris": 291,
    "median_paris": 297,
@@ -709,6 +721,38 @@
    "gare_paris_rapide": "Paris Bercy Bourg. Pays d'Auv.",
    "types": [
     "Train TER"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87726000",
+   "nom": "Saint-Étienne Châteaucreux",
+   "lat": 45.443366,
+   "lon": 4.399722,
+   "zones": [
+    "rhone"
+   ],
+   "min_paris": 167,
+   "median_paris": 170,
+   "trains_jour": 3.6,
+   "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87765107",
+   "nom": "Orange",
+   "lat": 44.137485,
+   "lon": 4.820058,
+   "zones": [
+    "rhone"
+   ],
+   "min_paris": 196,
+   "median_paris": 210,
+   "trains_jour": 2.0,
+   "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
    ]
   },
   {

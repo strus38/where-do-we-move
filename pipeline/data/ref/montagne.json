@@ -6,6 +6,630 @@
   "codes_absents_du_cog_etudie": []
  },
  "communes": {
+  "07001": {
+   "nom": "Accons",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07004": {
+   "nom": "Ajoux",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07006": {
+   "nom": "Albon-d'Ardèche",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07007": {
+   "nom": "Alboussière",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07010": {
+   "nom": "Annonay",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "07012": {
+   "nom": "Arcens",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07014": {
+   "nom": "Arlebosc",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07030": {
+   "nom": "Beauvène",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07035": {
+   "nom": "Boffres",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07039": {
+   "nom": "Bozas",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07040": {
+   "nom": "Boucieu-le-Roi",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "07041": {
+   "nom": "Boulieu-lès-Annonay",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07048": {
+   "nom": "Chalencon",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07049": {
+   "nom": "Chambon",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07052": {
+   "nom": "Champis",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "07054": {
+   "nom": "Chanéac",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07060": {
+   "nom": "Châteauneuf-de-Vernoux",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07064": {
+   "nom": "Cheylard",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07068": {
+   "nom": "Colombier-le-Jeune",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "07069": {
+   "nom": "Colombier-le-Vieux",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "07073": {
+   "nom": "Crestet",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07074": {
+   "nom": "Creysseilles",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07079": {
+   "nom": "Désaignes",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07080": {
+   "nom": "Devesset",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07082": {
+   "nom": "Dornas",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07083": {
+   "nom": "Dunière-sur-Eyrieux",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "07085": {
+   "nom": "Empurany",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07092": {
+   "nom": "Freyssenet",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07094": {
+   "nom": "Gilhac-et-Bruzac",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07095": {
+   "nom": "Gilhoc-sur-Ormèze",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07096": {
+   "nom": "Gluiras",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07098": {
+   "nom": "Gourdon",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07103": {
+   "nom": "Saint-Julien-d'Intres",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07104": {
+   "nom": "Issamoulenc",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07108": {
+   "nom": "Jaunac",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07114": {
+   "nom": "Labatie-d'Andaure",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07123": {
+   "nom": "Lachapelle-sous-Chanéac",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07124": {
+   "nom": "Lafarre",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07128": {
+   "nom": "Lalouvesc",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07129": {
+   "nom": "Lamastre",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07146": {
+   "nom": "Lyas",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07149": {
+   "nom": "Marcols-les-Eaux",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07150": {
+   "nom": "Mariac",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07151": {
+   "nom": "Mars",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07158": {
+   "nom": "Mézilhac",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07160": {
+   "nom": "Monestier",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07165": {
+   "nom": "Belsentes",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07166": {
+   "nom": "Nozières",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07167": {
+   "nom": "Ollières-sur-Eyrieux",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "07170": {
+   "nom": "Pailharès",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07177": {
+   "nom": "Plats",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "07179": {
+   "nom": "Pourchères",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07184": {
+   "nom": "Pranles",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07185": {
+   "nom": "Préaux",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07192": {
+   "nom": "Rochepaule",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07194": {
+   "nom": "Rochessauve",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07195": {
+   "nom": "Rochette",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07197": {
+   "nom": "Roiffieux",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07204": {
+   "nom": "Saint-Agrève",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07205": {
+   "nom": "Saint-Alban-d'Ay",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07209": {
+   "nom": "Saint-Andéol-de-Fourchades",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07212": {
+   "nom": "Saint-André-en-Vivarais",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07214": {
+   "nom": "Saint-Apollinaire-de-Rias",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07215": {
+   "nom": "Saint-Barthélemy-le-Meil",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07216": {
+   "nom": "Saint-Barthélemy-Grozon",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07217": {
+   "nom": "Saint-Barthélemy-le-Plain",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "07218": {
+   "nom": "Saint-Basile",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07219": {
+   "nom": "Saint-Bauzile",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "07220": {
+   "nom": "Saint-Christol",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07221": {
+   "nom": "Saint-Cierge-la-Serre",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07222": {
+   "nom": "Saint-Cierge-sous-le-Cheylard",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07226": {
+   "nom": "Saint-Clément",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07233": {
+   "nom": "Saint-Étienne-de-Serre",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07236": {
+   "nom": "Saint-Félicien",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07237": {
+   "nom": "Saint-Fortunat-sur-Eyrieux",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "07239": {
+   "nom": "Saint-Genest-Lachamp",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07244": {
+   "nom": "Saint-Jean-Chambre",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07248": {
+   "nom": "Saint-Jean-Roure",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07249": {
+   "nom": "Saint-Jeure-d'Andaure",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07251": {
+   "nom": "Saint-Joseph-des-Bancs",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07253": {
+   "nom": "Saint-Julien-du-Gua",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07257": {
+   "nom": "Saint-Julien-le-Roux",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07258": {
+   "nom": "Saint-Julien-Vocance",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07261": {
+   "nom": "Saint-Laurent-du-Pape",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "07265": {
+   "nom": "Saint-Marcel-lès-Annonay",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07267": {
+   "nom": "Saint-Martial",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07269": {
+   "nom": "Saint-Martin-de-Valamas",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07274": {
+   "nom": "Saint-Maurice-en-Chalencon",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07276": {
+   "nom": "Saint-Michel-d'Aurance",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07278": {
+   "nom": "Saint-Michel-de-Chabrillanoux",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07283": {
+   "nom": "Saint-Pierre-la-Roche",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07285": {
+   "nom": "Saint-Pierre-sur-Doux",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07286": {
+   "nom": "Saint-Pierreville",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07288": {
+   "nom": "Saint-Priest",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07290": {
+   "nom": "Saint-Prix",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07293": {
+   "nom": "Saint-Romain-de-Lerps",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07295": {
+   "nom": "Saint-Sauveur-de-Montagut",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07297": {
+   "nom": "Saint-Sylvestre",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "07299": {
+   "nom": "Saint-Symphorien-de-Mahun",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07301": {
+   "nom": "Saint-Victor",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07303": {
+   "nom": "Saint-Vincent-de-Durfort",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07309": {
+   "nom": "Satillieu",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07310": {
+   "nom": "Savas",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07314": {
+   "nom": "Silhac",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07323": {
+   "nom": "Toulaud",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07333": {
+   "nom": "Vanosc",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07335": {
+   "nom": "Vaudevant",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07338": {
+   "nom": "Vernoux-en-Vivarais",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07340": {
+   "nom": "Veyras",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "07342": {
+   "nom": "Villevocance",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "07347": {
+   "nom": "Vocance",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26015": {
+   "nom": "Aubenasson",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26023": {
+   "nom": "Barbières",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26024": {
+   "nom": "Barcelonne",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26032": {
+   "nom": "Baume-Cornillane",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26035": {
+   "nom": "Beaufort-sur-Gervanne",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26039": {
+   "nom": "Beauregard-Baret",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26059": {
+   "nom": "Bouvante",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26066": {
+   "nom": "Chaffal",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26074": {
+   "nom": "Chapelle-en-Vercors",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26098": {
+   "nom": "Cobonne",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26100": {
+   "nom": "Combovin",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26117": {
+   "nom": "Échevis",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26128": {
+   "nom": "Eygluy-Escoulin",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26141": {
+   "nom": "Gigors-et-Lozeron",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26149": {
+   "nom": "Hostun",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26163": {
+   "nom": "Léoncel",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26175": {
+   "nom": "Marignac-en-Diois",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26183": {
+   "nom": "Mirabel-et-Blacons",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26195": {
+   "nom": "Montclar-sur-Gervanne",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26221": {
+   "nom": "Omblèze",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26223": {
+   "nom": "Oriol-en-Royans",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26224": {
+   "nom": "Ourches",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26232": {
+   "nom": "Peyrus",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26234": {
+   "nom": "Piégros-la-Clastre",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26240": {
+   "nom": "Plan-de-Baix",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26246": {
+   "nom": "Ponet-et-Saint-Auban",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26248": {
+   "nom": "Pontaix",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26270": {
+   "nom": "Rochechinard",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26273": {
+   "nom": "Rochefort-Samson",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26290": {
+   "nom": "Saint-Agnan-en-Vercors",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26291": {
+   "nom": "Saint-Andéol",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26299": {
+   "nom": "Sainte-Croix",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26302": {
+   "nom": "Sainte-Eulalie-en-Royans",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26307": {
+   "nom": "Saint-Jean-en-Royans",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26308": {
+   "nom": "Saint-Julien-en-Quint",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26309": {
+   "nom": "Saint-Julien-en-Vercors",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26311": {
+   "nom": "Saint-Laurent-en-Royans",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26315": {
+   "nom": "Saint-Martin-en-Vercors",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26316": {
+   "nom": "Saint-Martin-le-Colonel",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26320": {
+   "nom": "Saint-Nazaire-en-Royans",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26328": {
+   "nom": "Saint-Sauveur-en-Diois",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26346": {
+   "nom": "Suze",
+   "texte": "arrêté du 20 septembre 1983"
+  },
+  "26359": {
+   "nom": "Vachères-en-Quint",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26364": {
+   "nom": "Vassieux-en-Vercors",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "26382": {
+   "nom": "Saint-Vincent-la-Commanderie",
+   "texte": "arrêté du 20 septembre 1983"
+  },
   "38002": {
    "nom": "Adrets",
    "texte": "arrêté du 20 février 1974"
@@ -885,6 +1509,190 @@
   "38567": {
    "nom": "Chamrousse",
    "texte": "arrêté du 20 février 1974"
+  },
+  "42017": {
+   "nom": "Bessat",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42023": {
+   "nom": "Bourg-Argental",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42028": {
+   "nom": "Burdignes",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42051": {
+   "nom": "Chapelle-Villars",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "42064": {
+   "nom": "Chuyer",
+   "texte": "arrêté du 28 avril 1976"
+  },
+  "42067": {
+   "nom": "Colombier",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42085": {
+   "nom": "Doizieux",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42101": {
+   "nom": "Graix",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42115": {
+   "nom": "Jonzieux",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42139": {
+   "nom": "Marlhes",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42167": {
+   "nom": "Pavezin",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42168": {
+   "nom": "Pélussin",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42172": {
+   "nom": "Planfoy",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42191": {
+   "nom": "Roisey",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42201": {
+   "nom": "Saint-Appolinard",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42210": {
+   "nom": "Sainte-Croix-en-Jarez",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42224": {
+   "nom": "Saint-Genest-Malifaux",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42246": {
+   "nom": "Saint-Julien-Molin-Molette",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42280": {
+   "nom": "Saint-Régis-du-Coin",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42286": {
+   "nom": "Saint-Romain-les-Atheux",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42287": {
+   "nom": "Saint-Sauveur-en-Rue",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42306": {
+   "nom": "Tarentaise",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42308": {
+   "nom": "Terrasse-sur-Dorlay",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42310": {
+   "nom": "Thélis-la-Combe",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42322": {
+   "nom": "Valla-en-Gier",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42326": {
+   "nom": "Véranne",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "42329": {
+   "nom": "Versanne",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "43051": {
+   "nom": "Chambon-sur-Lignon",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "43069": {
+   "nom": "Chenereilles",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "43087": {
+   "nom": "Dunières",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "43092": {
+   "nom": "Fay-sur-Lignon",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "43129": {
+   "nom": "Mas-de-Tence",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "43130": {
+   "nom": "Mazet-Saint-Voy",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "43141": {
+   "nom": "Montfaucon-en-Velay",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "43142": {
+   "nom": "Montregard",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "43159": {
+   "nom": "Raucoules",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "43163": {
+   "nom": "Riotord",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "43172": {
+   "nom": "Saint-Bonnet-le-Froid",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "43199": {
+   "nom": "Saint-Jeures",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "43204": {
+   "nom": "Saint-Julien-Molhesabate",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "43213": {
+   "nom": "Saint-Pal-de-Mons",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "43223": {
+   "nom": "Saint-Romain-Lachalm",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "43227": {
+   "nom": "Saint-Victor-Malescours",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "43244": {
+   "nom": "Tence",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "43253": {
+   "nom": "Vastres",
+   "texte": "arrêté du 20 février 1974"
+  },
+  "69119": {
+   "nom": "Longes",
+   "texte": "arrêté du 25 juillet 1985"
   }
  }
 }

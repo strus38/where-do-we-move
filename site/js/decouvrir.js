@@ -50,7 +50,11 @@ export function ouvrirDecouverte(api) {
     const faitsCles = r.res.filter(x => x.v != null).slice(0, 5).map(x =>
       el("li", {class: "l-" + x.l}, el("span", {text: `${SYM[x.l]} ${x.c.label}`}), el("b", {text: formatValue(x.c, x.v)})));
     const voir = el("button", {type: "button", class: "lien", text: "Voir la fiche complète ›"});
-    voir.addEventListener("click", () => { dlg.close(); api.ouvrirFiche(d, true); });
+    // La fiche s'ouvre à la place du jeu ; son bouton « ← Découvrir » ramène à la même carte.
+    voir.addEventListener("click", () => {
+      dlg.close();
+      api.ouvrirFiche(d, true, {texte: "← Découvrir", action: reprendre});
+    });
     return el("article", {class: "carte-jeu", "data-c": d.c},
       photo,
       el("div", {class: "tampon t1", text: "❤️ COUP DE CŒUR"}), el("div", {class: "tampon t4", text: "❌ NON"}),
@@ -95,6 +99,13 @@ export function ouvrirDecouverte(api) {
       c.style.opacity = "0";
       setTimeout(montrer, 280);
     } else montrer();
+  };
+  // Retour depuis la fiche : si la commune y a reçu un badge, on passe à la suivante.
+  const reprendre = () => {
+    const d = pile[i], note = d && api.avis(d.c)?.note;
+    if (note) { faits.push({d, avant: null, note}); compte[note]++; i++; majScore(); }
+    montrer();
+    if (!dlg.open) dlg.showModal();
   };
   const sensDe = n => Object.keys(SENS).find(k => SENS[k] === n);
 

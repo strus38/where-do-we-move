@@ -7,9 +7,10 @@ export const VUES = {
   "Bretagne": [[-5.15, 47.25], [-1.0, 48.92]],
   "Vendée": [[-2.6, 46.25], [-0.5, 47.1]],
   "Isère": [[4.72, 44.68], [6.38, 45.9]],
+  "Drôme-Ardèche": [[4.2, 44.62], [5.48, 45.52]],
 };
 // Écran étroit en portrait : tout montrer rendrait les communes minuscules (la largeur Bretagne-Isère limite le zoom).
-// « Tout » y cadre l'ouest (Bretagne et Vendée) ; l'Isère reste à un appui.
+// « Tout » y cadre l'ouest (Bretagne et Vendée) ; l'Isère et Drôme-Ardèche restent à un appui.
 const OUEST = [[-5.15, 46.25], [-0.5, 48.92]];
 const ETROIT = () => matchMedia("(max-width: 760px) and (orientation: portrait)").matches;
 

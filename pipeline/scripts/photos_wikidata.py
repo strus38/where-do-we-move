@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get("ETUDE_DATA") or os.path.join(os.path.dirname(HERE), "data")
 OUT = os.path.join(DATA, "photos.json")
 UA = {"User-Agent": "etude-communes/1.0 (script de données publiques ; https://github.com/strus38/where-do-we-move)"}
-DEPS = ("22", "29", "35", "56", "85", "38", "44", "53", "50")
+DEPS = ("22", "29", "35", "56", "85", "38", "44", "53", "50", "26", "07", "42", "43", "69")
 SPARQL = """SELECT ?insee ?img WHERE {
   ?c wdt:P374 ?insee ; wdt:P18 ?img .
   FILTER(%s)

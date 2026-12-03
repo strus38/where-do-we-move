@@ -14,7 +14,7 @@ Sources :
 
 Usage : python3 -I pipeline/scripts/ind_territoire.py
 """
-import csv, io, json, os, struct, sys, zipfile
+import csv, glob, io, json, os, struct, sys, zipfile
 from collections import defaultdict
 from datetime import date
 
@@ -25,7 +25,10 @@ import xlsx  # noqa: E402
 DATA = os.environ.get("ETUDE_DATA") or os.path.join(os.path.dirname(HERE), "data")
 SRC = os.path.join(DATA, "sources")
 OUT = os.path.join(DATA, "territoire.json")
-ARCEP_ZIP, ARCEP_DBF = os.path.join(SRC, "arcep", "2026t2-commune.zip"), "communes_2026T2.dbf"
+# Fichier communal Arcep le plus récent (aaaatN-commune.zip, publié chaque trimestre)
+ARCEP_ZIP = max(glob.glob(os.path.join(SRC, "arcep", "*-commune.zip")) or [os.path.join(SRC, "arcep", "2026t2-commune.zip")])
+ARCEP_TRIM = os.path.basename(ARCEP_ZIP).split("-")[0].upper()          # ex. 2026T2
+ARCEP_DBF = f"communes_{ARCEP_TRIM}.dbf"
 CATNAT = os.path.join(SRC, "georisques", "catnat.csv")
 APL = os.path.join(SRC, "drees", "apl_mg.xlsx")
 GASPAR = os.path.join(SRC, "georisques", "gaspar.zip")
@@ -49,7 +52,7 @@ DDRM = {
     "nucleaire": {"22"},
 }
 NATURELS = ("crue", "ruissellement", "nappe", "submersion", "terrain", "tempete", "feu", "avalanche", "seisme")
-DEPS = ("22", "29", "35", "56", "85", "38")  # CatNat : codes hors COG signalés pour ces départements
+DEPS = ("22", "29", "35", "56", "85", "38", "44", "53", "50", "26", "07", "42", "43", "69")  # CatNat : codes hors COG signalés pour ces départements
 
 
 def dbf(data):
@@ -161,7 +164,7 @@ def main():
     manquants = {k: sum(1 for c in out if k not in out[c]) for k in ("fibre_pct", "apl_mg")}
     meta = {
         "sources": {
-            "fibre": "Arcep, déploiements haut et très haut débit fixe, fichier communal 2026 T2 (Licence Ouverte)",
+            "fibre": f"Arcep, déploiements haut et très haut débit fixe, fichier communal {ARCEP_TRIM[:4]} {ARCEP_TRIM[4:]} (Licence Ouverte)",
             "catnat": "Arrêtés de catastrophe naturelle par commune (TACCT, depuis GASPAR), data.gouv.fr (Licence Ouverte 2.0)",
             "risques": "Géorisques, base GASPAR (DDRM, PPRN, AZI), files.georisques.fr/GASPAR/gaspar.zip (Licence Ouverte 2.0)",
             "apl": f"Drees, APL aux médecins généralistes, feuille « {derniere} » (Licence Ouverte 2.0)",

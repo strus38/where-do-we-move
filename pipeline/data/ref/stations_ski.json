@@ -6,9 +6,9 @@
   ],
   "regles": "domaines en exploitation avec pistes alpines ; points d'accès = gares aval (max 3, écart >= 2 km)",
   "emprise": [
-   44.45,
-   4.9,
-   45.85,
+   44.1,
+   3.6,
+   45.9,
    6.55
   ],
   "genere": "2026-12-03"
@@ -156,6 +156,41 @@
     "Saint François Longchamp",
     "Valmorel"
    ]
+  },
+  {
+   "id": "9cb83fdd2a49011eec76e3d1bbc2af8f582888a9",
+   "nom": "La Clusaz",
+   "lat": 45.88747,
+   "lon": 6.435356,
+   "remontees": 51,
+   "teleskis": 30,
+   "km_pistes": 96.0,
+   "alt_min": 1030.0,
+   "alt_max": 2476.0,
+   "communes": "La Clusaz;Les Villards-sur-Thônes;Manigod;Thônes",
+   "sources": [
+    "https://www.openstreetmap.org/relation/5994241",
+    "https://www.skimap.org/SkiAreas/view/806"
+   ],
+   "openskimap": "https://openskimap.org/?obj=9cb83fdd2a49011eec76e3d1bbc2af8f582888a9",
+   "acces": [
+    [
+     45.90321,
+     6.42225,
+     1033
+    ],
+    [
+     45.88341,
+     6.43347,
+     1214
+    ],
+    [
+     45.91005,
+     6.46693,
+     1275
+    ]
+   ],
+   "doublons": []
   },
   {
    "id": "0476a1aa89a08fae0039137271c0f9dd37b5d96f",
@@ -593,6 +628,36 @@
    "doublons": []
   },
   {
+   "id": "22c54e1e92de27ad2b47090f9b33564d0cbe8edc",
+   "nom": "Chabanon",
+   "lat": 44.341899,
+   "lon": 6.291444,
+   "remontees": 12,
+   "teleskis": 11,
+   "km_pistes": 26.0,
+   "alt_min": 1534.0,
+   "alt_max": 2028.0,
+   "communes": "Auzet;Selonnet;Seyne",
+   "sources": [
+    "https://www.openstreetmap.org/relation/3923526",
+    "https://www.skimap.org/SkiAreas/view/661"
+   ],
+   "openskimap": "https://openskimap.org/?obj=22c54e1e92de27ad2b47090f9b33564d0cbe8edc",
+   "acces": [
+    [
+     44.35003,
+     6.30722,
+     1534
+    ],
+    [
+     44.33686,
+     6.27762,
+     1871
+    ]
+   ],
+   "doublons": []
+  },
+  {
    "id": "abd8fc58a269e575731226a78d77a13b2e38a673",
    "nom": "Puy-Saint-Vincent",
    "lat": 44.812616,
@@ -894,6 +959,116 @@
    "doublons": []
   },
   {
+   "id": "3939037c0a139e51388b6e7c1c3e8e986ced4829",
+   "nom": "Montclar",
+   "lat": 44.404551,
+   "lon": 6.372628,
+   "remontees": 8,
+   "teleskis": 5,
+   "km_pistes": 24.0,
+   "alt_min": 1334.0,
+   "alt_max": 2465.0,
+   "communes": "Le Lauzet-Ubaye;Montclar;Seyne",
+   "sources": [
+    "https://www.openstreetmap.org/way/547665070",
+    "https://www.skimap.org/SkiAreas/view/665"
+   ],
+   "openskimap": "https://openskimap.org/?obj=3939037c0a139e51388b6e7c1c3e8e986ced4829",
+   "acces": [
+    [
+     44.41091,
+     6.3513,
+     1334
+    ],
+    [
+     44.39655,
+     6.37691,
+     1908
+    ],
+    [
+     44.39991,
+     6.40953,
+     1952
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "7c9b92923d15730930f62c097152088ae43aae3f",
+   "nom": "Mont Serein",
+   "lat": 44.18012,
+   "lon": 5.268554,
+   "remontees": 8,
+   "teleskis": 8,
+   "km_pistes": 11.0,
+   "alt_min": 1388.0,
+   "alt_max": 1809.0,
+   "communes": "Beaumont-Du-Ventoux;Bedoin",
+   "sources": [
+    "https://www.openstreetmap.org/relation/15099521",
+    "https://www.skimap.org/SkiAreas/view/842"
+   ],
+   "openskimap": "https://openskimap.org/?obj=7c9b92923d15730930f62c097152088ae43aae3f",
+   "acces": [
+    [
+     44.18319,
+     5.26277,
+     1388
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "bd7f1ebab45b10ba500d95d32aa8f7772c853e68",
+   "nom": "Chalmazel",
+   "lat": 45.668373,
+   "lon": 3.813872,
+   "remontees": 8,
+   "teleskis": 7,
+   "km_pistes": 9.0,
+   "alt_min": 1108.0,
+   "alt_max": 1592.0,
+   "communes": "Chalmazel;Sauvain",
+   "sources": [
+    "https://www.openstreetmap.org/way/555941955",
+    "https://www.skimap.org/SkiAreas/view/946"
+   ],
+   "openskimap": "https://openskimap.org/?obj=bd7f1ebab45b10ba500d95d32aa8f7772c853e68",
+   "acces": [
+    [
+     45.67687,
+     3.8269,
+     1108
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "078f95792d4f0e779a69b9e66aa811ab8c6df3f7",
+   "nom": "Les Estables",
+   "lat": 44.917821,
+   "lon": 4.1689,
+   "remontees": 7,
+   "teleskis": 7,
+   "km_pistes": 6.0,
+   "alt_min": 1354.0,
+   "alt_max": 1681.0,
+   "communes": "Chaudeyrolles;Les Estables;Saint-Front",
+   "sources": [
+    "https://www.openstreetmap.org/way/447908211",
+    "https://www.skimap.org/SkiAreas/view/961"
+   ],
+   "openskimap": "https://openskimap.org/?obj=078f95792d4f0e779a69b9e66aa811ab8c6df3f7",
+   "acces": [
+    [
+     44.90454,
+     4.15678,
+     1354
+    ]
+   ],
+   "doublons": []
+  },
+  {
    "id": "78779b860e6b70a1d8e64ddb7cb458cedd26d005",
    "nom": "Albiez-Montrond",
    "lat": 45.210568,
@@ -939,6 +1114,31 @@
      44.64256,
      6.07099,
      1317
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "bb3a3cf3968039140e4dbd99221030c44f9dc840",
+   "nom": "La Croix de Bauzon",
+   "lat": 44.622192,
+   "lon": 4.083349,
+   "remontees": 7,
+   "teleskis": 7,
+   "km_pistes": 2.0,
+   "alt_min": 1259.0,
+   "alt_max": 1486.0,
+   "communes": "Borne;La Souche",
+   "sources": [
+    "https://www.openstreetmap.org/way/555925509",
+    "https://www.skimap.org/SkiAreas/view/4512"
+   ],
+   "openskimap": "https://openskimap.org/?obj=bb3a3cf3968039140e4dbd99221030c44f9dc840",
+   "acces": [
+    [
+     44.62992,
+     4.09477,
+     1259
     ]
    ],
    "doublons": []
@@ -1043,6 +1243,31 @@
    "doublons": []
   },
   {
+   "id": "11ea7f43856f871bab7850bdb4e337d8eebca8cc",
+   "nom": "Prabouré",
+   "lat": 45.565895,
+   "lon": 3.866619,
+   "remontees": 5,
+   "teleskis": 5,
+   "km_pistes": 5.0,
+   "alt_min": 1249.0,
+   "alt_max": 1385.0,
+   "communes": "Grandrif;Saint-Anthème;Valcivières",
+   "sources": [
+    "https://www.openstreetmap.org/way/758153616",
+    "https://www.skimap.org/SkiAreas/view/970"
+   ],
+   "openskimap": "https://openskimap.org/?obj=11ea7f43856f871bab7850bdb4e337d8eebca8cc",
+   "acces": [
+    [
+     45.56752,
+     3.86914,
+     1249
+    ]
+   ],
+   "doublons": []
+  },
+  {
    "id": "52afce3ac6eec3a28587bbea9ef4713dddd72d7b",
    "nom": "Sappey-en-Chartreuse",
    "lat": 45.252481,
@@ -1063,6 +1288,31 @@
      45.25585,
      5.77528,
      969
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "70254f2abbb3633291ca35f6c39432ea0e419031",
+   "nom": "Station de ski Bleymard Mont Lozère",
+   "lat": 44.446431,
+   "lon": 3.747108,
+   "remontees": 5,
+   "teleskis": 5,
+   "km_pistes": 8.0,
+   "alt_min": 1361.0,
+   "alt_max": 1570.0,
+   "communes": "Chasseradès;Cubières",
+   "sources": [
+    "https://www.openstreetmap.org/way/555922896",
+    "https://www.skimap.org/SkiAreas/view/965"
+   ],
+   "openskimap": "https://openskimap.org/?obj=70254f2abbb3633291ca35f6c39432ea0e419031",
+   "acces": [
+    [
+     44.44596,
+     3.75406,
+     1361
     ]
    ],
    "doublons": []
@@ -1237,6 +1487,31 @@
      45.01716,
      5.97092,
      1332
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "f0007f1cc496b6a648911d0ba6427b8927e4a9e2",
+   "nom": "Le Grand Puy",
+   "lat": 44.31944,
+   "lon": 6.383639,
+   "remontees": 4,
+   "teleskis": 4,
+   "km_pistes": 0,
+   "alt_min": 1349.0,
+   "alt_max": 1602.0,
+   "communes": "Seyne",
+   "sources": [
+    "https://www.openstreetmap.org/relation/3923609",
+    "https://www.skimap.org/SkiAreas/view/663"
+   ],
+   "openskimap": "https://openskimap.org/?obj=f0007f1cc496b6a648911d0ba6427b8927e4a9e2",
+   "acces": [
+    [
+     44.32702,
+     6.38971,
+     1281
     ]
    ],
    "doublons": []
@@ -1444,6 +1719,30 @@
      45.80552,
      6.25033,
      1104
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "04db37009b53d69a2689bffa23bf2f8d7bfd925a",
+   "nom": "Montagne de Lure",
+   "lat": 44.113908,
+   "lon": 5.780612,
+   "remontees": 1,
+   "teleskis": 1,
+   "km_pistes": 0,
+   "alt_min": 1591.0,
+   "alt_max": 1645.0,
+   "communes": "Saint-Étienne-les-Orgues",
+   "sources": [
+    "https://www.skimap.org/SkiAreas/view/5678"
+   ],
+   "openskimap": "https://openskimap.org/?obj=04db37009b53d69a2689bffa23bf2f8d7bfd925a",
+   "acces": [
+    [
+     44.11427,
+     5.7804,
+     1591
     ]
    ],
    "doublons": []

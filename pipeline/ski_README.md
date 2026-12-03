@@ -1,4 +1,7 @@
-# ski.json : communes de montagne et accès aux stations de ski (Isère)
+# ski.json : communes de montagne et accès aux stations de ski (Isère et autour de Tain-Tournon)
+
+Depuis décembre 2026 : aussi les communes de 26, 07, 42, 43, 69 du périmètre Tain-Tournon (stations du Vercors drômois,
+de l'Ardèche, de la Haute-Loire et de la Loire ; emprise des stations élargie à 44,1-45,9 N, 3,6-6,55 E).
 
 ## Fichiers
 

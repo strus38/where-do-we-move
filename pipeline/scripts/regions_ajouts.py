@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Ajoute à base/regions.json les communes ajoutées autour de Rennes (ref/perimetre.json).
+"""Ajoute à base/regions.json les communes ajoutées autour de Rennes et de Tain-Tournon (ref/perimetre.json).
 
-Même méthode que build_regions_communes.py (régression sur l'altitude + résidus interpolés, stations
-Météo-France de base/stations.json de la région « ouest », qui inclut déjà 44, 53 et 50), sans recalculer
-les communes existantes. Contours : base/geo/com_XX.geojson (ref_perimetre.py), simplifiés à ~100 m.
+Même méthode que build_regions_communes.py (régression sur l'altitude + résidus interpolés), sans recalculer
+les communes existantes, avec les stations Météo-France de base/stations.json :
+  - autour de Rennes : région « ouest » (stations 22, 29, 35, 56, 85, 50, 53, 44, 49, 79, 17) ;
+  - autour de Tain-Tournon : région « isere » (stations 38, 73, 26, 01, 69, 42, 05). Pas de station de
+    l'Ardèche ni de la Haute-Loire dans ces données : pour ces communes, les valeurs sont interpolées depuis
+    la Drôme, la Loire et l'Isère, avec la correction d'altitude. Contours : base/geo/com_XX.geojson (ref_perimetre.py), simplifiés à ~100 m.
 Relançable : une commune déjà présente est remplacée.
 
 Usage : python3 -I pipeline/scripts/regions_ajouts.py
@@ -58,9 +61,6 @@ def main():
     reg_p = os.path.join(BASE, "regions.json")
     regions = json.load(open(reg_p, encoding="utf-8"))
 
-    R = REGIONS["ouest"]
-    pool = [s for s in stations if s["dep"] in R["pool"]]
-    models = {v: Model(pool, v) for v in VARS}
     pop = {}
     contours = {}
     for d in sorted({x["dep"] for x in ajouts.values()}):
@@ -69,8 +69,20 @@ def main():
         for ft in json.load(open(os.path.join(BASE, "geo", f"com_{d}.geojson"), encoding="utf-8"))["features"]:
             contours[ft["properties"]["code"]] = ft["geometry"]
 
-    feats = [f for f in regions["regions"]["ouest"]["communes"]["features"] if f["properties"]["c"] not in ajouts]
-    for code, x in sorted(ajouts.items()):
+    for rk in ("ouest", "isere"):
+        R = REGIONS[rk]
+        pool = [s for s in stations if s["dep"] in R["pool"]]
+        models = {v: Model(pool, v) for v in VARS}
+        mes = {c: x for c, x in ajouts.items() if (x.get("centre") or "Rennes").startswith("Rennes") == (rk == "ouest")}
+        feats = ajouter(regions, rk, mes, ajouts, alti, pool, models, contours, pop)
+        print(f"regions.json {rk} :", len(feats), "communes (dont", len(mes), "ajoutées)")
+    with open(reg_p, "w", encoding="utf-8") as f:
+        json.dump(regions, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def ajouter(regions, rk, mes, ajouts, alti, pool, models, contours, pop):
+    feats = [f for f in regions["regions"][rk]["communes"]["features"] if f["properties"]["c"] not in ajouts]
+    for code, x in sorted(mes.items()):
         a = alti[code]
         monthly = {v: [round(val, 1) for val in M.predict(a["lat"], a["lon"], a["alt"])] for v, M in models.items()}
         near = sorted(((km(a["lat"], a["lon"], s["lat"], s["lon"]), s) for s in pool
@@ -80,12 +92,8 @@ def main():
                       "properties": {"c": code, "n": x["nom"], "d": x["dep"], "pop": pop.get(code), "alt": a["alt"],
                                      "m": monthly, "near": [[s["name"], round(dk, 1), s["alt"]] for dk, s in near[:3]],
                                      "nsun": [nsun[1], round(nsun[0])]}})
-    regions["regions"]["ouest"]["communes"]["features"] = feats
-    with open(reg_p, "w", encoding="utf-8") as f:
-        json.dump(regions, f, ensure_ascii=False, separators=(",", ":"))
-    print("regions.json ouest :", len(feats), "communes (dont", len(ajouts), "ajoutées)")
-    c = feats[-1]["properties"]
-    print(" ", c["c"], c["n"], "tx juillet", c["m"]["tx"][6], "points contour", sum(len(r) for r in feats[-1]["geometry"]["coordinates"][0]))
+    regions["regions"][rk]["communes"]["features"] = feats
+    return feats
 
 
 if __name__ == "__main__":

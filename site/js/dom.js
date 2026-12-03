@@ -16,7 +16,8 @@ export const REDUIT = matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const MOBILE = () => matchMedia("(max-width: 760px)").matches;
 export const BADGES = {1: ["❤️", "Coup de cœur"], 2: ["🔍", "À creuser"], 3: ["😐", "Bof"], 4: ["❌", "Non"]};
 export const DEPN = {"22": "Côtes-d'Armor", "29": "Finistère", "35": "Ille-et-Vilaine", "56": "Morbihan", "85": "Vendée", "38": "Isère",
-  "44": "Loire-Atlantique", "53": "Mayenne", "50": "Manche"};
+  "44": "Loire-Atlantique", "53": "Mayenne", "50": "Manche",
+  "26": "Drôme", "07": "Ardèche", "42": "Loire", "43": "Haute-Loire", "69": "Rhône"};
 export const STATUT = {eligible: "éligible", limite: "à vérifier", exclue: "exclue"};
 
 // Fichiers chargés à la demande, gardés en mémoire.

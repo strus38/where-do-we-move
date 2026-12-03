@@ -410,7 +410,12 @@ function paddingCarte() {
 }
 
 // ---------- Fiche commune ----------
-function ouvrirFiche(d, voler) {
+// retour : {texte, action} pour revenir ailleurs qu'au classement (ex. au jeu Découvrir).
+let retourFiche = null;
+function ouvrirFiche(d, voler, retour = null) {
+  retourFiche = retour;
+  $("#retour").textContent = retour ? retour.texte : "← Classement";
+  $("#retour").setAttribute("aria-label", retour ? retour.texte.replace(/^←\s*/, "Retour à ") : "Retour au classement");
   ficheCode = d.c;
   $("#panneau-classement").classList.add("ferme");
   if (MOBILE()) $("#panneau-regles").classList.add("ferme");
@@ -799,7 +804,11 @@ async function demarrer() {
     });
   }
   for (const b of document.querySelectorAll("[data-fermer]")) b.addEventListener("click", () => ouvrirPanneau(b.dataset.fermer, false));
-  $("#retour").addEventListener("click", () => fermerFiche(true));
+  $("#retour").addEventListener("click", () => {
+    const r = retourFiche;
+    retourFiche = null;
+    if (r) { fermerFiche(false); r.action(); } else fermerFiche(true);
+  });
   $("#fermer-fiche").addEventListener("click", () => { fermerFiche(false); document.body.classList.remove("droite-ouverte"); });
   $("#ouvrir-collection").addEventListener("click", () => { dessinerCollection(); $("#collection").showModal(); });
   $("#ouvrir-aide").addEventListener("click", () => $("#aide").showModal());
@@ -834,8 +843,9 @@ async function demarrer() {
   recalculer();
   etatCourant = photographier();
   if (depuisLien) toast("🔗 Règles partagées chargées", "Vos propres règles restent enregistrées.");
-  // Première visite (aucune règle enregistrée, pas de lien) : l'assistant se présente.
-  if (!duelDepuisLien(api) && !depuisLien && localStorage.getItem(CLE_CRITERES) == null && !lireJSON(CLE_VU, false)) {
+  // Première visite dans ce navigateur (hors lien de règles ou de duel) : l'assistant s'ouvre directement, une seule
+  // fois. Les règles déjà enregistrées ne sont remplacées que si l'on va au bout de l'assistant.
+  if (!duelDepuisLien(api) && !depuisLien && !lireJSON(CLE_VU, false)) {
     ecrireJSON(CLE_VU, true);
     ouvrirAssistant(api, {premiere: true});
   }

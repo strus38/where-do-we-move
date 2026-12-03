@@ -1,8 +1,10 @@
 # Où chercher une maison ? Communes et critères personnalisables
 
-Application web statique qui classe **1 999 communes** (Bretagne : 22, 29, 35, 56, plus les 32 communes de Loire-Atlantique, Mayenne et Manche à 50 km ou moins de Rennes ; Vendée : 85 ; Isère : 38)
+Application web statique qui classe **2 390 communes** (Bretagne : 22, 29, 35, 56, plus les 32 communes de Loire-Atlantique, Mayenne et Manche à 50 km ou moins de Rennes ; Vendée : 85 ; Isère : 38 ;
+Drôme-Ardèche : les 391 communes de Drôme, Ardèche, Loire, Haute-Loire et Rhône à 50 km ou moins de Tain-l'Hermitage / Tournon-sur-Rhône)
 selon des critères que chacun peut ajouter, supprimer et régler : prix des maisons, accès à Paris,
-services (commerces, médecins, hôpitaux, écoles…), fibre, risques naturels, taxe foncière, délinquance enregistrée,
+services (commerces, médecins, hôpitaux, écoles…), fibre, risques naturels, distance aux centrales nucléaires et aux centres de données,
+taxe foncière, délinquance enregistrée,
 climat, ski et soleil d'été en montagne, distance à un lieu choisi sur la carte.
 Toutes les données viennent de sources publiques citées ci-dessous.
 
@@ -49,6 +51,8 @@ les fiches restent utilisables ; seule la carte manque.
 1. Pousser le dépôt sur GitHub (branche `main`).
 2. *Settings → Pages → Build and deployment → Source* : **GitHub Actions**.
 3. Chaque push sur `main` lance les tests puis publie `site/`.
+4. Le lundi et le jeudi, `.github/workflows/actualiser.yml` rafraîchit les données (voir plus bas), versionne ce qui a
+   changé et republie le site. On peut aussi le lancer à la main : *Actions → Actualisation des données → Run workflow*.
 
 ## Critères
 
@@ -69,8 +73,16 @@ sont celles de la zone loi Montagne avec une mairie à 600 m ou plus (les vallé
 
 ## Régénérer les données
 
-Les fichiers sources (plusieurs centaines de Mo) ne sont pas versionnés : les télécharger dans
-`pipeline/data/sources/` aux adresses données dans chaque `pipeline/*_README.md`. Puis, dans l'ordre :
+**Automatiquement, deux fois par semaine** : `python3 -I pipeline/scripts/actualiser.py` télécharge toutes les
+sources qui évoluent (DVF, Arcep, CatNat, GASPAR, SSMSI, Drees, IPS, REI, BPE, horaires SNCF, DGAC, OurAirports,
+OpenSkiMap, OpenStreetMap, Wikidata), relance les étapes concernées et exporte le site. Une source indisponible
+ne bloque pas les autres : l'étape qui en dépend garde son résultat précédent, et le bilan le signale. Les temps
+de route (OSRM) ne sont recalculés que si les gares, aéroports ou stations ont changé. Restent fixes : normales
+climatiques 1991-2020, relief IGN, périmètre, zone loi Montagne (COG 2022) ; les millésimes REI, SSMSI et BPE
+sont à avancer à la main une fois par an.
+
+**À la main** : les fichiers sources (plusieurs centaines de Mo) ne sont pas versionnés : les télécharger dans
+`pipeline/data/sources/` aux adresses données dans chaque `pipeline/*_README.md` (ou dans `actualiser.py`). Puis, dans l'ordre :
 
 ```sh
 # 1. Références
@@ -78,7 +90,7 @@ python3 -I pipeline/scripts/ref_gares.py       # gares avec trains directs pour 
 python3 -I pipeline/scripts/ref_aeroports.py   # aéroports à vols réguliers (DGAC)
 python3 -I pipeline/scripts/ref_ski.py         # domaines skiables (OpenSkiMap / OSM)
 python3 -I pipeline/scripts/ref_montagne.py    # zone loi Montagne (DGALN)
-python3 -I pipeline/scripts/ref_perimetre.py   # communes à 50 km de Rennes hors Bretagne, contours, codes postaux
+python3 -I pipeline/scripts/ref_perimetre.py   # communes à 50 km de Rennes et de Tain-Tournon, contours, codes postaux
 python3 -I pipeline/scripts/regions_ajouts.py  # climat mensuel des communes ajoutées (même modèle)
 python3 -I pipeline/scripts/dvf_telecharger.py # DVF 2022-2025, découpé par département
 # 2. Temps de route (serveur public OSRM, réponses en cache)
@@ -88,6 +100,7 @@ python3 -I pipeline/scripts/ski_access.py
 python3 -I pipeline/scripts/ind_services.py    # Insee BPE
 python3 -I pipeline/scripts/ind_territoire.py  # Arcep, CatNat, GASPAR (risques), Drees
 python3 -I pipeline/scripts/ind_vie_locale.py  # taxe foncière (REI), délinquance (SSMSI), IPS des écoles
+python3 -I pipeline/scripts/ind_proximites.py --telecharger # centrale nucléaire, centre de données (OSM)
 python3 -I pipeline/scripts/photos_wikidata.py # une photo par commune (Wikidata, Wikimedia Commons)
 # 4. Export pour le site
 python3 -I pipeline/scripts/export_site.py     # pipeline/data/*.json -> site/data/ (communes, contours, photos, ventes)
@@ -114,7 +127,7 @@ Licence Ouverte Etalab 2.0 :
 - Insee, Base permanente des équipements 2025 — services ;
 - Arcep, déploiements fibre par commune (2026 T2) — fibre ;
 - Arrêtés de catastrophe naturelle par commune et base GASPAR de Géorisques (DDRM, PPRN, AZI) — risques ;
-- API Découpage administratif (geo.api.gouv.fr) et altimétrie IGN — communes ajoutées autour de Rennes, codes postaux ;
+- API Découpage administratif (geo.api.gouv.fr) et altimétrie IGN — communes ajoutées autour de Rennes et de Tain-Tournon, codes postaux ;
 - Drees, Accessibilité potentielle localisée aux médecins généralistes (2024) — santé ;
 - DGFiP, fichier REI 2025 — taux de taxe foncière ;
 - Ministère de l'Intérieur (SSMSI), délinquance enregistrée par commune 2016-2025 — cambriolages, violences ;
@@ -125,7 +138,8 @@ CC0 : Wikidata — choix de la photo de chaque commune. Photos : Wikimedia Commo
 
 ODbL :
 - SNCF Voyageurs, horaires SNCF (GTFS) — gares et temps de train vers Paris ;
-- © contributeurs OpenStreetMap, OpenSkiMap — stations de ski ; temps de route calculés avec OSRM.
+- © contributeurs OpenStreetMap, OpenSkiMap — stations de ski ; temps de route calculés avec OSRM ;
+- © contributeurs OpenStreetMap — centrales nucléaires et centres de données (la carte OSM des centres de données n'est pas complète).
 
 Domaine public : OurAirports — coordonnées des aéroports.
 

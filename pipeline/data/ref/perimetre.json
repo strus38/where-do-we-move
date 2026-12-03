@@ -1,6 +1,6 @@
 {
  "meta": {
-  "regle": "départements 22, 29, 35, 56, 85, 38 en entier ; communes de 44, 53, 50 dont la mairie est à 50 km ou moins (à vol d'oiseau) de la mairie de Rennes",
+  "regle": "départements 22, 29, 35, 56, 85, 38 en entier ; plus les communes dont la mairie est à 50 km ou moins (à vol d'oiseau) d'un centre : Rennes (44, 53, 50) ; Tain-l'Hermitage / Tournon-sur-Rhône (26, 07, 42, 43, 69)",
   "sources": [
    "API Découpage administratif, geo.api.gouv.fr (Licence Ouverte 2.0)",
    "IGN Géoplateforme, altimétrie RGE ALTI (Licence Ouverte 2.0)"
@@ -16,165 +16,2543 @@
   "38"
  ],
  "ajouts": {
+  "07001": {
+   "nom": "Accons",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 40.8
+  },
+  "07004": {
+   "nom": "Ajoux",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 44.0
+  },
+  "07006": {
+   "nom": "Albon-d'Ardèche",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 42.4
+  },
+  "07007": {
+   "nom": "Alboussière",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 16.3
+  },
+  "07008": {
+   "nom": "Alissas",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 42.5
+  },
+  "07009": {
+   "nom": "Andance",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 19.4
+  },
+  "07010": {
+   "nom": "Annonay",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 23.2
+  },
+  "07012": {
+   "nom": "Arcens",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 44.3
+  },
+  "07013": {
+   "nom": "Ardoix",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 15.3
+  },
+  "07014": {
+   "nom": "Arlebosc",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 14.9
+  },
+  "07015": {
+   "nom": "Arras-sur-Rhône",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 8.7
+  },
+  "07022": {
+   "nom": "Baix",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 39.8
+  },
+  "07027": {
+   "nom": "Beauchastel",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 27.1
+  },
+  "07030": {
+   "nom": "Beauvène",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 33.4
+  },
+  "07035": {
+   "nom": "Boffres",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 19.7
+  },
+  "07036": {
+   "nom": "Bogy",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 24.6
+  },
+  "07039": {
+   "nom": "Bozas",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 14.7
+  },
+  "07040": {
+   "nom": "Boucieu-le-Roi",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 12.6
+  },
+  "07041": {
+   "nom": "Boulieu-lès-Annonay",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 26.1
+  },
+  "07044": {
+   "nom": "Brossainc",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 31.6
+  },
+  "07048": {
+   "nom": "Chalencon",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 29.5
+  },
+  "07049": {
+   "nom": "Le Chambon",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 49.3
+  },
+  "07051": {
+   "nom": "Champagne",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 22.8
+  },
+  "07052": {
+   "nom": "Champis",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 14.7
+  },
+  "07054": {
+   "nom": "Chanéac",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 43.4
+  },
+  "07055": {
+   "nom": "Charmes-sur-Rhône",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 22.9
+  },
+  "07056": {
+   "nom": "Charnas",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 30.5
+  },
+  "07059": {
+   "nom": "Châteaubourg",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 8.0
+  },
+  "07060": {
+   "nom": "Châteauneuf-de-Vernoux",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 22.4
+  },
+  "07063": {
+   "nom": "Cheminas",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 9.1
+  },
+  "07064": {
+   "nom": "Le Cheylard",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 37.2
+  },
+  "07066": {
+   "nom": "Chomérac",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 42.4
+  },
+  "07067": {
+   "nom": "Colombier-le-Cardinal",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 23.4
+  },
+  "07068": {
+   "nom": "Colombier-le-Jeune",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 12.4
+  },
+  "07069": {
+   "nom": "Colombier-le-Vieux",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 11.2
+  },
+  "07070": {
+   "nom": "Cornas",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 11.7
+  },
+  "07072": {
+   "nom": "Coux",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 41.0
+  },
+  "07073": {
+   "nom": "Le Crestet",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 15.8
+  },
+  "07074": {
+   "nom": "Creysseilles",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 42.1
+  },
+  "07076": {
+   "nom": "Cruas",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 46.1
+  },
+  "07078": {
+   "nom": "Davézieux",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 23.3
+  },
+  "07079": {
+   "nom": "Désaignes",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 26.5
+  },
+  "07080": {
+   "nom": "Devesset",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 35.2
+  },
+  "07082": {
+   "nom": "Dornas",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 45.0
+  },
+  "07083": {
+   "nom": "Dunière-sur-Eyrieux",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 30.7
+  },
+  "07084": {
+   "nom": "Eclassan",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 11.7
+  },
+  "07085": {
+   "nom": "Empurany",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 18.6
+  },
+  "07086": {
+   "nom": "Étables",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 9.5
+  },
+  "07089": {
+   "nom": "Félines",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 29.0
+  },
+  "07090": {
+   "nom": "Flaviac",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 37.9
+  },
+  "07092": {
+   "nom": "Freyssenet",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 48.8
+  },
+  "07094": {
+   "nom": "Gilhac-et-Bruzac",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 24.7
+  },
+  "07095": {
+   "nom": "Gilhoc-sur-Ormèze",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 14.7
+  },
+  "07096": {
+   "nom": "Gluiras",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 34.9
+  },
+  "07097": {
+   "nom": "Glun",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 5.7
+  },
+  "07098": {
+   "nom": "Gourdon",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 48.4
+  },
+  "07102": {
+   "nom": "Guilherand-Granges",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 15.3
+  },
+  "07103": {
+   "nom": "Saint-Julien-d'Intres",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 38.5
+  },
+  "07104": {
+   "nom": "Issamoulenc",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 42.6
+  },
+  "07108": {
+   "nom": "Jaunac",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 38.1
+  },
+  "07114": {
+   "nom": "Labatie-d'Andaure",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 27.4
+  },
+  "07123": {
+   "nom": "Lachapelle-sous-Chanéac",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 42.0
+  },
+  "07124": {
+   "nom": "Lafarre",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 25.7
+  },
+  "07128": {
+   "nom": "Lalouvesc",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 24.4
+  },
+  "07129": {
+   "nom": "Lamastre",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 22.3
+  },
+  "07140": {
+   "nom": "Lemps",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 7.2
+  },
+  "07143": {
+   "nom": "Limony",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 32.2
+  },
+  "07146": {
+   "nom": "Lyas",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 41.0
+  },
+  "07149": {
+   "nom": "Marcols-les-Eaux",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 44.4
+  },
+  "07150": {
+   "nom": "Mariac",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 42.3
+  },
+  "07151": {
+   "nom": "Mars",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 40.5
+  },
+  "07152": {
+   "nom": "Mauves",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 3.4
+  },
+  "07158": {
+   "nom": "Mézilhac",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 47.9
+  },
+  "07160": {
+   "nom": "Monestier",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 27.9
+  },
+  "07165": {
+   "nom": "Belsentes",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 31.4
+  },
+  "07166": {
+   "nom": "Nozières",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 23.5
+  },
+  "07167": {
+   "nom": "Les Ollières-sur-Eyrieux",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 34.2
+  },
+  "07169": {
+   "nom": "Ozon",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 11.1
+  },
+  "07170": {
+   "nom": "Pailharès",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 21.3
+  },
+  "07172": {
+   "nom": "Peaugres",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 25.7
+  },
+  "07174": {
+   "nom": "Peyraud",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 26.4
+  },
+  "07177": {
+   "nom": "Plats",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 7.7
+  },
+  "07179": {
+   "nom": "Pourchères",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 44.1
+  },
+  "07181": {
+   "nom": "Le Pouzin",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 35.4
+  },
+  "07184": {
+   "nom": "Pranles",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 38.9
+  },
+  "07185": {
+   "nom": "Préaux",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 15.9
+  },
+  "07186": {
+   "nom": "Privas",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 41.5
+  },
+  "07188": {
+   "nom": "Quintenas",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 17.8
+  },
+  "07192": {
+   "nom": "Rochepaule",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 29.9
+  },
+  "07194": {
+   "nom": "Rochessauve",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 46.4
+  },
+  "07195": {
+   "nom": "La Rochette",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 50.0
+  },
+  "07197": {
+   "nom": "Roiffieux",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 22.6
+  },
+  "07198": {
+   "nom": "Rompon",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 35.2
+  },
+  "07204": {
+   "nom": "Saint-Agrève",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 35.2
+  },
+  "07205": {
+   "nom": "Saint-Alban-d'Ay",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 20.5
+  },
+  "07209": {
+   "nom": "Saint-Andéol-de-Fourchades",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 49.1
+  },
+  "07212": {
+   "nom": "Saint-André-en-Vivarais",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 33.8
+  },
+  "07214": {
+   "nom": "Saint-Apollinaire-de-Rias",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 25.3
+  },
+  "07215": {
+   "nom": "Saint-Barthélemy-le-Meil",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 33.5
+  },
+  "07216": {
+   "nom": "Saint-Barthélemy-Grozon",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 19.9
+  },
+  "07217": {
+   "nom": "Saint-Barthélemy-le-Plain",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 7.3
+  },
+  "07218": {
+   "nom": "Saint-Basile",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 24.3
+  },
+  "07219": {
+   "nom": "Saint-Bauzile",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 45.5
+  },
+  "07220": {
+   "nom": "Saint-Christol",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 38.2
+  },
+  "07221": {
+   "nom": "Saint-Cierge-la-Serre",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 32.9
+  },
+  "07222": {
+   "nom": "Saint-Cierge-sous-le-Cheylard",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 34.5
+  },
+  "07225": {
+   "nom": "Saint-Clair",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 26.4
+  },
+  "07226": {
+   "nom": "Saint-Clément",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 46.8
+  },
+  "07227": {
+   "nom": "Saint-Cyr",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 21.9
+  },
+  "07228": {
+   "nom": "Saint-Désirat",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 21.1
+  },
+  "07233": {
+   "nom": "Saint-Étienne-de-Serre",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 38.0
+  },
+  "07234": {
+   "nom": "Saint-Étienne-de-Valoux",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 20.3
+  },
+  "07236": {
+   "nom": "Saint-Félicien",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 16.6
+  },
+  "07237": {
+   "nom": "Saint-Fortunat-sur-Eyrieux",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 29.6
+  },
+  "07239": {
+   "nom": "Saint-Genest-Lachamp",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 40.8
+  },
+  "07240": {
+   "nom": "Saint-Georges-les-Bains",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 23.3
+  },
+  "07243": {
+   "nom": "Saint-Jacques-d'Atticieux",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 32.4
+  },
+  "07244": {
+   "nom": "Saint-Jean-Chambre",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 28.2
+  },
+  "07245": {
+   "nom": "Saint-Jean-de-Muzols",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 2.5
+  },
+  "07248": {
+   "nom": "Saint-Jean-Roure",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 35.0
+  },
+  "07249": {
+   "nom": "Saint-Jeure-d'Andaure",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 29.9
+  },
+  "07250": {
+   "nom": "Saint-Jeure-d'Ay",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 13.4
+  },
+  "07251": {
+   "nom": "Saint-Joseph-des-Bancs",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 49.8
+  },
+  "07253": {
+   "nom": "Saint-Julien-du-Gua",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 45.5
+  },
+  "07255": {
+   "nom": "Saint-Julien-en-Saint-Alban",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 36.6
+  },
+  "07257": {
+   "nom": "Saint-Julien-le-Roux",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 25.2
+  },
+  "07258": {
+   "nom": "Saint-Julien-Vocance",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 28.8
+  },
+  "07260": {
+   "nom": "Saint-Lager-Bressac",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 43.0
+  },
+  "07261": {
+   "nom": "Saint-Laurent-du-Pape",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 28.0
+  },
+  "07265": {
+   "nom": "Saint-Marcel-lès-Annonay",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 29.2
+  },
+  "07267": {
+   "nom": "Saint-Martial",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 49.6
+  },
+  "07269": {
+   "nom": "Saint-Martin-de-Valamas",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 39.6
+  },
+  "07274": {
+   "nom": "Saint-Maurice-en-Chalencon",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 30.4
+  },
+  "07276": {
+   "nom": "Saint-Michel-d'Aurance",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 34.9
+  },
+  "07278": {
+   "nom": "Saint-Michel-de-Chabrillanoux",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 31.6
+  },
+  "07281": {
+   "nom": "Saint-Péray",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 13.8
+  },
+  "07283": {
+   "nom": "Saint-Pierre-la-Roche",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 49.6
+  },
+  "07285": {
+   "nom": "Saint-Pierre-sur-Doux",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 29.8
+  },
+  "07286": {
+   "nom": "Saint-Pierreville",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 39.3
+  },
+  "07288": {
+   "nom": "Saint-Priest",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 45.3
+  },
+  "07290": {
+   "nom": "Saint-Prix",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 29.8
+  },
+  "07292": {
+   "nom": "Saint-Romain-d'Ay",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 17.3
+  },
+  "07293": {
+   "nom": "Saint-Romain-de-Lerps",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 10.4
+  },
+  "07295": {
+   "nom": "Saint-Sauveur-de-Montagut",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 34.1
+  },
+  "07297": {
+   "nom": "Saint-Sylvestre",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 11.3
+  },
+  "07298": {
+   "nom": "Saint-Symphorien-sous-Chomérac",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 40.2
+  },
+  "07299": {
+   "nom": "Saint-Symphorien-de-Mahun",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 24.2
+  },
+  "07301": {
+   "nom": "Saint-Victor",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 13.3
+  },
+  "07302": {
+   "nom": "Saint-Vincent-de-Barrès",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 46.5
+  },
+  "07303": {
+   "nom": "Saint-Vincent-de-Durfort",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 33.0
+  },
+  "07308": {
+   "nom": "Sarras",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 13.5
+  },
+  "07309": {
+   "nom": "Satillieu",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 19.7
+  },
+  "07310": {
+   "nom": "Savas",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 27.8
+  },
+  "07312": {
+   "nom": "Sécheras",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 8.7
+  },
+  "07313": {
+   "nom": "Serrières",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 28.6
+  },
+  "07314": {
+   "nom": "Silhac",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 27.7
+  },
+  "07316": {
+   "nom": "Soyons",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 19.8
+  },
+  "07317": {
+   "nom": "Talencieux",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 17.6
+  },
+  "07321": {
+   "nom": "Thorrenc",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 19.6
+  },
+  "07323": {
+   "nom": "Toulaud",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 19.1
+  },
+  "07324": {
+   "nom": "Tournon-sur-Rhône",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 0.4
+  },
+  "07333": {
+   "nom": "Vanosc",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 28.4
+  },
+  "07335": {
+   "nom": "Vaudevant",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 17.6
+  },
+  "07337": {
+   "nom": "Vernosc-lès-Annonay",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 19.3
+  },
+  "07338": {
+   "nom": "Vernoux-en-Vivarais",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 24.3
+  },
+  "07340": {
+   "nom": "Veyras",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 42.9
+  },
+  "07342": {
+   "nom": "Villevocance",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 26.1
+  },
+  "07344": {
+   "nom": "Vinzieux",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 30.7
+  },
+  "07345": {
+   "nom": "Vion",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 5.2
+  },
+  "07347": {
+   "nom": "Vocance",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 26.7
+  },
+  "07349": {
+   "nom": "La Voulte-sur-Rhône",
+   "dep": "07",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 30.2
+  },
+  "26002": {
+   "nom": "Albon",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 19.7
+  },
+  "26004": {
+   "nom": "Alixan",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 18.1
+  },
+  "26006": {
+   "nom": "Allex",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 34.3
+  },
+  "26007": {
+   "nom": "Ambonil",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 30.9
+  },
+  "26009": {
+   "nom": "Andancette",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 19.6
+  },
+  "26010": {
+   "nom": "Anneyron",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 22.7
+  },
+  "26011": {
+   "nom": "Aouste-sur-Sye",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 43.0
+  },
+  "26014": {
+   "nom": "Arthémonay",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 19.0
+  },
+  "26015": {
+   "nom": "Aubenasson",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 48.8
+  },
+  "26020": {
+   "nom": "La Répara-Auriples",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 47.0
+  },
+  "26021": {
+   "nom": "Autichamp",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 44.2
+  },
+  "26023": {
+   "nom": "Barbières",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 27.0
+  },
+  "26024": {
+   "nom": "Barcelonne",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 27.9
+  },
+  "26028": {
+   "nom": "Bathernay",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 17.5
+  },
+  "26032": {
+   "nom": "La Baume-Cornillane",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 31.6
+  },
+  "26034": {
+   "nom": "La Baume-d'Hostun",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 30.6
+  },
+  "26035": {
+   "nom": "Beaufort-sur-Gervanne",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 40.5
+  },
+  "26037": {
+   "nom": "Beaumont-lès-Valence",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 24.5
+  },
+  "26038": {
+   "nom": "Beaumont-Monteux",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 8.7
+  },
+  "26039": {
+   "nom": "Beauregard-Baret",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 25.4
+  },
+  "26041": {
+   "nom": "Beausemblant",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 16.6
+  },
+  "26042": {
+   "nom": "Beauvallon",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 23.9
+  },
+  "26049": {
+   "nom": "Bésayes",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 22.1
+  },
+  "26057": {
+   "nom": "Bourg-de-Péage",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 17.1
+  },
+  "26058": {
+   "nom": "Bourg-lès-Valence",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 14.3
+  },
+  "26059": {
+   "nom": "Bouvante",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 36.0
+  },
+  "26061": {
+   "nom": "Bren",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 11.5
+  },
+  "26064": {
+   "nom": "Chabeuil",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 23.6
+  },
+  "26065": {
+   "nom": "Chabrillan",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 39.2
+  },
+  "26066": {
+   "nom": "Le Chaffal",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 33.9
+  },
+  "26068": {
+   "nom": "Le Chalon",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 21.9
+  },
+  "26071": {
+   "nom": "Chanos-Curson",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 6.1
+  },
+  "26072": {
+   "nom": "Chantemerle-les-Blés",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 6.8
+  },
+  "26074": {
+   "nom": "La Chapelle-en-Vercors",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 46.9
+  },
+  "26077": {
+   "nom": "Charmes-sur-l'Herbasse",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 16.7
+  },
+  "26079": {
+   "nom": "Charpey",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 24.4
+  },
+  "26081": {
+   "nom": "Châteaudouble",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 27.7
+  },
+  "26083": {
+   "nom": "Châteauneuf-de-Galaure",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 20.5
+  },
+  "26084": {
+   "nom": "Châteauneuf-sur-Isère",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 10.0
+  },
+  "26087": {
+   "nom": "Châtillon-Saint-Jean",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 23.3
+  },
+  "26088": {
+   "nom": "Chatuzange-le-Goubet",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 21.1
+  },
+  "26092": {
+   "nom": "Chavannes",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 8.1
+  },
+  "26094": {
+   "nom": "Claveyson",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 14.4
+  },
+  "26096": {
+   "nom": "Clérieux",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 9.7
+  },
+  "26097": {
+   "nom": "Cliousclat",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 39.2
+  },
+  "26098": {
+   "nom": "Cobonne",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 39.1
+  },
+  "26100": {
+   "nom": "Combovin",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 28.7
+  },
+  "26102": {
+   "nom": "Condillac",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 47.9
+  },
+  "26106": {
+   "nom": "La Coucourde",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 47.0
+  },
+  "26107": {
+   "nom": "Crépol",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 22.0
+  },
+  "26108": {
+   "nom": "Crest",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 40.6
+  },
+  "26110": {
+   "nom": "Crozes-Hermitage",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 2.5
+  },
+  "26115": {
+   "nom": "Divajeu",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 42.5
+  },
+  "26117": {
+   "nom": "Échevis",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 43.3
+  },
+  "26118": {
+   "nom": "Épinouze",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 27.7
+  },
+  "26119": {
+   "nom": "Érôme",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 6.0
+  },
+  "26124": {
+   "nom": "Étoile-sur-Rhône",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 26.1
+  },
+  "26125": {
+   "nom": "Eurre",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 36.5
+  },
+  "26128": {
+   "nom": "Eygluy-Escoulin",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 41.9
+  },
+  "26129": {
+   "nom": "Eymeux",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 26.8
+  },
+  "26133": {
+   "nom": "Fay-le-Clos",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 17.0
+  },
+  "26139": {
+   "nom": "Génissieux",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 19.6
+  },
+  "26140": {
+   "nom": "Geyssans",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 21.0
+  },
+  "26141": {
+   "nom": "Gigors-et-Lozeron",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 37.3
+  },
+  "26143": {
+   "nom": "Le Grand-Serre",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 30.6
+  },
+  "26144": {
+   "nom": "Grane",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 38.1
+  },
+  "26148": {
+   "nom": "Hauterives",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 25.6
+  },
+  "26149": {
+   "nom": "Hostun",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 28.6
+  },
+  "26155": {
+   "nom": "Lapeyrouse-Mornay",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 30.8
+  },
+  "26156": {
+   "nom": "Larnage",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 3.8
+  },
+  "26160": {
+   "nom": "Laveyron",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 14.8
+  },
+  "26162": {
+   "nom": "Lens-Lestang",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 29.5
+  },
+  "26163": {
+   "nom": "Léoncel",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 33.1
+  },
+  "26165": {
+   "nom": "Livron-sur-Drôme",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 33.4
+  },
+  "26166": {
+   "nom": "Loriol-sur-Drôme",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 35.2
+  },
+  "26170": {
+   "nom": "Malissard",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 20.8
+  },
+  "26172": {
+   "nom": "Manthes",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 29.3
+  },
+  "26173": {
+   "nom": "Marches",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 23.7
+  },
+  "26174": {
+   "nom": "Margès",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 17.9
+  },
+  "26175": {
+   "nom": "Marignac-en-Diois",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 49.1
+  },
+  "26176": {
+   "nom": "Marsanne",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 47.3
+  },
+  "26177": {
+   "nom": "Marsaz",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 10.0
+  },
+  "26179": {
+   "nom": "Mercurol-Veaunes",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 4.4
+  },
+  "26183": {
+   "nom": "Mirabel-et-Blacons",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 44.5
+  },
+  "26185": {
+   "nom": "Mirmande",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 41.1
+  },
+  "26194": {
+   "nom": "Montchenu",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 20.8
+  },
+  "26195": {
+   "nom": "Montclar-sur-Gervanne",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 43.0
+  },
+  "26196": {
+   "nom": "Montéléger",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 25.0
+  },
+  "26197": {
+   "nom": "Montélier",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 20.9
+  },
+  "26206": {
+   "nom": "Montmeyran",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 28.2
+  },
+  "26207": {
+   "nom": "Montmiral",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 26.4
+  },
+  "26208": {
+   "nom": "Montoison",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 31.3
+  },
+  "26210": {
+   "nom": "Valherbasse",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 28.5
+  },
+  "26212": {
+   "nom": "Montvendre",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 26.3
+  },
+  "26213": {
+   "nom": "Moras-en-Valloire",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 27.6
+  },
+  "26216": {
+   "nom": "Saint-Jean-de-Galaure",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 15.3
+  },
+  "26217": {
+   "nom": "La Motte-Fanjas",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 33.8
+  },
+  "26218": {
+   "nom": "Mours-Saint-Eusèbe",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 16.9
+  },
+  "26221": {
+   "nom": "Omblèze",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 38.4
+  },
+  "26223": {
+   "nom": "Oriol-en-Royans",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 35.2
+  },
+  "26224": {
+   "nom": "Ourches",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 33.4
+  },
+  "26225": {
+   "nom": "Parnans",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 24.7
+  },
+  "26231": {
+   "nom": "Peyrins",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 16.8
+  },
+  "26232": {
+   "nom": "Peyrus",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 27.4
+  },
+  "26234": {
+   "nom": "Piégros-la-Clastre",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 45.9
+  },
+  "26240": {
+   "nom": "Plan-de-Baix",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 38.4
+  },
+  "26246": {
+   "nom": "Ponet-et-Saint-Auban",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 49.1
+  },
+  "26247": {
+   "nom": "Ponsas",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 10.1
+  },
+  "26248": {
+   "nom": "Pontaix",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 49.0
+  },
+  "26250": {
+   "nom": "Pont-de-l'Isère",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 7.7
+  },
+  "26252": {
+   "nom": "Portes-lès-Valence",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 21.7
+  },
+  "26259": {
+   "nom": "Ratières",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 16.3
+  },
+  "26270": {
+   "nom": "Rochechinard",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 32.9
+  },
+  "26271": {
+   "nom": "La Roche-de-Glun",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 6.1
+  },
+  "26273": {
+   "nom": "Rochefort-Samson",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 26.9
+  },
+  "26277": {
+   "nom": "La Roche-sur-Grane",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 43.9
+  },
+  "26281": {
+   "nom": "Romans-sur-Isère",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 17.1
+  },
+  "26287": {
+   "nom": "Roynac",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 48.0
+  },
+  "26290": {
+   "nom": "Saint-Agnan-en-Vercors",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 49.0
+  },
+  "26291": {
+   "nom": "Saint-Andéol",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 44.5
+  },
+  "26293": {
+   "nom": "Saint-Avit",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 17.7
+  },
+  "26294": {
+   "nom": "Saint-Bardoux",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 10.8
+  },
+  "26295": {
+   "nom": "Saint-Barthélemy-de-Vals",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 11.6
+  },
+  "26298": {
+   "nom": "Saint-Christophe-et-le-Laris",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 24.2
+  },
+  "26299": {
+   "nom": "Sainte-Croix",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 48.5
+  },
+  "26301": {
+   "nom": "Saint-Donat-sur-l'Herbasse",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 12.9
+  },
+  "26302": {
+   "nom": "Sainte-Eulalie-en-Royans",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 39.7
+  },
+  "26307": {
+   "nom": "Saint-Jean-en-Royans",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 36.2
+  },
+  "26308": {
+   "nom": "Saint-Julien-en-Quint",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 44.1
+  },
+  "26309": {
+   "nom": "Saint-Julien-en-Vercors",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 48.2
+  },
+  "26310": {
+   "nom": "Saint-Laurent-d'Onay",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 24.3
+  },
+  "26311": {
+   "nom": "Saint-Laurent-en-Royans",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 38.7
+  },
+  "26313": {
+   "nom": "Saint-Marcel-lès-Valence",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 14.2
+  },
+  "26314": {
+   "nom": "Saint-Martin-d'Août",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 20.3
+  },
+  "26315": {
+   "nom": "Saint-Martin-en-Vercors",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 47.9
+  },
+  "26316": {
+   "nom": "Saint-Martin-le-Colonel",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 35.4
+  },
+  "26319": {
+   "nom": "Saint-Michel-sur-Savasse",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 23.8
+  },
+  "26320": {
+   "nom": "Saint-Nazaire-en-Royans",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 32.4
+  },
+  "26323": {
+   "nom": "Saint-Paul-lès-Romans",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 23.1
+  },
+  "26325": {
+   "nom": "Saint-Rambert-d'Albon",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 24.8
+  },
+  "26328": {
+   "nom": "Saint-Sauveur-en-Diois",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 49.9
+  },
+  "26330": {
+   "nom": "Saint-Sorlin-en-Valloire",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 26.0
+  },
+  "26331": {
+   "nom": "Saint-Thomas-en-Royans",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 36.1
+  },
+  "26332": {
+   "nom": "Saint-Uze",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 13.1
+  },
+  "26333": {
+   "nom": "Saint-Vallier",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 12.4
+  },
+  "26337": {
+   "nom": "Saulce-sur-Rhône",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 40.7
+  },
+  "26341": {
+   "nom": "Serves-sur-Rhône",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 7.9
+  },
+  "26346": {
+   "nom": "Suze",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 40.6
+  },
+  "26347": {
+   "nom": "Tain-l'Hermitage",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 0.4
+  },
+  "26349": {
+   "nom": "Tersanne",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 22.5
+  },
+  "26353": {
+   "nom": "Les Tourrettes",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 45.3
+  },
+  "26355": {
+   "nom": "Triors",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 22.1
+  },
+  "26358": {
+   "nom": "Upie",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 31.4
+  },
+  "26359": {
+   "nom": "Vachères-en-Quint",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 45.5
+  },
+  "26362": {
+   "nom": "Valence",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 15.6
+  },
+  "26364": {
+   "nom": "Vassieux-en-Vercors",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 46.2
+  },
+  "26365": {
+   "nom": "Vaunaveys-la-Rochette",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 36.8
+  },
+  "26379": {
+   "nom": "Granges-les-Beaumont",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 11.8
+  },
+  "26380": {
+   "nom": "Gervans",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 4.4
+  },
+  "26381": {
+   "nom": "Jaillans",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 26.9
+  },
+  "26382": {
+   "nom": "Saint-Vincent-la-Commanderie",
+   "dep": "26",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 26.3
+  },
+  "42017": {
+   "nom": "Le Bessat",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 41.8
+  },
+  "42018": {
+   "nom": "Bessey",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 36.9
+  },
+  "42023": {
+   "nom": "Bourg-Argental",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 33.3
+  },
+  "42028": {
+   "nom": "Burdignes",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 30.9
+  },
+  "42051": {
+   "nom": "La Chapelle-Villars",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 45.9
+  },
+  "42056": {
+   "nom": "Chavanay",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 39.4
+  },
+  "42064": {
+   "nom": "Chuyer",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 44.7
+  },
+  "42067": {
+   "nom": "Colombier",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 35.2
+  },
+  "42085": {
+   "nom": "Doizieux",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 44.5
+  },
+  "42101": {
+   "nom": "Graix",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 37.4
+  },
+  "42115": {
+   "nom": "Jonzieux",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 46.3
+  },
+  "42124": {
+   "nom": "Lupé",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 35.4
+  },
+  "42129": {
+   "nom": "Maclas",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 34.7
+  },
+  "42132": {
+   "nom": "Malleval",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 36.3
+  },
+  "42139": {
+   "nom": "Marlhes",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 42.1
+  },
+  "42167": {
+   "nom": "Pavezin",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 46.0
+  },
+  "42168": {
+   "nom": "Pélussin",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 40.7
+  },
+  "42172": {
+   "nom": "Planfoy",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 46.7
+  },
+  "42191": {
+   "nom": "Roisey",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 37.7
+  },
+  "42201": {
+   "nom": "Saint-Appolinard",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 33.6
+  },
+  "42210": {
+   "nom": "Sainte-Croix-en-Jarez",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 48.1
+  },
+  "42224": {
+   "nom": "Saint-Genest-Malifaux",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 44.5
+  },
+  "42246": {
+   "nom": "Saint-Julien-Molin-Molette",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 33.3
+  },
+  "42265": {
+   "nom": "Saint-Michel-sur-Rhône",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 42.7
+  },
+  "42272": {
+   "nom": "Saint-Pierre-de-Bœuf",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 35.6
+  },
+  "42280": {
+   "nom": "Saint-Régis-du-Coin",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 38.9
+  },
+  "42286": {
+   "nom": "Saint-Romain-les-Atheux",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 48.2
+  },
+  "42287": {
+   "nom": "Saint-Sauveur-en-Rue",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 34.9
+  },
+  "42306": {
+   "nom": "Tarentaise",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 43.5
+  },
+  "42308": {
+   "nom": "La Terrasse-sur-Dorlay",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 46.5
+  },
+  "42310": {
+   "nom": "Thélis-la-Combe",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 36.3
+  },
+  "42322": {
+   "nom": "La Valla-en-Gier",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 46.2
+  },
+  "42326": {
+   "nom": "Véranne",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 36.0
+  },
+  "42327": {
+   "nom": "Vérin",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 43.5
+  },
+  "42329": {
+   "nom": "La Versanne",
+   "dep": "42",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 36.9
+  },
+  "43051": {
+   "nom": "Le Chambon-sur-Lignon",
+   "dep": "43",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 41.9
+  },
+  "43069": {
+   "nom": "Chenereilles",
+   "dep": "43",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 46.4
+  },
+  "43087": {
+   "nom": "Dunières",
+   "dep": "43",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 42.2
+  },
+  "43092": {
+   "nom": "Fay-sur-Lignon",
+   "dep": "43",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 48.8
+  },
+  "43129": {
+   "nom": "Le Mas-de-Tence",
+   "dep": "43",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 38.0
+  },
+  "43130": {
+   "nom": "Mazet-Saint-Voy",
+   "dep": "43",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 46.5
+  },
+  "43141": {
+   "nom": "Montfaucon-en-Velay",
+   "dep": "43",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 43.0
+  },
+  "43142": {
+   "nom": "Montregard",
+   "dep": "43",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 39.8
+  },
+  "43159": {
+   "nom": "Raucoules",
+   "dep": "43",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 44.4
+  },
+  "43163": {
+   "nom": "Riotord",
+   "dep": "43",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 38.7
+  },
+  "43172": {
+   "nom": "Saint-Bonnet-le-Froid",
+   "dep": "43",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 32.6
+  },
+  "43199": {
+   "nom": "Saint-Jeures",
+   "dep": "43",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 49.8
+  },
+  "43204": {
+   "nom": "Saint-Julien-Molhesabate",
+   "dep": "43",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 34.8
+  },
+  "43213": {
+   "nom": "Saint-Pal-de-Mons",
+   "dep": "43",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 48.4
+  },
+  "43223": {
+   "nom": "Saint-Romain-Lachalm",
+   "dep": "43",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 45.0
+  },
+  "43227": {
+   "nom": "Saint-Victor-Malescours",
+   "dep": "43",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 48.0
+  },
+  "43244": {
+   "nom": "Tence",
+   "dep": "43",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 43.2
+  },
+  "43253": {
+   "nom": "Les Vastres",
+   "dep": "43",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 46.1
+  },
   "44036": {
    "nom": "Châteaubriant",
    "dep": "44",
-   "km_rennes": 49.0
+   "centre": "Rennes",
+   "km_centre": 49.0
   },
   "44051": {
    "nom": "Derval",
    "dep": "44",
-   "km_rennes": 49.3
+   "centre": "Rennes",
+   "km_centre": 49.3
   },
   "44058": {
    "nom": "Fercé",
    "dep": "44",
-   "km_rennes": 40.2
+   "centre": "Rennes",
+   "km_centre": 40.2
   },
   "44086": {
    "nom": "Lusanger",
    "dep": "44",
-   "km_rennes": 48.3
+   "centre": "Rennes",
+   "km_centre": 48.3
   },
   "44105": {
    "nom": "Mouais",
    "dep": "44",
-   "km_rennes": 46.2
+   "centre": "Rennes",
+   "km_centre": 46.2
   },
   "44112": {
    "nom": "Noyal-sur-Brutz",
    "dep": "44",
-   "km_rennes": 44.8
+   "centre": "Rennes",
+   "km_centre": 44.8
   },
   "44123": {
    "nom": "Pierric",
    "dep": "44",
-   "km_rennes": 47.3
+   "centre": "Rennes",
+   "km_centre": 47.3
   },
   "44146": {
    "nom": "Rougé",
    "dep": "44",
-   "km_rennes": 40.3
+   "centre": "Rennes",
+   "km_centre": 40.3
   },
   "44148": {
    "nom": "Ruffigné",
    "dep": "44",
-   "km_rennes": 41.9
+   "centre": "Rennes",
+   "km_centre": 41.9
   },
   "44153": {
    "nom": "Saint-Aubin-des-Châteaux",
    "dep": "44",
-   "km_rennes": 45.9
+   "centre": "Rennes",
+   "km_centre": 45.9
   },
   "44197": {
    "nom": "Sion-les-Mines",
    "dep": "44",
-   "km_rennes": 42.5
+   "centre": "Rennes",
+   "km_centre": 42.5
   },
   "44200": {
    "nom": "Soulvache",
    "dep": "44",
-   "km_rennes": 35.0
+   "centre": "Rennes",
+   "km_centre": 35.0
   },
   "44218": {
    "nom": "Villepot",
    "dep": "44",
-   "km_rennes": 47.9
+   "centre": "Rennes",
+   "km_centre": 47.9
   },
   "50019": {
    "nom": "Aucey-la-Plaine",
    "dep": "50",
-   "km_rennes": 48.7
+   "centre": "Rennes",
+   "km_centre": 48.7
   },
   "50443": {
    "nom": "Sacey",
    "dep": "50",
-   "km_rennes": 47.3
+   "centre": "Rennes",
+   "km_centre": 47.3
   },
   "53040": {
    "nom": "Bourgon",
    "dep": "53",
-   "km_rennes": 45.9
+   "centre": "Rennes",
+   "km_centre": 45.9
   },
   "53041": {
    "nom": "Brains-sur-les-Marches",
    "dep": "53",
-   "km_rennes": 44.7
+   "centre": "Rennes",
+   "km_centre": 44.7
   },
   "53086": {
    "nom": "La Croixille",
    "dep": "53",
-   "km_rennes": 47.3
+   "centre": "Rennes",
+   "km_centre": 47.3
   },
   "53088": {
    "nom": "Cuillé",
    "dep": "53",
-   "km_rennes": 44.4
+   "centre": "Rennes",
+   "km_centre": 44.4
   },
   "53098": {
    "nom": "Fontaine-Couverte",
    "dep": "53",
-   "km_rennes": 45.9
+   "centre": "Rennes",
+   "km_centre": 45.9
   },
   "53102": {
    "nom": "Gastines",
    "dep": "53",
-   "km_rennes": 46.3
+   "centre": "Rennes",
+   "km_centre": 46.3
   },
   "53108": {
    "nom": "La Gravelle",
    "dep": "53",
-   "km_rennes": 49.7
+   "centre": "Rennes",
+   "km_centre": 49.7
   },
   "53123": {
    "nom": "Juvigné",
    "dep": "53",
-   "km_rennes": 49.8
+   "centre": "Rennes",
+   "km_centre": 49.8
   },
   "53128": {
    "nom": "Laubrières",
    "dep": "53",
-   "km_rennes": 48.3
+   "centre": "Rennes",
+   "km_centre": 48.3
   },
   "53129": {
    "nom": "Launay-Villiers",
    "dep": "53",
-   "km_rennes": 49.9
+   "centre": "Rennes",
+   "km_centre": 49.9
   },
   "53191": {
    "nom": "La Roë",
    "dep": "53",
-   "km_rennes": 48.7
+   "centre": "Rennes",
+   "km_centre": 48.7
   },
   "53192": {
    "nom": "La Rouaudière",
    "dep": "53",
-   "km_rennes": 48.1
+   "centre": "Rennes",
+   "km_centre": 48.1
   },
   "53209": {
    "nom": "Saint-Cyr-le-Gravelais",
    "dep": "53",
-   "km_rennes": 49.2
+   "centre": "Rennes",
+   "km_centre": 49.2
   },
   "53242": {
    "nom": "Saint-Michel-de-la-Roë",
    "dep": "53",
-   "km_rennes": 48.5
+   "centre": "Rennes",
+   "km_centre": 48.5
   },
   "53247": {
    "nom": "Saint-Pierre-la-Cour",
    "dep": "53",
-   "km_rennes": 48.6
+   "centre": "Rennes",
+   "km_centre": 48.6
   },
   "53250": {
    "nom": "Saint-Poix",
    "dep": "53",
-   "km_rennes": 49.9
+   "centre": "Rennes",
+   "km_centre": 49.9
   },
   "53259": {
    "nom": "Senonnes",
    "dep": "53",
-   "km_rennes": 49.7
+   "centre": "Rennes",
+   "km_centre": 49.7
+  },
+  "69007": {
+   "nom": "Ampuis",
+   "dep": "69",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 46.8
+  },
+  "69064": {
+   "nom": "Condrieu",
+   "dep": "69",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 44.3
+  },
+  "69097": {
+   "nom": "Les Haies",
+   "dep": "69",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 48.9
+  },
+  "69119": {
+   "nom": "Longes",
+   "dep": "69",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 49.8
+  },
+  "69193": {
+   "nom": "Saint-Cyr-sur-le-Rhône",
+   "dep": "69",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 49.9
+  },
+  "69253": {
+   "nom": "Tupin-et-Semons",
+   "dep": "69",
+   "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
+   "km_centre": 45.8
   }
  }
 }

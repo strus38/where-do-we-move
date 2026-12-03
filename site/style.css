@@ -297,7 +297,9 @@ dialog > .actions { padding-bottom: 16px; }
   .gemme b { font-size: 16px; }
   .gemme span { font-size: 9px; }
   .zones { flex: 1 1 100%; justify-content: space-between; }
-  .zones button { flex: 1; padding: 5px 4px; font-size: 12.5px; }
+  .zones { gap: 3px; }
+  .zones button { flex: 1 1 auto; padding: 5px 3px; font-size: 12px; }
+  .zones .pas-etroit { display: none; }
   .panneau, .panneau.gauche, .panneau.droite { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: min(68vh, 620px);
     border-radius: 20px 20px 0 0; padding-bottom: 64px; }
   .panneau.gauche.ferme, .panneau.droite.ferme { transform: translateY(105%); }

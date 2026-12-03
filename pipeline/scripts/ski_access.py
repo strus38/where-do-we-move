@@ -1,4 +1,4 @@
-"""Acces aux stations de ski alpin pour les communes de l'Isere (38).
+"""Acces aux stations de ski alpin pour les communes de l'Isere (38) et autour de Tain-Tournon (26, 07, 42, 43, 69).
 
 Usage : python3 -I pipeline/scripts/ski_access.py
 Entrees : base/alti.json, base/geo/pts_38.json,
@@ -17,6 +17,7 @@ ROOT = os.environ.get("ETUDE_DATA") or os.path.join(os.path.dirname(os.path.dirn
 CACHE = os.path.join(ROOT, "osrm_cache_ski")
 OSRM = "https://router.project-osrm.org/table/v1/driving/"
 UA = "commune-access-study/1.0 (python-urllib)"
+DEPS = ("38", "26", "07", "42", "43", "69")
 SEUIL_ALT = 600     # m : montagne = zone loi Montagne ET mairie au-dessus de ce seuil
 ALT_HAUTE = 1800    # m : domaine « haut » (sommet au-dessus), indicateur d'enneigement
 FILTRES = {
@@ -83,8 +84,11 @@ def osrm_table(srcs, dsts):
 
 def main():
     alti = json.load(open(os.path.join(ROOT, "base", "alti.json"), encoding="utf-8"))
-    pts = json.load(open(os.path.join(ROOT, "base", "geo", "pts_38.json"), encoding="utf-8"))
-    noms = {c["code"]: c["nom"] for c in pts}
+    noms = {}
+    for d in DEPS:
+        for c in json.load(open(os.path.join(ROOT, "base", "geo", f"pts_{d}.json"), encoding="utf-8")):
+            if c["code"] in alti:  # départements pris en partie : seulement le périmètre étudié
+                noms[c["code"]] = c["nom"]
     ref_ski = json.load(open(os.path.join(ROOT, "ref", "stations_ski.json"), encoding="utf-8"))
     ref_mont = json.load(open(os.path.join(ROOT, "ref", "montagne.json"), encoding="utf-8"))
     stations = ref_ski["stations"]

@@ -43,7 +43,8 @@ ILES_SANS_PONT = {"22016", "29082", "29083", "29084", "29155", "56009", "56069",
                   "56087", "56088", "56114", "56152", "56241", "85113"}
 
 DEP_REGION = {"22": "bzh", "29": "bzh", "35": "bzh", "56": "bzh", "85": "vendee", "38": "isere",
-              "44": "bzh", "53": "bzh", "50": "bzh"}  # 44, 53, 50 : communes ajoutées autour de Rennes
+              "44": "bzh", "53": "bzh", "50": "bzh",  # 44, 53, 50 : communes ajoutées autour de Rennes
+              "26": "rhone", "07": "rhone", "42": "rhone", "43": "rhone", "69": "rhone"}  # autour de Tain-Tournon
 
 
 def gc_km(lat1, lon1, lat2, lon2):
@@ -101,7 +102,7 @@ def main():
 
     out = {}
     stats = {"requetes_osrm": 0, "requetes_echec": 0, "paires_estimees": 0, "paires_total": 0}
-    for region in ("bzh", "vendee", "isere"):
+    for region in ("bzh", "vendee", "isere", "rhone"):
         dests = [("g", i, g) for i, g in enumerate(gares) if region in g["regions"]] + \
                 [("a", i, a) for i, a in enumerate(aeros) if region in a["regions"]]
         codes = sorted(c for c in alti if DEP_REGION[c[:2]] == region)
