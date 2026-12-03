@@ -74,6 +74,21 @@ Distance à vol d'oiseau de la mairie à la centrale nucléaire et au centre de 
 | `nucleaire_km`, `nucleaire_nom` | `power=plant` + `plant:source=nuclear`, en France et aux frontières ; sites `disused` / `abandoned` écartés. Le réacteur de recherche de l'ILL (Grenoble, 57 MW) est gardé et signalé « réacteur de recherche ». Brennilis, à l'arrêt, n'est pas compté |
 | `datacenter_km`, `datacenter_nom`, `datacenter_10km` | `telecom=data_center` ou `building=data_center` (un même site saisi deux fois n'est compté qu'une fois). OSM n'est pas exhaustif : la distance réelle peut être plus courte |
 
+## sport.json : `scripts/ind_sport.py`
+
+Ministère chargé des Sports / INJEP, « Données géocodées issues du recensement des licences et clubs auprès des
+fédérations sportives agréées », fichier `clubs-data-2023.csv` (data.gouv.fr, Licence Ouverte 2.0), dans
+`data/sources/sport/`. Fédération française de handball = code 115 (2 311 clubs en France en 2023).
+
+| Champ | Contenu |
+|---|---|
+| `hb_clubs` | Nombre de clubs de handball dont le siège est dans la commune (somme des lignes par quartier) |
+| `hb_km`, `hb_commune` | Distance à vol d'oiseau de la mairie au centre (geo.api.gouv.fr) de la commune la plus proche qui a un club, en France entière ; 0 si la commune en a un |
+
+Limites : un club est compté au siège déclaré, il peut jouer dans une salle d'une commune voisine (ex. Grenoble : aucun
+club à son siège, Saint-Martin-d'Hères à 2,4 km). 24 communes à club du fichier ont un code ancien sans coordonnées
+actuelles et ne servent pas au calcul de distance. Le niveau des équipes n'est pas dans ces données.
+
 ## photos.json : `scripts/photos_wikidata.py`
 
 Image principale (P18) de l'élément Wikidata de chaque commune (code Insee P374), vignette 960 px, auteur et licence

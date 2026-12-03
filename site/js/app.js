@@ -111,6 +111,7 @@ function optionsIndicateurs(select, choisi) {
 function mediane(metricId) {
   if (METRIC[metricId]?.bool) return 0;  // oui / non : par défaut, « non » exigé
   if (METRIC[metricId]?.lieu) return 30;  // mon lieu : 30 km par défaut, avant même de placer le point
+  if (METRIC[metricId]?.defaut != null) return METRIC[metricId].defaut;
   const vals = DATA.map(d => d[metricId]).filter(v => typeof v === "number").sort((a, b) => a - b);
   return vals.length ? vals[Math.floor(vals.length / 2)] : 0;
 }
@@ -536,7 +537,7 @@ function dessinerFiche(d, neuve = false) {
     const ctx = m.ctx && m.ctx(d);
     (parGroupe[m.group] ??= []).push(el("tr", {}, el("td", {text: m.label}), el("td", {text: m.fmt(v) + (ctx ? ` (${ctx})` : "")})));
   }
-  const ICONES = {Prix: "💶", "Accès": "🚄", Services: "🏪", Risques: "🌧️", Montagne: "🎿", Climat: "☀️", Commune: "📍", "Vie locale": "🏘️"};
+  const ICONES = {Prix: "💶", "Accès": "🚄", Services: "🏪", Risques: "🌧️", Montagne: "🎿", Climat: "☀️", Commune: "📍", "Vie locale": "🏘️", Sport: "🤾"};
   corps.append(el("h3", {text: "Tout savoir"}));
   for (const [g, lignes] of Object.entries(parGroupe)) {
     corps.append(el("details", {class: "donnees"}, el("summary", {text: `${ICONES[g] || ""} ${g}`}), el("table", {}, ...lignes)));

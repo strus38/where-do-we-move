@@ -4,7 +4,7 @@ Application web statique qui classe **2 390 communes** (Bretagne : 22, 29, 35, 5
 Drôme-Ardèche : les 391 communes de Drôme, Ardèche, Loire, Haute-Loire et Rhône à 50 km ou moins de Tain-l'Hermitage / Tournon-sur-Rhône)
 selon des critères que chacun peut ajouter, supprimer et régler : prix des maisons, accès à Paris,
 services (commerces, médecins, hôpitaux, écoles…), fibre, risques naturels, distance aux centrales nucléaires et aux centres de données,
-taxe foncière, délinquance enregistrée,
+taxe foncière, délinquance enregistrée, club de handball,
 climat, ski et soleil d'été en montagne, distance à un lieu choisi sur la carte.
 Toutes les données viennent de sources publiques citées ci-dessous.
 
@@ -75,7 +75,7 @@ sont celles de la zone loi Montagne avec une mairie à 600 m ou plus (les vallé
 
 **Automatiquement, deux fois par semaine** : `python3 -I pipeline/scripts/actualiser.py` télécharge toutes les
 sources qui évoluent (DVF, Arcep, CatNat, GASPAR, SSMSI, Drees, IPS, REI, BPE, horaires SNCF, DGAC, OurAirports,
-OpenSkiMap, OpenStreetMap, Wikidata), relance les étapes concernées et exporte le site. Une source indisponible
+OpenSkiMap, OpenStreetMap, Wikidata, clubs sportifs), relance les étapes concernées et exporte le site. Une source indisponible
 ne bloque pas les autres : l'étape qui en dépend garde son résultat précédent, et le bilan le signale. Les temps
 de route (OSRM) ne sont recalculés que si les gares, aéroports ou stations ont changé. Restent fixes : normales
 climatiques 1991-2020, relief IGN, périmètre, zone loi Montagne (COG 2022) ; les millésimes REI, SSMSI et BPE
@@ -101,6 +101,7 @@ python3 -I pipeline/scripts/ind_services.py    # Insee BPE
 python3 -I pipeline/scripts/ind_territoire.py  # Arcep, CatNat, GASPAR (risques), Drees
 python3 -I pipeline/scripts/ind_vie_locale.py  # taxe foncière (REI), délinquance (SSMSI), IPS des écoles
 python3 -I pipeline/scripts/ind_proximites.py --telecharger # centrale nucléaire, centre de données (OSM)
+python3 -I pipeline/scripts/ind_sport.py      # clubs de handball (ministère des Sports / INJEP)
 python3 -I pipeline/scripts/photos_wikidata.py # une photo par commune (Wikidata, Wikimedia Commons)
 # 4. Export pour le site
 python3 -I pipeline/scripts/export_site.py     # pipeline/data/*.json -> site/data/ (communes, contours, photos, ventes)
@@ -131,7 +132,8 @@ Licence Ouverte Etalab 2.0 :
 - Drees, Accessibilité potentielle localisée aux médecins généralistes (2024) — santé ;
 - DGFiP, fichier REI 2025 — taux de taxe foncière ;
 - Ministère de l'Intérieur (SSMSI), délinquance enregistrée par commune 2016-2025 — cambriolages, violences ;
-- Ministère de l'Éducation nationale, indices de position sociale des écoles — IPS.
+- Ministère de l'Éducation nationale, indices de position sociale des écoles — IPS ;
+- Ministère chargé des Sports / INJEP, recensement des licences et clubs (2023, géocodé par l'Insee) — clubs de handball.
 
 CC0 : Wikidata — choix de la photo de chaque commune. Photos : Wikimedia Commons, licence propre à chaque fichier
 (auteur et licence affichés sous la photo). Relief 3D : Mapzen Terrain Tiles (AWS Open Data).

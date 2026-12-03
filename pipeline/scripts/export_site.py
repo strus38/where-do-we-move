@@ -100,6 +100,7 @@ def main():
     terr, terr_j = charger("territoire.json")
     vie, _ = charger("vie_locale.json")
     prox, _ = charger("proximites.json")
+    sport, _ = charger("sport.json")
     cps, _ = charger("base/codes_postaux.json", None)
 
     lignes = []
@@ -161,6 +162,9 @@ def main():
             "nucl_km": (prox.get(code) or {}).get("nucleaire_km"), "nucl_nom": (prox.get(code) or {}).get("nucleaire_nom"),
             "dc_km": (prox.get(code) or {}).get("datacenter_km"), "dc_nom": (prox.get(code) or {}).get("datacenter_nom"),
             "dc_10km": (prox.get(code) or {}).get("datacenter_10km"),
+            # Handball (ministère des Sports / INJEP, recensement des clubs)
+            "hb_clubs": (sport.get(code) or {}).get("hb_clubs"), "hb_km": (sport.get(code) or {}).get("hb_km"),
+            "hb_commune": (sport.get(code) or {}).get("hb_commune"),
         }
         # Risques recensés (Géorisques GASPAR) : 1 = oui, 0 = non
         for k in RISQUES:

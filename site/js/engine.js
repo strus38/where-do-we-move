@@ -6,6 +6,7 @@ const kEur = v => `${Math.round(v / 1000).toLocaleString("fr-FR")} k€`;
 const hMin = v => `${Math.floor(v / 60)} h ${String(Math.round(v % 60)).padStart(2, "0")}`;
 const num = (v, dec = 0) => v.toLocaleString("fr-FR", {maximumFractionDigits: dec, minimumFractionDigits: 0});
 
+const HB = "Ministère chargé des Sports / INJEP, recensement des clubs 2023 (data.gouv.fr). Un club est compté dans la commune de son siège : il peut jouer dans une salle voisine.";
 const ISERE = "Isère et montagne autour de Tain-Tournon";
 export function kmVol(lat1, lon1, lat2, lon2) {
   const dy = (lat2 - lat1) * 111.2, dx = (lon2 - lon1) * 111.2 * Math.cos((lat1 + lat2) / 2 * Math.PI / 180);
@@ -167,6 +168,13 @@ export const METRICS = [
    fmt: v => num(v, 1), ctx: d => `${d.ips_ecoles} école(s) de la commune`,
    desc: "Moyenne de l'indice de position sociale (IPS) des écoles de la commune, rentrée 2024 (ministère de l'Éducation nationale). Il résume le milieu social des familles des élèves (moyenne nationale proche de 100) ; il ne mesure pas la qualité de l'enseignement."},
 
+  {id: "hb_clubs", group: "Sport", label: "Club de handball dans la commune", unit: "clubs", op: "ge", defaut: 1,
+   fmt: v => (v ? `${num(v)} club${v > 1 ? "s" : ""}` : "aucun"),
+   desc: `Clubs affiliés à la Fédération française de handball dont le siège est dans la commune. ${HB}`},
+  {id: "hb_km", group: "Sport", label: "Distance au club de handball le plus proche", unit: "km", op: "le", defaut: 10,
+   fmt: v => (v ? `${num(v, 1)} km` : "dans la commune"), ctx: d => d.hb_km ? d.hb_commune : null,
+   desc: `À vol d'oiseau, de la mairie à la commune la plus proche qui a un club (0 si la commune en a un). ${HB}`},
+
   {id: "lieu_km", group: "Mon lieu", label: "Distance à mon lieu (travail, famille…)", unit: "km", op: "le", lieu: true, missing: "ignore",
    value: (d, c) => (c.lieu ? kmVol(d.lat, d.lon, c.lieu.lat, c.lieu.lon) : null), fmt: v => `${num(v, 1)} km`,
    desc: "Distance à vol d'oiseau entre la mairie et le point que vous placez sur la carte. Par la route, compter 1,2 à 1,5 fois plus."},
@@ -225,6 +233,8 @@ export const PRIORITES = {
     {label: "Cambriolages", metric: "cambriolages", op: "le", ok: 4, limit: 7, missing: "ignore"}]},
   impots: {label: "💶 Taxe foncière modérée", regles: [
     {label: "Taxe foncière", metric: "tf_taux", op: "le", ok: 40, limit: 50}]},
+  handball: {label: "🤾 Club de handball proche", regles: [
+    {label: "Club de handball", metric: "hb_km", op: "le", ok: 5, limit: 12}]},
   soleil: {label: "☀️ Étés chauds", regles: [
     {label: "Jours chauds", metric: "j25", op: "ge", ok: 25, limit: 12, scope: "lowland"}]},
 };
