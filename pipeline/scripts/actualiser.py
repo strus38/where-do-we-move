@@ -20,6 +20,7 @@ DATA = os.environ.get("ETUDE_DATA") or os.path.join(PIPE, "data")
 SRC = os.path.join(DATA, "sources")
 UA = {"User-Agent": "etude-communes/1.0 (actualisation automatique)"}
 DGOUV = "https://www.data.gouv.fr/api/1/datasets/{}/"
+DEPS_DVF = ("22", "29", "35", "38", "56", "85", "44", "53", "50", "26", "07", "42", "43", "69")
 OVERPASS = ("https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter")
 
 
@@ -59,6 +60,9 @@ SOURCES = {
     "openskimap/lifts.csv": "https://tiles.openskimap.org/csv/lifts.csv",
     "sport/clubs-data-*.csv": dgouv("53699ebba3a729239d205f58", r"^clubs-data-\d{4}\.csv$"),
     "sport/communes_centres.json": "https://geo.api.gouv.fr/communes?fields=code,centre&format=json",
+    # contours détaillés des communes (rattachement des ventes DVF) : non versionnés, retéléchargés ici
+    **{f"geo/com_{d}.geojson": f"https://geo.api.gouv.fr/departements/{d}/communes?fields=code,nom&format=geojson&geometry=contour"
+       for d in DEPS_DVF},
     "openskimap/osm_aerialways.json": overpass('[out:json][timeout:180];way["aerialway"](44.1,3.6,45.9,6.55);out geom;'),
 }
 
@@ -76,7 +80,7 @@ ETAPES = [
      ["openskimap/ski_areas.csv", "openskimap/lifts.csv", "openskimap/osm_aerialways.json"], ["ref/stations_ski.json"]),
     ("accès ski", ["scripts/ski_access.py"], [], ["ski.json"]),           # si les stations ont changé
     ("ventes DVF", ["scripts/dvf_telecharger.py"], [], []),
-    ("prix DVF", ["../scripts/dvf_prix.py", "dvf_raw", "base", "prix.json"], ["étape ventes DVF"], ["prix.json", "ventes.json"]),
+    ("prix DVF", ["../scripts/dvf_prix.py", "dvf_raw", "base", "prix.json"], ["étape ventes DVF"] + [f"geo/com_{d}.geojson" for d in DEPS_DVF], ["prix.json", "ventes.json"]),
     ("handball", ["scripts/ind_sport.py"], ["sport/clubs-data-*.csv", "sport/communes_centres.json"], ["sport.json"]),
     ("proximités", ["scripts/ind_proximites.py", "--telecharger"], [], ["proximites.json"]),
     ("photos", ["scripts/photos_wikidata.py"], [], ["photos.json"]),

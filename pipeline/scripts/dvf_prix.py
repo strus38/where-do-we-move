@@ -122,7 +122,10 @@ stats["ventes_retenues"] = len(ventes)
 # vente par point-dans-polygone (geojson com_XX) a partir des coordonnees de la parcelle.
 polys = []  # (code, bbox, [rings])
 for dep in ("22", "29", "35", "38", "56", "85", "44", "53", "50", "26", "07", "42", "43", "69"):  # communes ajoutées autour de Rennes et de Tain-Tournon
-    for ft in json.load(open(os.path.join(base_dir, "geo", f"com_{dep}.geojson"), encoding="utf-8"))["features"]:
+    chemin = os.path.join(base_dir, "geo", f"com_{dep}.geojson")
+    if not os.path.exists(chemin):  # actualisation automatique : contours téléchargés dans sources/geo/
+        chemin = os.path.join(base_dir, "..", "sources", "geo", f"com_{dep}.geojson")
+    for ft in json.load(open(chemin, encoding="utf-8"))["features"]:
         g = ft["geometry"]
         parts = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
         rings = [ring for part in parts for ring in part]
