@@ -2,13 +2,21 @@
 
 Application web statique qui classe **1 999 communes** (Bretagne : 22, 29, 35, 56, plus les 32 communes de Loire-Atlantique, Mayenne et Manche à 50 km ou moins de Rennes ; Vendée : 85 ; Isère : 38)
 selon des critères que chacun peut ajouter, supprimer et régler : prix des maisons, accès à Paris,
-services (commerces, médecins, écoles…), fibre, risques naturels, climat, ski et soleil d'été en montagne.
+services (commerces, médecins, hôpitaux, écoles…), fibre, risques naturels, taxe foncière, délinquance enregistrée,
+climat, ski et soleil d'été en montagne, distance à un lieu choisi sur la carte.
 Toutes les données viennent de sources publiques citées ci-dessous.
 
 - L'interface est une carte plein écran : chaque commune est colorée selon vos règles (or = meilleur 10 %),
   un classement et une fiche par commune (jauges par règle, badges ❤️ 🔍 😐 ❌, carnet de notes).
 - Tout se passe dans le navigateur : critères et notes (❤️ / 🔍 / 😐 / ❌ + commentaire) sont gardés
   dans le `localStorage`. Rien n'est envoyé à un serveur.
+- 🧭 Un assistant de 4 questions crée les premières règles ; ensuite chaque règle a un histogramme et un curseur,
+  et ↶ annule la dernière modification.
+- 🃏 « Découvrir » montre les communes une par une (photo, faits clés) : on glisse pour donner un badge.
+- ⚖️ Le comparateur met jusqu'à 4 communes côte à côte ; 👫 le duel croise les badges de deux personnes
+  (échangés par lien `#duel=…`, sans les commentaires).
+- Chaque fiche a une photo (Wikimedia Commons, auteur et licence affichés) et la liste des ventes de maisons
+  2022-2025 (DVF, sans adresse). Le bouton 3D de la carte montre le relief.
 - Un jeu de critères se partage par lien (`#criteres=…` dans l'adresse).
 - Chaque fiche ouvre en un clic les maisons en vente dans la commune sur Leboncoin et Bien'ici (liens de recherche :
   aucune annonce n'est copiée ni stockée, il n'existe pas de données ouvertes des biens en vente).
@@ -18,7 +26,7 @@ Toutes les données viennent de sources publiques citées ci-dessous.
 
 | Dossier | Contenu |
 |---|---|
-| `site/` | Le site publié sur GitHub Pages : `index.html`, `style.css`, `js/engine.js` (moteur de critères, sans DOM), `js/app.js` (interface), `js/carte.js` (carte MapLibre), `data/communes.json` (indicateurs bruts par commune), `data/contours.json` (contours simplifiés) |
+| `site/` | Le site publié sur GitHub Pages : `index.html`, `style.css`, `js/engine.js` (moteur de critères, sans DOM), `js/app.js` (interface), `js/carte.js` (carte MapLibre), `js/assistant.js`, `js/decouvrir.js`, `js/comparer.js` (comparateur et duel), `js/ventes.js`, `js/dom.js` (outils communs), `data/communes.json` (indicateurs bruts par commune), `data/contours.json` (contours simplifiés), `data/photos.json` et `data/ventes/<dep>.json` (chargés à la demande) |
 | `pipeline/` | Calcul des indicateurs (Python) : `scripts/`, résultats intermédiaires dans `data/`, un `*_README.md` par thème (méthode, validation, limites) |
 | `tests/` | Tests du moteur (`node --test`), lancés par la CI avant chaque publication |
 | `.github/workflows/pages.yml` | Tests puis publication de `site/` sur GitHub Pages |
@@ -79,8 +87,10 @@ python3 -I pipeline/scripts/ski_access.py
 # 3. Indicateurs
 python3 -I pipeline/scripts/ind_services.py    # Insee BPE
 python3 -I pipeline/scripts/ind_territoire.py  # Arcep, CatNat, GASPAR (risques), Drees
+python3 -I pipeline/scripts/ind_vie_locale.py  # taxe foncière (REI), délinquance (SSMSI), IPS des écoles
+python3 -I pipeline/scripts/photos_wikidata.py # une photo par commune (Wikidata, Wikimedia Commons)
 # 4. Export pour le site
-python3 -I pipeline/scripts/export_site.py     # pipeline/data/*.json -> site/data/communes.json
+python3 -I pipeline/scripts/export_site.py     # pipeline/data/*.json -> site/data/ (communes, contours, photos, ventes)
 ```
 
 Prix (DVF), climat (Météo-France) et relief (IGN) ont leurs propres scripts, décrits dans
@@ -105,7 +115,13 @@ Licence Ouverte Etalab 2.0 :
 - Arcep, déploiements fibre par commune (2026 T2) — fibre ;
 - Arrêtés de catastrophe naturelle par commune et base GASPAR de Géorisques (DDRM, PPRN, AZI) — risques ;
 - API Découpage administratif (geo.api.gouv.fr) et altimétrie IGN — communes ajoutées autour de Rennes, codes postaux ;
-- Drees, Accessibilité potentielle localisée aux médecins généralistes (2024) — santé.
+- Drees, Accessibilité potentielle localisée aux médecins généralistes (2024) — santé ;
+- DGFiP, fichier REI 2025 — taux de taxe foncière ;
+- Ministère de l'Intérieur (SSMSI), délinquance enregistrée par commune 2016-2025 — cambriolages, violences ;
+- Ministère de l'Éducation nationale, indices de position sociale des écoles — IPS.
+
+CC0 : Wikidata — choix de la photo de chaque commune. Photos : Wikimedia Commons, licence propre à chaque fichier
+(auteur et licence affichés sous la photo). Relief 3D : Mapzen Terrain Tiles (AWS Open Data).
 
 ODbL :
 - SNCF Voyageurs, horaires SNCF (GTFS) — gares et temps de train vers Paris ;

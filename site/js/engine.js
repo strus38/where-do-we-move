@@ -7,6 +7,10 @@ const hMin = v => `${Math.floor(v / 60)} h ${String(Math.round(v % 60)).padStart
 const num = (v, dec = 0) => v.toLocaleString("fr-FR", {maximumFractionDigits: dec, minimumFractionDigits: 0});
 
 const ISERE = "Isère uniquement";
+export function kmVol(lat1, lon1, lat2, lon2) {
+  const dy = (lat2 - lat1) * 111.2, dx = (lon2 - lon1) * 111.2 * Math.cos((lat1 + lat2) / 2 * Math.PI / 180);
+  return Math.hypot(dx, dy);
+}
 const BPE = "Distance à vol d'oiseau de la mairie au plus proche, dans ou hors de la commune (Insee, BPE 2025). Par la route, compter 1,2 à 1,5 fois plus.";
 const CATNAT = "Nombre d'arrêtés de catastrophe naturelle publiés pour la commune (base GASPAR). Mesure les sinistres reconnus, pas l'exposition de chaque parcelle : consulter Géorisques.";
 const GASPAR = "Source : Géorisques, base GASPAR (novembre 2026).";
@@ -145,6 +149,22 @@ export const METRICS = [
   {id: "ens_ete", group: "Climat", label: "Ensoleillement d'été (Météo-France)", unit: "h/jour", op: "ge",
    fmt: v => `${num(v, 1)} h/jour`, desc: "Ordre de grandeur régional, peu de stations."},
 
+  {id: "tf_taux", group: "Vie locale", label: "Taux de taxe foncière (bâti)", unit: "%", op: "le", fmt: v => `${num(v, 1)} %`,
+   desc: "Taux applicable en 2025 : commune, intercommunalité, syndicats, taxe spéciale d'équipement et GEMAPI (DGFiP, fichier REI 2025), hors ordures ménagères. La taxe payée = ce taux × la valeur locative cadastrale du bien, qui varie beaucoup d'une maison à l'autre."},
+  {id: "cambriolages", group: "Vie locale", label: "Cambriolages de logement", unit: "‰ logements", op: "le", missing: "ignore",
+   fmt: v => `${num(v, 1)} pour 1 000 logements`,
+   desc: "Délinquance enregistrée par la police et la gendarmerie, moyenne 2023-2025 (ministère de l'Intérieur, SSMSI). Le ministère ne publie pas les petits nombres : la plupart des petites communes n'ont pas de valeur (la règle les ignore par défaut)."},
+  {id: "violences", group: "Vie locale", label: "Violences physiques hors cadre familial", unit: "‰ hab.", op: "le", missing: "ignore",
+   fmt: v => `${num(v, 1)} pour 1 000 habitants`,
+   desc: "Victimes enregistrées par la police et la gendarmerie, moyenne 2023-2025 (SSMSI). Petits nombres non publiés : la règle ignore par défaut les communes sans valeur. Les communes touristiques ou avec une gare sont souvent plus hautes."},
+  {id: "ips", group: "Vie locale", label: "Indice de position sociale des écoles", unit: "", op: "ge", missing: "ignore",
+   fmt: v => num(v, 1), ctx: d => `${d.ips_ecoles} école(s) de la commune`,
+   desc: "Moyenne de l'indice de position sociale (IPS) des écoles de la commune, rentrée 2024 (ministère de l'Éducation nationale). Il résume le milieu social des familles des élèves (moyenne nationale proche de 100) ; il ne mesure pas la qualité de l'enseignement."},
+
+  {id: "lieu_km", group: "Mon lieu", label: "Distance à mon lieu (travail, famille…)", unit: "km", op: "le", lieu: true, missing: "ignore",
+   value: (d, c) => (c.lieu ? kmVol(d.lat, d.lon, c.lieu.lat, c.lieu.lon) : null), fmt: v => `${num(v, 1)} km`,
+   desc: "Distance à vol d'oiseau entre la mairie et le point que vous placez sur la carte. Par la route, compter 1,2 à 1,5 fois plus."},
+
   {id: "pop", group: "Commune", label: "Population", unit: "hab.", op: "ge", fmt: v => `${num(v)} hab.`, desc: ""},
   {id: "alt", group: "Commune", label: "Altitude de la mairie", unit: "m", op: "le", fmt: v => `${num(v)} m`, desc: ""},
 ];
@@ -157,7 +177,7 @@ export const MISSING = {unknown: "compte comme « à vérifier »", ko: "élimin
 
 let nextId = 1;
 const C = o => ({id: o.id || "c" + nextId++, label: "", param: null, ideal: null, limit: null, scope: "all",
-  required: true, weight: 1, missing: "unknown", ...o});
+  required: true, weight: 1, missing: "unknown", lieu: null, ...o});
 
 export const PRESETS = {
   origine: {
@@ -177,9 +197,54 @@ export const PRESETS = {
   vide: {label: "Aucun critère (partir de zéro)", criteria: () => []},
 };
 
+// Assistant de départ : quelques réponses simples deviennent des règles ordinaires (modifiables ensuite).
+// r = {budget (€), surface (m²), acces (min ou null), paris (bool), cadre ("mer" | "montagne" | "tout"),
+//      priorites: ["sante", "ecoles", "commerces", "fibre", "risques", "calme", "impots"]}
+export const PRIORITES = {
+  sante: {label: "🩺 Médecin et hôpital proches", regles: [
+    {label: "Médecin généraliste", metric: "s_medecin", op: "le", ok: 5, limit: 10},
+    {label: "Hôpital ou clinique", metric: "s_hopital", op: "le", ok: 20, limit: 35}]},
+  ecoles: {label: "🎒 École et collège à côté", regles: [
+    {label: "École", metric: "s_ecole", op: "le", ok: 2, limit: 5},
+    {label: "Collège", metric: "s_college", op: "le", ok: 8, limit: 15}]},
+  commerces: {label: "🛒 Commerces à proximité", regles: [
+    {label: "Supermarché", metric: "s_supermarche", op: "le", ok: 5, limit: 10},
+    {label: "Boulangerie", metric: "s_boulangerie", op: "le", ok: 2, limit: 5}]},
+  fibre: {label: "📶 Fibre (télétravail)", regles: [
+    {label: "Fibre", metric: "fibre", op: "ge", ok: 80, limit: 50}]},
+  risques: {label: "🌊 Peu de risques naturels", regles: [
+    {label: "Inondations reconnues", metric: "catnat_inond", op: "le", ok: 2, limit: 5},
+    {label: "Risques naturels recensés", metric: "rq_nb", op: "le", ok: 3, limit: 5}]},
+  calme: {label: "🔒 Peu de cambriolages", regles: [
+    {label: "Cambriolages", metric: "cambriolages", op: "le", ok: 4, limit: 7, missing: "ignore"}]},
+  impots: {label: "💶 Taxe foncière modérée", regles: [
+    {label: "Taxe foncière", metric: "tf_taux", op: "le", ok: 40, limit: 50}]},
+  soleil: {label: "☀️ Étés chauds", regles: [
+    {label: "Jours chauds", metric: "j25", op: "ge", ok: 25, limit: 12, scope: "lowland"}]},
+};
+
+export function assistantCriteria(r = {}) {
+  const out = [];
+  const budget = finite(r.budget) ? r.budget : 400000, surface = finite(r.surface) ? r.surface : 120;
+  out.push(C({label: `Budget ${num(surface)} m²`, metric: "prix_maison", param: surface, op: "le",
+    ideal: Math.round(budget * 0.85 / 1000) * 1000, ok: budget, limit: Math.round(budget * 1.15 / 1000) * 1000}));
+  if (finite(r.acces)) out.push(C({label: "Gare ou aéroport", metric: "acces_min", op: "le", ok: r.acces, limit: r.acces + 15}));
+  if (r.paris) out.push(C({label: "Paris porte à porte", metric: "pap", op: "le", ok: 240, limit: 300, required: false, missing: "ignore"}));
+  if (r.cadre === "montagne") {
+    out.push(C({label: "Soleil d'été", metric: "sol_moy", op: "ge", ok: 9, limit: 8, scope: "mountain"}));
+    out.push(C({label: "Ski", metric: "ski_min", op: "le", ok: 30, limit: 45, scope: "mountain", required: false}));
+  }
+  for (const k of r.priorites || []) {
+    if (!propre(PRIORITES, k)) continue;
+    for (const x of PRIORITES[k].regles) out.push(C({required: false, ...x}));
+  }
+  out.push(C({label: "Offre de maisons", metric: "ventes_cible", op: "ge", ok: 15, limit: 5, required: false, weight: 0.5}));
+  return out;
+}
+
 export function newCriterion(metricId = "prix_maison", ok = 0) {
   const m = METRIC[metricId];
-  return C({label: m.label, metric: m.id, op: m.op, param: m.param ? m.param.def : null, ok});
+  return C({label: m.label, metric: m.id, op: m.op, param: m.param ? m.param.def : null, ok, missing: m.missing ?? "unknown"});
 }
 
 const finite = v => typeof v === "number" && Number.isFinite(v);
@@ -202,13 +267,22 @@ export function sanitizeCriteria(raw) {
       required: x.required !== false,
       weight: Math.min(10, Math.max(0, numOrNull(x.weight) ?? 1)),
       missing: propre(MISSING, x.missing) ? x.missing : "unknown",
+      lieu: m.lieu ? lieuPropre(x.lieu) : null,
     }));
   }
   return out;
 }
 
+// Point choisi sur la carte : France métropolitaine seulement, nom court.
+function lieuPropre(l) {
+  if (!l || typeof l !== "object") return null;
+  const lat = Number(l.lat), lon = Number(l.lon);
+  if (!(lat >= 41 && lat <= 51.5 && lon >= -5.5 && lon <= 10)) return null;
+  return {lat: Math.round(lat * 1e4) / 1e4, lon: Math.round(lon * 1e4) / 1e4, nom: typeof l.nom === "string" ? l.nom.slice(0, 60) : ""};
+}
+
 // Forme compacte pour le partage : sans id ni valeurs par défaut.
-const DEFAULTS = {param: null, ideal: null, limit: null, scope: "all", required: true, weight: 1, missing: "unknown"};
+const DEFAULTS = {param: null, ideal: null, limit: null, scope: "all", required: true, weight: 1, missing: "unknown", lieu: null};
 export function toPlain(criteria) {
   return criteria.map(({id, ...c}) => {
     const o = {};
@@ -237,7 +311,7 @@ export function decodeCriteria(str) {
 export function valueOf(crit, d) {
   const m = METRIC[crit.metric];
   if (!m) return null;
-  const v = m.value ? m.value(d, {surface: crit.param}) : d[m.id];
+  const v = m.value ? m.value(d, {surface: crit.param, lieu: crit.lieu}) : d[m.id];
   return finite(v) ? v : null;
 }
 

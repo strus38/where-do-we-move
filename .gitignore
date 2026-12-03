@@ -12,3 +12,6 @@ pipeline/data/raw_ski/
 __pycache__/
 node_modules/
 pipeline/data/sources/
+
+# Liste des ventes DVF : regénérée par dvf_prix.py, publiée découpée dans site/data/ventes/
+pipeline/data/ventes.json

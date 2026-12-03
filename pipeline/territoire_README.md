@@ -56,6 +56,19 @@ d'Ille-et-Vilaine, du Morbihan et des communes ajoutées, pour aucune du Finist�
 le Morbihan note l'inondation sans préciser le type (pas de `rq_crue`). Ces champs distinguent mal deux communes
 de départements différents. Les arrêtés CatNat tempête datent surtout de 1987 et 1999.
 
+## vie_locale.json : `scripts/ind_vie_locale.py`
+
+| Champ | Source |
+|---|---|
+| `tf_taux` | DGFiP, fichier REI 2025 (`data/sources/dgfip/REI-2025.zip`) : taux de taxe foncière bâtie applicable = commune (E12) + syndicats (E22) + intercommunalité (E32) + TSE (E52) + GEMAPI (E52gGEMAPI), hors ordures ménagères. Renseigné pour les 1 999 communes |
+| `cambriolages`, `violences` | Ministère de l'Intérieur (SSMSI), base communale de la délinquance enregistrée 2016-2025 (`data/sources/ssmsi/delinquance_com.csv.gz`) : moyenne 2023-2025 des taux pour 1 000 logements (cambriolages) ou 1 000 habitants (violences physiques hors cadre familial). Vide si une des trois années n'est pas diffusée (petits nombres) : environ 430 communes renseignées |
+| `ips`, `ips_ecoles` | Éducation nationale, IPS des écoles à partir de 2022 (`data/sources/education/ips_ecoles.csv`) : moyenne simple des écoles de la commune, rentrée la plus récente (2024-2025). 1 553 communes ont au moins une école |
+
+## photos.json : `scripts/photos_wikidata.py`
+
+Image principale (P18) de l'élément Wikidata de chaque commune (code Insee P374), vignette 960 px, auteur et licence
+lus dans Wikimedia Commons. Les 1 999 communes ont une image. Le site affiche l'auteur, la licence et le lien du fichier.
+
 **Non disponible** : jours de rafales ≥ 100 km/h et jours de pluie ≥ 50 mm. Ils figurent dans les fichiers
 mensuels Météo-France (MENSQ, champs NBJFXI28 et NBJRR50) déjà utilisés pour le climat, mais ces fichiers n'ont
 pas pu être retéléchargés depuis le réseau où ce calcul a été fait.

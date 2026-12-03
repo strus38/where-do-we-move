@@ -83,6 +83,7 @@ def main():
     relief, _ = charger("relief.json")
     services, serv_j = charger("services.json")
     terr, terr_j = charger("territoire.json")
+    vie, _ = charger("vie_locale.json")
     cps, _ = charger("base/codes_postaux.json", None)
 
     lignes = []
@@ -136,6 +137,10 @@ def main():
             "catnat": t.get("catnat_total"), "catnat_inond": t.get("catnat_inond"),
             "catnat_inond_rec": t.get("catnat_inond_recent"), "catnat_terrain": t.get("catnat_terrain"),
             "catnat_tempete": t.get("catnat_tempete"),
+            # Vie locale (DGFiP REI 2025, SSMSI 2023-2025, Éducation nationale IPS)
+            "tf_taux": (vie.get(code) or {}).get("tf_taux"), "cambriolages": (vie.get(code) or {}).get("cambriolages"),
+            "violences": (vie.get(code) or {}).get("violences"), "ips": (vie.get(code) or {}).get("ips"),
+            "ips_ecoles": (vie.get(code) or {}).get("ips_ecoles"),
         }
         # Risques recensés (Géorisques GASPAR) : 1 = oui, 0 = non
         for k in RISQUES:
@@ -155,13 +160,29 @@ def main():
         "catnat_recent_depuis": terr_j.get("meta", {}).get("catnat_recent_depuis"),
         "sources": ("DVF (DGFiP/Etalab), Météo-France, IGN RGE ALTI, geo.api.gouv.fr, SNCF (GTFS), DGAC, OurAirports, "
                     "OpenStreetMap / OpenSkiMap / OSRM, DGALN (loi Montagne), Insee BPE 2025, Arcep, "
-                    "CatNat (GASPAR), Drees (APL)"),
+                    "CatNat (GASPAR), Drees (APL), DGFiP (REI), SSMSI, Éducation nationale (IPS)"),
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"meta": meta, "communes": lignes}, f, ensure_ascii=False, separators=(",", ":"))
     print(OUT, len(lignes), "communes,", os.path.getsize(OUT) // 1024, "Ko")
     exporter_contours(os.path.join(os.path.dirname(OUT), "contours.json"))
+    exporter_annexes(os.path.dirname(OUT))
+
+
+def exporter_annexes(dossier):
+    """Fichiers chargés à la demande par le site : ventes DVF par département, photos."""
+    ventes, _ = charger("ventes.json")
+    os.makedirs(os.path.join(dossier, "ventes"), exist_ok=True)
+    for d in DEPS:
+        part = {c: v for c, v in ventes.items() if c.startswith(d)}
+        with open(os.path.join(dossier, "ventes", f"{d}.json"), "w", encoding="utf-8") as f:
+            json.dump(part, f, separators=(",", ":"))
+    print("ventes :", sum(map(len, ventes.values())), "ventes en", len(DEPS), "fichiers")
+    photos, _ = charger("photos.json")
+    with open(os.path.join(dossier, "photos.json"), "w", encoding="utf-8") as f:
+        json.dump(photos, f, ensure_ascii=False, separators=(",", ":"))
+    print("photos :", len(photos))
 
 
 if __name__ == "__main__":

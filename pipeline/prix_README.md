@@ -4,6 +4,9 @@
 - DVF géolocalisé (Etalab), https://files.data.gouv.fr/geo-dvf/latest/csv/<année>/departements/<dep>.csv.gz
   (version publiée en mai 2026).
 - Départements 22, 29, 35, 56, 85, 38, plus 44, 53, 50 (communes à 50 km ou moins de Rennes). Téléchargement : `scripts/dvf_telecharger.py` (fichiers nationaux annuels de data.gouv.fr, découpés par département). Années 2022, 2023, 2024, 2025 (complète, dernière mutation au 2025-12-31).
+- Le script écrit aussi `ventes.json` : la liste des ventes retenues par commune (mois, prix, surface, terrain),
+  **sans adresse ni parcelle** (les conditions d'utilisation de DVF interdisent la réidentification des personnes).
+  `export_site.py` la découpe par département dans `site/data/ventes/` (fenêtre « Voir les ventes » de la fiche).
 - Fichiers bruts : `dvf_raw/<année>_<dep>.csv.gz`. Script : `scripts/dvf_prix.py`
   (depuis `pipeline/data` : `python3 -I ../scripts/dvf_prix.py dvf_raw base prix.json`, stdlib uniquement, environ 1 min).
 

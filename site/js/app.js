@@ -1,32 +1,23 @@
 import {
   METRICS, METRIC, SCOPES, MISSING, PRESETS, newCriterion, sanitizeCriteria, encodeCriteria, decodeCriteria,
-  evaluateAll, formatValue, describeRule, toPlain,
+  evaluateAll, formatValue, describeRule, toPlain, valueOf, applies, level,
 } from "./engine.js";
 import {creerCarte} from "./carte.js";
+import {
+  $, el, nombre, lireJSON, ecrireJSON, REDUIT, MOBILE, BADGES, DEPN, STATUT, photoDe, figurePhoto,
+} from "./dom.js";
+import {ouvrirVentes} from "./ventes.js";
+import {ouvrirAssistant} from "./assistant.js";
+import {ouvrirDecouverte} from "./decouvrir.js";
+import {basculerComparaison, ouvrirComparaison, majPanier, ouvrirDuel, duelDepuisLien} from "./comparer.js";
 
 const CLE_CRITERES = "communes:criteres:v1";
 const CLE_AVIS = "communes:avis:v1";
-const BADGES = {1: ["❤️", "Coup de cœur"], 2: ["🔍", "À creuser"], 3: ["😐", "Bof"], 4: ["❌", "Non"]};
-const DEPN = {"22": "Côtes-d'Armor", "29": "Finistère", "35": "Ille-et-Vilaine", "56": "Morbihan", "85": "Vendée", "38": "Isère",
-  "44": "Loire-Atlantique", "53": "Mayenne", "50": "Manche"};
+const CLE_VU = "communes:assistant-vu:v1";
 const SYM = {ideal: "⭐", ok: "✅", limite: "⚠️", ko: "❌", inconnu: "❔"};
-const STATUT = {eligible: "éligible", limite: "à vérifier", exclue: "exclue"};
 const PAGE = 50;
-const REDUIT = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const MOBILE = () => matchMedia("(max-width: 760px)").matches;
-
-const $ = s => document.querySelector(s);
-const el = (tag, attrs = {}, ...enfants) => {
-  const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v);
-  }
-  for (const x of enfants) if (x != null) e.append(x);
-  return e;
-};
-const lireJSON = (cle, defaut) => { try { return JSON.parse(localStorage.getItem(cle)) ?? defaut; } catch { return defaut; } };
-const ecrireJSON = (cle, v) => { try { localStorage.setItem(cle, JSON.stringify(v)); } catch { /* stockage plein ou interdit */ } };
-const nombre = (v, dec = 0) => v.toLocaleString("fr-FR", {maximumFractionDigits: dec});
+// Indicateurs dont la ligne de la fiche ouvre la liste des ventes DVF
+const VERS_VENTES = new Set(["ventes", "ventes_cible", "prix_maison", "prix_m2", "tendance", "terrain_med", "surf_med"]);
 
 let DATA = [], PAR_CODE = new Map();
 let criteres = [];
@@ -63,7 +54,27 @@ function chargerCriteres() {
   return stockes ? sanitizeCriteria(stockes) : PRESETS.origine.criteria();
 }
 
+// Annuler : l'état d'avant chaque salve de modifications est empilé.
+let pileAnnuler = [], etatCourant = null, enAnnulation = false;
+const photographier = () => JSON.stringify(toPlain(criteres));
+function majAnnuler() { const b = $("#annuler-regle"); if (b) b.disabled = !pileAnnuler.length; }
+function annuler() {
+  const etat = pileAnnuler.pop();
+  if (etat == null) return;
+  enAnnulation = true;
+  criteres = sanitizeCriteria(JSON.parse(etat));
+  dessinerCriteres();
+  criteresModifies();
+  enAnnulation = false;
+  majAnnuler();
+  majLieu();
+}
+function majLieu() { carte?.marquerLieu(criteres.find(c => c.lieu)?.lieu || null); }
+
 function criteresModifies() {
+  if (!enAnnulation && retour == null && etatCourant != null) { pileAnnuler.push(etatCourant); pileAnnuler = pileAnnuler.slice(-30); }
+  etatCourant = photographier();
+  majAnnuler();
   ecrireJSON(CLE_CRITERES, toPlain(criteres));
   if (depuisLien) {  // les règles du lien deviennent les miennes : on retire le lien de l'adresse
     depuisLien = false;
@@ -99,6 +110,7 @@ function optionsIndicateurs(select, choisi) {
 
 function mediane(metricId) {
   if (METRIC[metricId]?.bool) return 0;  // oui / non : par défaut, « non » exigé
+  if (METRIC[metricId]?.lieu) return 30;  // mon lieu : 30 km par défaut, avant même de placer le point
   const vals = DATA.map(d => d[metricId]).filter(v => typeof v === "number").sort((a, b) => a - b);
   return vals.length ? vals[Math.floor(vals.length / 2)] : 0;
 }
@@ -137,6 +149,7 @@ function carteCritere(c, ouvert) {
     criteres = criteres.filter(x => x !== c);
     dessinerCriteres();
     criteresModifies();
+    majLieu();
   });
 
   const f = name => form.querySelector(`[name=${name}]`);
@@ -155,12 +168,73 @@ function carteCritere(c, ouvert) {
     f("scope").value = c.scope;
     f("required").value = c.required ? "1" : "0";
     f("missing").value = c.missing;
+    const lieu = form.querySelector(".lieu");
+    lieu.hidden = !m.lieu;
+    lieu.querySelector(".lieu-nom").textContent = c.lieu ? `📍 ${c.lieu.nom || "point choisi"}` : "Aucun lieu : placez-le sur la carte.";
+    dessinerHisto();
   };
+  // Histogramme des valeurs (communes concernées par la règle) avec un curseur pour le seuil « ok ».
+  const curseur = el("input", {type: "range", "aria-label": "Seuil ok"});
+  const boiteSvg = el("div", {class: "histo-barres"}), texteHisto = el("p", {class: "histo-txt"});
+  form.querySelector(".histo").append(boiteSvg, curseur, texteHisto);
+  let bornes = [0, 1];
+  curseur.addEventListener("input", () => {
+    const [lo, hi] = bornes, brut = +curseur.value;
+    const pasRond = 10 ** Math.max(0, Math.floor(Math.log10(Math.abs(hi - lo) || 1)) - 2);
+    const nouveau = Math.round(brut / pasRond) * pasRond, delta = nouveau - c.ok;
+    // Idéal et « à vérifier » suivent le seuil : la règle garde sa forme.
+    for (const k of ["ideal", "limit"]) if (c[k] != null) { c[k] = Math.round((c[k] + delta) / pasRond) * pasRond; f(k).value = String(c[k]); }
+    f("ok").value = String(nouveau);
+    f("ok").dispatchEvent(new Event("input", {bubbles: true}));
+  });
+  const dessinerHisto = () => {
+    const boite = form.querySelector(".histo"), m = METRIC[c.metric];
+    if (m.bool || (m.lieu && !c.lieu)) { boite.hidden = true; return; }
+    const vals = DATA.filter(d => applies(c, d)).map(d => valueOf(c, d)).filter(v => v != null).sort((a, b) => a - b);
+    if (vals.length < 5) { boite.hidden = true; return; }
+    boite.hidden = false;
+    const q = k => vals[Math.min(vals.length - 1, Math.floor(k * vals.length))];
+    let lo = Math.min(q(0.01), c.ok), hi = Math.max(q(0.99), c.ok);
+    if (hi === lo) hi = lo + 1;
+    // Pendant un glissement, on garde l'échelle : sinon le curseur fuirait sous le doigt.
+    if (document.activeElement === curseur) [lo, hi] = bornes; else bornes = [lo, hi];
+    const N = 36, pas = (hi - lo) / N, bacs = new Array(N).fill(0);
+    for (const v of vals) bacs[Math.max(0, Math.min(N - 1, Math.floor((v - lo) / pas)))]++;
+    const max = Math.max(...bacs), passe = vals.filter(v => ["ideal", "ok"].includes(level(c, v))).length;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", `0 0 ${N * 10} 48`);
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.innerHTML = bacs.map((n, i) => {
+      const h = n ? Math.max(1.5, 46 * n / max) : 0;
+      return `<rect x="${i * 10 + 1}" y="${48 - h}" width="8" height="${h}" class="b-${level(c, lo + (i + 0.5) * pas)}"/>`;
+    }).join("");
+    if (document.activeElement !== curseur) {
+      Object.assign(curseur, {min: String(lo), max: String(hi), step: String((hi - lo) / 400)});
+      curseur.value = String(c.ok);
+    }
+    boiteSvg.replaceChildren(svg);
+    texteHisto.textContent = `${nombre(passe)} commune${passe > 1 ? "s" : ""} sur ${nombre(vals.length)} tiennent le seuil « ok » · glissez pour le changer`;
+  };
+  form.querySelector(".placer-lieu").addEventListener("click", () => {
+    if (!carte) { toast("Carte indisponible"); return; }
+    if (MOBILE()) ouvrirPanneau("panneau-regles", false);
+    toast("📍 Cliquez sur la carte", "à l'endroit de votre travail, de votre famille…");
+    carte.attendreClic(ll => {
+      const proche = DATA.reduce((best, d) => { const k = (d.lat - ll.lat) ** 2 + ((d.lon - ll.lng) * 0.68) ** 2; return k < best[0] ? [k, d] : best; }, [Infinity, null]);
+      const nom = proche[1] && proche[0] < 0.01 ? proche[1].n : `${ll.lat.toFixed(3)}, ${ll.lng.toFixed(3)}`;
+      c.lieu = {lat: Math.round(ll.lat * 1e4) / 1e4, lon: Math.round(ll.lng * 1e4) / 1e4, nom};
+      carte.marquerLieu(c.lieu);
+      remplir(); tete();
+      criteresModifies();
+      if (MOBILE()) ouvrirPanneau("panneau-regles", true);
+    });
+  });
   remplir();
 
   let minuteur;
   form.addEventListener("input", e => {
     const name = e.target.name;
+    if (!name) return;  // curseur de l'histogramme : il passe par le champ « ok »
     if (name === "metric") {  // nouvel indicateur : seuils repris de la médiane, sens par défaut
       const m = METRIC[e.target.value];
       if (!c.label || c.label === METRIC[c.metric].label) c.label = m.label;
@@ -184,6 +258,7 @@ function carteCritere(c, ouvert) {
     const msg = verifier(c);
     err.hidden = !msg; err.textContent = msg || "";
     tete();
+    dessinerHisto();
     clearTimeout(minuteur);
     minuteur = setTimeout(criteresModifies, 250);
   });
@@ -375,6 +450,10 @@ function dessinerFiche(d, neuve = false) {
   if (neuve) corps.scrollTop = 0;
   corps.classList.toggle("entree", neuve && !REDUIT);
 
+  const photo = el("div", {class: "photo sans-photo", text: "📷"});
+  corps.append(photo);
+  photoDe(d.c).then(p => { if (ficheCode === d.c && photo.isConnected) photo.replaceWith(figurePhoto(p, d.n)); });
+
   const tags = [DEPN[d.d], d.pop ? nombre(d.pop) + " hab." : null, `${d.alt} m`,
     d.m ? "🏔️ montagne" : d.zm ? "⛰️ vallée (zone montagne)" : null, d.ile ? "⛴️ île" : null].filter(Boolean);
   corps.append(el("div", {class: "fiche-tete"},
@@ -395,6 +474,15 @@ function dessinerFiche(d, neuve = false) {
       el("span", {class: "badge-icone", text: BADGES[n][0]}), el("span", {text: BADGES[n][1]})));
   }
   corps.append(badges);
+  const bComp = el("button", {type: "button", class: "comparer-bouton"});
+  const majComp = () => {
+    const dans = basculerComparaison.contient(d.c);
+    bComp.textContent = dans ? "⚖️ Dans le comparateur ✓" : "⚖️ Comparer";
+    bComp.setAttribute("aria-pressed", String(dans));
+  };
+  bComp.addEventListener("click", () => { basculerComparaison(api, d); majComp(); });
+  majComp();
+  corps.append(bComp);
 
   // Biens en vente : liens vers les sites d'annonces, déjà filtrés sur la commune (aucune donnée n'est envoyée ni lue ici)
   if (d.cp) {
@@ -406,18 +494,28 @@ function dessinerFiche(d, neuve = false) {
       el("a", {href: lbc, target: "_blank", rel: "noopener", class: "bouton-annonce", text: "Leboncoin ↗"}),
       el("a", {href: bienici, target: "_blank", rel: "noopener", class: "bouton-annonce", text: "Bien'ici ↗"})));
   }
+  const bVentes = el("button", {type: "button", class: "bouton-ventes", text: `📊 Voir les ${nombre(d.ventes ?? 0)} ventes de maisons 2022-2025 (prix réels, DVF)`});
+  bVentes.addEventListener("click", () => ouvrirVentes(api, d));
+  corps.append(bVentes);
 
   // Règles : une barre par règle
   const stats = el("ul", {class: "stats"});
   for (const x of r.res) {
     const m = METRIC[x.c.metric];
     const ctx = x.v != null && m.ctx ? m.ctx(d) : "";
-    stats.append(el("li", {class: "stat l-" + x.l, title: describeRule(x.c)},
+    const versVentes = VERS_VENTES.has(m.id);
+    const li = el("li", {class: "stat l-" + x.l + (versVentes ? " cliquable" : ""), title: versVentes ? "Voir les ventes" : describeRule(x.c),
+      role: versVentes ? "button" : null, tabindex: versVentes ? "0" : null},
       el("div", {class: "stat-tete"},
         el("span", {text: `${SYM[x.l]} ${x.c.label}`}),
         el("b", {text: formatValue(x.c, x.v)})),
       el("div", {class: "jauge"}, el("i", {style: `width:${Math.round(100 * x.s)}%`})),
-      el("small", {text: (ctx ? ctx + " · " : "") + describeRule(x.c) + (x.c.required ? "" : " · bonus")})));
+      el("small", {text: (ctx ? ctx + " · " : "") + describeRule(x.c) + (x.c.required ? "" : " · bonus") + (versVentes ? " · voir les ventes ›" : "")}));
+    if (versVentes) {
+      li.addEventListener("click", () => ouvrirVentes(api, d));
+      li.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ouvrirVentes(api, d); } });
+    }
+    stats.append(li);
   }
   if (!r.res.length) stats.append(el("li", {class: "aide", text: "Aucune règle ne s'applique à cette commune."}));
   corps.append(el("h3", {text: "Vos règles"}), stats);
@@ -433,7 +531,7 @@ function dessinerFiche(d, neuve = false) {
     const ctx = m.ctx && m.ctx(d);
     (parGroupe[m.group] ??= []).push(el("tr", {}, el("td", {text: m.label}), el("td", {text: m.fmt(v) + (ctx ? ` (${ctx})` : "")})));
   }
-  const ICONES = {Prix: "💶", "Accès": "🚄", Services: "🏪", Risques: "🌧️", Montagne: "🎿", Climat: "☀️", Commune: "📍"};
+  const ICONES = {Prix: "💶", "Accès": "🚄", Services: "🏪", Risques: "🌧️", Montagne: "🎿", Climat: "☀️", Commune: "📍", "Vie locale": "🏘️"};
   corps.append(el("h3", {text: "Tout savoir"}));
   for (const [g, lignes] of Object.entries(parGroupe)) {
     corps.append(el("details", {class: "donnees"}, el("summary", {text: `${ICONES[g] || ""} ${g}`}), el("table", {}, ...lignes)));
@@ -450,16 +548,9 @@ function dessinerFiche(d, neuve = false) {
     el("a", {href: `https://fr.wikipedia.org/wiki/Special:Search?search=${enc(d.n + " commune " + DEPN[d.d])}`, target: "_blank", rel: "noopener", text: "📖 Wikipédia"})));
 
   const enregistrer = (nouvelle) => {
-    const commentaire = ta.value.trim();
-    if (note == null && !commentaire) delete avis[d.c];
-    else avis[d.c] = {note, commentaire, maj: new Date().toISOString(), nom: d.n};
-    ecrireJSON(CLE_AVIS, avis);
+    sauverAvis(d, note, ta.value.trim());
     etat.textContent = "Enregistré ✓";
     clearTimeout(etat._t); etat._t = setTimeout(() => (etat.textContent = ""), 1800);
-    const li = document.querySelector(`#liste [data-c="${d.c}"] .marque`);
-    if (li) li.textContent = marqueAvis(avis[d.c]);
-    majCarte();
-    majBadges();
     if (nouvelle) {
       const nb = Object.entries(avis).filter(([c, x]) => x.note === nouvelle && PAR_CODE.has(c)).length;
       toast(`${BADGES[nouvelle][0]} ${BADGES[nouvelle][1]} : ${d.n}`, `${nb} commune${nb > 1 ? "s" : ""} dans cette collection`);
@@ -476,6 +567,36 @@ function dessinerFiche(d, neuve = false) {
   ta.addEventListener("input", () => { clearTimeout(minuteur); minuteur = setTimeout(() => enregistrer(null), 600); });
   ta.addEventListener("blur", () => { clearTimeout(minuteur); enregistrer(null); });
 }
+
+function sauverAvis(d, note, commentaire) {
+  if (note == null && !commentaire) delete avis[d.c];
+  else avis[d.c] = {note, commentaire, maj: new Date().toISOString(), nom: d.n};
+  ecrireJSON(CLE_AVIS, avis);
+  const li = document.querySelector(`#liste [data-c="${d.c}"] .marque`);
+  if (li) li.textContent = marqueAvis(avis[d.c]);
+  majCarte();
+  majBadges();
+}
+
+// Ce que les autres modules (assistant, découverte, comparateur, ventes) peuvent lire et faire.
+const api = {
+  get DATA() { return DATA; },
+  PAR_CODE,
+  resultat: c => eval_.results.get(c),
+  rang: c => rangs.get(c),
+  get nbEligibles() { return nbEligibles; },
+  get criteres() { return criteres; },
+  get filtre() { return filtre; },
+  avis: c => avis[c],
+  tousAvis: () => avis,
+  noter(d, note) { sauverAvis(d, note, avis[d.c]?.commentaire || ""); if (ficheCode === d.c) dessinerFiche(d); },
+  ouvrirFiche, toast, mediane,
+  remplacerCriteres(liste) { criteres = liste; dessinerCriteres(); criteresModifies(); },
+  choisirRelief(v) { document.querySelector(`.groupe[data-g="m"] button[data-v="${v}"]`)?.click(); },
+  choisirZone(z) { document.querySelector(`.zones button[data-z="${z}"]`)?.click(); },
+  ouvrirPanneau,
+  get carte() { return carte; },
+};
 
 // ---------- Badges : collection, export / import ----------
 function majBadges() {
@@ -696,10 +817,28 @@ async function demarrer() {
   ouvrirPanneau("panneau-regles", innerWidth >= 1200);
   ouvrirPanneau("panneau-classement", !MOBILE());
 
+  $("#ouvrir-assistant").addEventListener("click", () => ouvrirAssistant(api));
+  $("#annuler-regle").addEventListener("click", annuler);
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "z" && !e.target.closest("input, textarea, select") && !document.querySelector("dialog[open]")) {
+      e.preventDefault(); annuler();
+    }
+  });
+  $("#ouvrir-decouvrir").addEventListener("click", () => ouvrirDecouverte(api));
+  $("#ouvrir-comparer").addEventListener("click", () => ouvrirComparaison(api));
+  $("#ouvrir-duel").addEventListener("click", () => { $("#collection").close(); ouvrirDuel(api); });
+  majPanier(api);
+
   eval_ = evaluateAll(DATA, criteres);
   dessinerCriteres();
   recalculer();
+  etatCourant = photographier();
   if (depuisLien) toast("🔗 Règles partagées chargées", "Vos propres règles restent enregistrées.");
+  // Première visite (aucune règle enregistrée, pas de lien) : l'assistant se présente.
+  if (!duelDepuisLien(api) && !depuisLien && localStorage.getItem(CLE_CRITERES) == null && !lireJSON(CLE_VU, false)) {
+    ecrireJSON(CLE_VU, true);
+    ouvrirAssistant(api, {premiere: true});
+  }
 
   // Carte (après la liste : la page reste utilisable si la carte ne se charge pas)
   try {
@@ -712,6 +851,7 @@ async function demarrer() {
       surClic: code => ouvrirFiche(PAR_CODE.get(code), false),
     });
     majCarte();
+    majLieu();
     carte.allerA(filtre.z);
     addEventListener("resize", () => carte.redimensionner());
   } catch (e) {
@@ -721,6 +861,7 @@ async function demarrer() {
 
 // Un lien partagé collé dans un onglet déjà ouvert ne recharge pas la page : on relit les règles.
 addEventListener("hashchange", () => {
+  if (DATA.length && duelDepuisLien(api)) return;
   const m = location.hash.match(/[#&]criteres=([\w-]+)/);
   const c = m && decodeCriteria(m[1]);
   if (!c || !DATA.length) return;

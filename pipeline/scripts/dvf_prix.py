@@ -111,7 +111,7 @@ for mid, m in muts.items():
         stats["rejet_prix_m2"] += 1
         continue
     code = m["communes"].most_common(1)[0][0]
-    ventes.append({"code": code, "anciens": m["anciens"], "annee": int(m["date"][:4]),
+    ventes.append({"code": code, "anciens": m["anciens"], "annee": int(m["date"][:4]), "mois": m["date"][:7],
                    "prix": prix, "surf": surf, "terrain": terrain, "pm2": pm2,
                    "lonlat": m.get("lonlat"), "pid": next(iter(m["maisons"]))[0]})
 stats["ventes_retenues"] = len(ventes)
@@ -193,6 +193,16 @@ for v in ventes:
 
 def med(xs):
     return round(median(xs)) if xs else None
+
+# --- liste des ventes retenues, par commune (fiche du site : « voir les ventes »)
+# Sans adresse ni parcelle : les conditions d'utilisation de DVF interdisent la réidentification des personnes.
+# [mois, prix €, surface bâtie m², terrain m²], de la plus récente à la plus ancienne.
+with open(os.path.join(os.path.dirname(out_json), "ventes.json"), "w", encoding="utf-8") as fv:
+    json.dump({"meta": {"source": "DVF (DGFiP / Etalab), ventes de maisons seules retenues pour les prix ; sans adresse",
+                        "champs": ["mois", "prix", "surface", "terrain"]},
+               "communes": {c: sorted(([v["mois"], round(v["prix"]), round(v["surf"]), round(v["terrain"])] for v in vs),
+                                      reverse=True) for c, vs in sorted(par_commune.items())}},
+              fv, ensure_ascii=False, separators=(",", ":"))
 
 last = max(annees)
 communes = {}

@@ -82,7 +82,50 @@ export async function creerCarte({conteneur, contours, padding, surSurvol, surCl
     map.getCanvas().style.cursor = "";
     surSurvol(null);
   });
-  map.on("click", "communes-fond", e => { const code = e.features[0]?.properties.c; if (code) surClic(code); });
+  // Un clic choisit une commune, sauf quand l'utilisateur place « mon lieu » : le prochain clic donne alors le point.
+  let attente = null;
+  map.on("click", e => {
+    if (attente) { const f = attente; attente = null; map.getCanvas().style.cursor = ""; f(e.lngLat); return; }
+    const code = map.queryRenderedFeatures(e.point, {layers: ["communes-fond"]})[0]?.properties.c;
+    if (code) surClic(code);
+  });
+
+  // Relief 3D (bouton ⛰️) : tuiles d'altitude ouvertes Mapzen Terrain Tiles (AWS Open Data, encodage terrarium).
+  let relief = false;
+  const basculer3D = bouton => {
+    relief = !relief;
+    if (relief && !map.getSource("dem")) {
+      const src = {type: "raster-dem", encoding: "terrarium", tileSize: 256, maxzoom: 14,
+        tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+        attribution: "Relief : Mapzen Terrain Tiles (AWS Open Data)"};
+      map.addSource("dem", src);
+      map.addSource("dem-ombre", {...src});
+      map.addLayer({id: "ombrage", type: "hillshade", source: "dem-ombre",
+        paint: {"hillshade-exaggeration": 0.45, "hillshade-shadow-color": "#000000", "hillshade-highlight-color": "#64748b"}}, "communes-fond");
+    }
+    if (map.getLayer("ombrage")) map.setLayoutProperty("ombrage", "visibility", relief ? "visible" : "none");
+    map.setTerrain(relief ? {source: "dem", exaggeration: 1.5} : null);
+    if (relief) { map.dragRotate.enable(); map.touchZoomRotate.enableRotation(); map.touchPitch.enable(); }
+    else { map.dragRotate.disable(); map.touchZoomRotate.disableRotation(); }
+    map.easeTo({pitch: relief ? 62 : 0, bearing: relief ? -15 : 0, duration: reduit ? 0 : 1400});
+    bouton.classList.toggle("actif", relief);
+    bouton.setAttribute("aria-pressed", String(relief));
+  };
+  map.addControl({
+    onAdd() {
+      const div = document.createElement("div");
+      div.className = "maplibregl-ctrl maplibregl-ctrl-group";
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "bouton-3d"; b.textContent = "3D";
+      b.title = "Relief en 3D (glisser avec le bouton droit ou deux doigts pour tourner)";
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => basculer3D(b));
+      div.append(b);
+      return div;
+    },
+    onRemove() {},
+  }, "bottom-right");
+  let marqueur = null;
 
   // Halo de la commune choisie qui « respire » (sauf si l'utilisateur préfère moins d'animations).
   let t0 = performance.now();
@@ -118,6 +161,14 @@ export async function creerCarte({conteneur, contours, padding, surSurvol, surCl
         type: "Feature", properties: {note}, geometry: {type: "Point", coordinates: [d.lon, d.lat]}}))});
     },
     redimensionner() { map.resize(); },
+    attendreClic(f) { attente = f; map.getCanvas().style.cursor = f ? "crosshair" : ""; },
+    marquerLieu(lieu) {
+      marqueur?.remove(); marqueur = null;
+      if (!lieu) return;
+      const e = document.createElement("div");
+      e.className = "marqueur-lieu"; e.textContent = "📍"; e.title = lieu.nom || "Mon lieu";
+      marqueur = new ml.Marker({element: e, anchor: "bottom"}).setLngLat([lieu.lon, lieu.lat]).addTo(map);
+    },
   };
   return api;
 }

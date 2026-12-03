@@ -51,6 +51,10 @@
    <button type="button" id="revenir">Revenir à mes règles</button>
   </div>
   <div class="actions">
+   <button type="button" id="ouvrir-assistant" class="primaire">🧭 Assistant</button>
+   <button type="button" id="annuler-regle" disabled title="Annuler la dernière modification (Ctrl+Z)">↶ Annuler</button>
+  </div>
+  <div class="actions">
    <select id="preset" aria-label="Jeu de règles prédéfini"></select>
    <button type="button" id="appliquer-preset">Charger</button>
    <button type="button" id="copier-lien" title="Copier un lien qui contient vos règles">🔗 Partager</button>
@@ -97,6 +101,8 @@
 <nav class="dock" aria-label="Panneaux">
  <button type="button" data-ouvrir="panneau-regles">⚙️<span>Règles</span></button>
  <button type="button" data-ouvrir="panneau-classement">🏆<span>Classement</span></button>
+ <button type="button" id="ouvrir-decouvrir" class="vedette">🃏<span>Découvrir</span></button>
+ <button type="button" id="ouvrir-comparer" hidden>⚖️<span>Comparer <b>0</b></span></button>
  <button type="button" id="ouvrir-collection">🎖️<span>Mes badges <b id="nb-badges">0</b></span></button>
  <button type="button" id="ouvrir-aide">❔<span>Méthode</span></button>
 </nav>
@@ -114,6 +120,7 @@
  <p class="aide">Vos badges et commentaires restent dans ce navigateur : rien n'est envoyé. Exportez-les pour les sauvegarder ou les passer sur un autre appareil.</p>
  <div id="collection-corps"></div>
  <div class="actions">
+  <button type="button" id="ouvrir-duel">👫 Duel à deux</button>
   <button type="button" id="exporter-avis">⬇ Exporter</button>
   <label class="bouton">⬆ Importer<input type="file" id="importer-avis" accept="application/json,.json" hidden></label>
   <span id="etat-avis" class="etat" aria-live="polite"></span>
@@ -123,7 +130,7 @@
 <dialog id="aide" aria-labelledby="titre-aide">
  <div class="dialog-tete"><h2 id="titre-aide">❔ Méthode, sources et limites</h2><button type="button" class="fermer" data-fermer-dialog aria-label="Fermer">✕</button></div>
  <ul class="methode">
-  <li><b>Comment jouer</b> : réglez vos règles à gauche ; la carte et le classement se mettent à jour. Cliquez une commune pour voir sa fiche et lui donner un badge (❤️ coup de cœur, 🔍 à creuser, 😐 bof, ❌ non). Vos règles se partagent par lien.</li>
+  <li><b>Comment jouer</b> : 🧭 l'assistant pose 4 questions et crée vos règles ; ajustez-les ensuite à gauche (↶ pour annuler), la carte et le classement suivent. Cliquez une commune pour sa fiche et donnez-lui un badge (❤️ coup de cœur, 🔍 à creuser, 😐 bof, ❌ non), ou passez-les en revue une par une avec 🃏 Découvrir. ⚖️ compare jusqu'à 4 communes ; 👫 Duel (dans Mes badges) croise vos badges avec ceux d'un ou une partenaire. « Distance à mon lieu » place un point (travail, famille) sur la carte. Le bouton 3D de la carte montre le relief.</li>
   <li><b>À lire d'abord</b> : tout est calculé à l'échelle de la commune, au point de la mairie. C'est une aide pour repérer où chercher, pas un avis sur un bien.</li>
   <li><b>Prix</b> : DVF (ventes notariées) 2022-2025, maisons seules ; médiane €/m². Lissé sur les communes voisines quand moins de 5 ventes. Un €/m² médian appliqué à une grande surface surestime souvent le prix.</li>
   <li><b>Accès</b> : temps de route OSRM sur les données OpenStreetMap, en circulation fluide (souvent 10 à 25 % trop optimistes). Gares : au moins un train direct par jour vers Paris dans les horaires SNCF (GTFS, déc. 2026-mai 2027). Aéroports : trafic toute l'année et ≥ 50 000 passagers (DGAC 2025). Îles sans pont : accès non calculé.</li>
@@ -131,11 +138,14 @@
   <li><b>Climat</b> : Météo-France, données mensuelles 2011-2025, interpolées avec correction d'altitude. Le modèle ignore la distance à la mer : prudence sur le littoral.</li>
   <li><b>Services et risques</b> : distances à vol d'oiseau aux équipements (Insee BPE 2025) ; fibre (Arcep, 2026 T2) ; accès aux médecins (APL Drees 2024) ; arrêtés de catastrophe naturelle et risques listés par commune dans les dossiers départementaux des risques majeurs, plans de prévention et atlas des zones inondables (Géorisques, base GASPAR). Ils décrivent la commune, pas un terrain : consulter Géorisques pour un bien précis. Chaque préfecture remplit son dossier à sa façon (ex. tempête notée partout en Ille-et-Vilaine, nulle part en Vendée).</li>
   <li><b>Périmètre</b> : Bretagne (22, 29, 35, 56), Vendée, Isère, et les 32 communes de Loire-Atlantique, Mayenne et Manche dont la mairie est à 50 km ou moins de Rennes (rangées avec la Bretagne).</li>
-  <li><b>Biens en vente</b> : les boutons de la fiche ouvrent Leboncoin et Bien'ici filtrés sur la commune. Il n'existe pas de données ouvertes des annonces : rien n'est copié ici.</li>
+  <li><b>Biens en vente</b> : les boutons de la fiche ouvrent Leboncoin et Bien'ici filtrés sur la commune. Il n'existe pas de données ouvertes des annonces : rien n'est copié ici. « Voir les ventes » liste les ventes passées (DVF) sans leur adresse, comme le demandent les conditions d'utilisation de DVF.</li>
+  <li><b>Vie locale</b> : taxe foncière bâtie 2025, taux cumulé commune + intercommunalité + syndicats + TSE + GEMAPI (DGFiP, REI) ; cambriolages et violences physiques hors famille enregistrés par la police et la gendarmerie, moyenne 2023-2025 (ministère de l'Intérieur, SSMSI ; petits nombres non publiés) ; indice de position sociale des écoles, rentrée 2024 (Éducation nationale), qui décrit le milieu social des familles, pas la qualité de l'enseignement.</li>
+  <li><b>Photos</b> : image principale de la commune sur Wikidata, hébergée par Wikimedia Commons ; auteur et licence sous chaque photo. Relief 3D : Mapzen Terrain Tiles (AWS Open Data).</li>
   <li><b>Sources et licences</b> : Licence Ouverte Etalab 2.0 pour DVF (DGFiP / Etalab), Météo-France, RGE ALTI (IGN), geo.api.gouv.fr, DGAC, DGALN, Insee, Arcep, Drees et la base GASPAR ;
+   DGFiP (REI), SSMSI et Éducation nationale ; CC0 pour Wikidata ; licences propres à chaque photo Wikimedia Commons ;
    ODbL pour les horaires SNCF (GTFS) et les données © contributeurs OpenStreetMap / OpenSkiMap (stations de ski, temps de route OSRM) ; domaine public pour OurAirports.
    Fond de carte : OpenFreeMap, © OpenMapTiles, © contributeurs OpenStreetMap. Bibliothèque de carte : MapLibre GL JS.</li>
-  <li><b>Vie privée</b> : aucune donnée personnelle n'est envoyée. Le fond de carte et la bibliothèque sont chargés depuis unpkg.com et tiles.openfreemap.org.</li>
+  <li><b>Vie privée</b> : aucune donnée personnelle n'est envoyée. Le fond de carte et la bibliothèque sont chargés depuis unpkg.com et tiles.openfreemap.org, les photos depuis Wikimedia Commons, le relief 3D (si vous l'activez) depuis Amazon S3.</li>
   <li>Méthode détaillée et scripts : dossier <code>pipeline/</code> du dépôt (un README par thème).</li>
  </ul>
 </dialog>
@@ -155,6 +165,8 @@
    <label class="large">Indicateur <select name="metric"></select></label>
    <p class="desc"></p>
    <label class="param">Surface (m²) <input name="param" type="number" step="any"></label>
+   <div class="lieu large" hidden><span class="lieu-nom"></span><button type="button" class="placer-lieu">📍 Placer sur la carte</button></div>
+   <div class="histo large" aria-hidden="true"></div>
    <label>Sens <select name="op"><option value="le">plus bas = mieux (≤)</option><option value="ge">plus haut = mieux (≥)</option></select></label>
    <label>Idéal <input name="ideal" type="number" step="any" placeholder="facultatif"></label>
    <label>Ok <input name="ok" type="number" step="any" required></label>

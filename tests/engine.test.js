@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
   PRESETS, METRIC, evaluate, evaluateAll, level, closeness, sanitizeCriteria,
-  encodeCriteria, decodeCriteria, newCriterion,
+  encodeCriteria, decodeCriteria, newCriterion, assistantCriteria, toPlain, valueOf,
 } from "../site/js/engine.js";
 
 const DATA = JSON.parse(fs.readFileSync(new URL("../site/data/communes.json", import.meta.url), "utf8")).communes;
@@ -17,7 +17,7 @@ test("les données couvrent 1 999 communes avec les champs attendus", () => {
     assert.ok(["Bretagne", "Vendée", "Isère"].includes(d.z));
   }
   // chaque indicateur sans paramètre existe dans au moins une commune
-  for (const m of Object.values(METRIC)) if (!m.param) assert.ok(DATA.some(d => typeof d[m.id] === "number"), m.id);
+  for (const m of Object.values(METRIC)) if (!m.param && !m.lieu) assert.ok(DATA.some(d => typeof d[m.id] === "number"), m.id);
 });
 
 test("niveaux dans les deux sens", () => {
@@ -108,4 +108,25 @@ test("un seuil incohérent est ignoré", () => {
   const c = {op: "le", ideal: 450, ok: 400, limit: 300};
   assert.equal(level(c, 420), "ko");
   assert.equal(level(c, 390), "ok");
+});
+
+test("assistant : réponses → règles valides, partageables", () => {
+  const c = assistantCriteria({budget: 350000, surface: 110, acces: 45, paris: true, cadre: "montagne",
+    priorites: ["sante", "calme", "inconnue", "__proto__"]});
+  const ids = c.map(x => x.metric);
+  assert.ok(ids.includes("prix_maison") && ids.includes("acces_min") && ids.includes("s_hopital") && ids.includes("cambriolages"));
+  assert.equal(c.find(x => x.metric === "prix_maison").param, 110);
+  for (const x of c) assert.ok(METRIC[x.metric], x.metric);
+  assert.equal(sanitizeCriteria(JSON.parse(JSON.stringify(toPlain(c)))).length, c.length);
+  assert.ok(assistantCriteria({}).length >= 2);
+});
+
+test("mon lieu : distance au point choisi, point hors France refusé", () => {
+  const [c] = sanitizeCriteria([{metric: "lieu_km", ok: 30, lieu: {lat: 48.11, lon: -1.68, nom: "Rennes"}}]);
+  assert.ok(c.lieu && c.lieu.nom === "Rennes");
+  const v = valueOf(c, {lat: 48.11, lon: -1.68 + 0.5});
+  assert.ok(v > 35 && v < 40, String(v));
+  assert.equal(sanitizeCriteria([{metric: "lieu_km", ok: 30, lieu: {lat: 0, lon: 0}}])[0].lieu, null);
+  assert.equal(sanitizeCriteria([{metric: "prix_m2", ok: 3000, lieu: {lat: 48, lon: -1}}])[0].lieu, null);
+  assert.equal(valueOf({metric: "lieu_km", lieu: null}, {lat: 48, lon: -1}), null);
 });
