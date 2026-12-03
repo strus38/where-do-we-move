@@ -545,9 +545,10 @@ function infobulle(code, point) {
   const ib = $("#infobulle");
   if (!code || MOBILE()) { ib.hidden = true; return; }
   const d = PAR_CODE.get(code), r = eval_.results.get(code), rang = rangs.get(code);
-  ib.replaceChildren(el("b", {text: d.n}),
+  // replaceChildren écrirait « null » en texte : les morceaux absents sont retirés avant.
+  ib.replaceChildren(...[el("b", {text: d.n}),
     el("span", {class: "s-" + r.status, text: `${STATUT[r.status]} · score ${nombre(r.score)}${rang ? ` · #${rang}` : ""}`}),
-    avis[code]?.note ? el("span", {text: BADGES[avis[code].note].join(" ")}) : null);
+    avis[code]?.note ? el("span", {text: BADGES[avis[code].note].join(" ")}) : null].filter(Boolean));
   ib.hidden = false;
   ib.style.transform = `translate(${point.x + 14}px, ${point.y + 14}px)`;
 }
