@@ -245,6 +245,7 @@ span.s-eligible, small.s-eligible { color: #4ade80; } span.s-limite, small.s-lim
   background: var(--verre); border-radius: 18px; box-shadow: var(--ombre); backdrop-filter: blur(12px); }
 .dock button { display: flex; align-items: center; gap: 6px; border: 0; background: transparent; padding: 8px 12px; border-radius: 12px; font-size: 16px; }
 .dock button span { font-size: 13px; color: var(--doux); white-space: nowrap; }
+.dock em { font-style: normal; }
 .dock button b { background: var(--rose); color: #1f0a14; border-radius: 99px; padding: 0 6px; font-size: 11px; margin-left: 2px; }
 .dock button:hover, .dock button.actif { background: rgba(250, 204, 21, .14); }
 .dock button.actif span { color: var(--texte); }
@@ -319,9 +320,14 @@ dialog > .actions { padding-bottom: 16px; }
   .panneau.gauche.ferme, .panneau.droite.ferme { transform: translateY(105%); }
   .dock { bottom: calc(8px + var(--sur-bas)); z-index: 25; }
   /* Barre du bas : l'icône et un petit libellé dessous, pour savoir ce que fait chaque bouton */
-  .dock button { flex-direction: column; gap: 1px; padding: 5px 6px 4px; font-size: 19px; line-height: 1.1; }
-  .dock button span { display: block; font-size: 10px; }
-  .dock button b { display: inline; }
+  /* Barre du bas pleine largeur : les boutons se partagent l'écran (jusqu'à 7 avec « Comparer »), libellés courts */
+  .dock { left: max(6px, env(safe-area-inset-left)); right: max(6px, env(safe-area-inset-right)); transform: none; justify-content: space-between; }
+  .dock button { position: relative; flex: 1 1 0; min-width: 0; flex-direction: column; gap: 1px; padding: 5px 2px 4px; font-size: 19px; line-height: 1.1; }
+  .dock button span { display: block; max-width: 100%; font-size: 10px; overflow: hidden; text-overflow: ellipsis; }
+  .dock em[data-court] { font-size: 0; }
+  .dock em[data-court]::after { content: attr(data-court); font-size: 10px; }
+  /* compteur en pastille sur l'icône */
+  .dock button b { position: absolute; top: 1px; left: calc(50% + 6px); margin: 0; padding: 0 4px; font-size: 9px; line-height: 14px; }
   .dock button.seul-mobile { display: flex; }
   /* Volet ouvert : les boutons de la carte (zoom, 3D) ne doivent pas passer devant ou à travers */
   body.droite-ouverte .maplibregl-ctrl-bottom-right, body.regles-ouvertes .maplibregl-ctrl-bottom-right { display: none; }
