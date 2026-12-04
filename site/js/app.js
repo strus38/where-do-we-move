@@ -412,12 +412,22 @@ function paddingCarte() {
 }
 
 // ---------- Fiche commune ----------
+// Sur mobile, une fiche ouverte depuis la carte ou la recherche ramène à la carte (pas au classement, qui cacherait
+// la carte). Sur grand écran le classement reste affiché à côté de la carte : retour au classement.
+const VERS_CARTE = () => (MOBILE() ? {texte: "← Carte", aria: "Retour à la carte", action: () => document.body.classList.remove("droite-ouverte")} : null);
+// Revenir à la carte en un geste : ferme fenêtres, fiche et volets.
+function toutFermer() {
+  for (const d of document.querySelectorAll("dialog[open]")) d.close();
+  if (!$("#fiche").hidden) { fermerFiche(false); retourFiche = null; }
+  for (const p of document.querySelectorAll(".panneau:not(.fiche):not(.ferme)")) ouvrirPanneau(p.id, false);
+  document.body.classList.remove("droite-ouverte");
+}
 // retour : {texte, action} pour revenir ailleurs qu'au classement (ex. au jeu Découvrir).
 let retourFiche = null;
 function ouvrirFiche(d, voler, retour = null) {
   retourFiche = retour;
   $("#retour").textContent = retour ? retour.texte : "← Classement";
-  $("#retour").setAttribute("aria-label", retour ? retour.texte.replace(/^←\s*/, "Retour à ") : "Retour au classement");
+  $("#retour").setAttribute("aria-label", retour ? retour.aria || retour.texte.replace(/^←\s*/, "Retour à ") : "Retour au classement");
   ficheCode = d.c;
   $("#panneau-classement").classList.add("ferme");
   if (MOBILE()) $("#panneau-regles").classList.add("ferme");
@@ -461,6 +471,7 @@ function synchroniserHistorique() {
   navPrevue = false;
   if (ignorerRetour) return;  // un retour lancé par la page est en cours : on reprend quand il est arrivé
   const n = couches().length;
+  $("#vers-carte")?.classList.toggle("actif", n === 0);
   if (n > profondeur) {
     for (; profondeur < n; profondeur++) history.pushState({...history.state, couche: profondeur + 1}, "");
   } else if (n < profondeur) {
@@ -696,7 +707,10 @@ function dessinerCollection() {
     const ul = el("ul", {class: "collection-liste"});
     for (const d of liste) {
       const b = el("button", {type: "button", text: `${d.n} `}, el("small", {text: DEPN[d.d]}));
-      b.addEventListener("click", () => { $("#collection").close(); ouvrirFiche(d, true); });
+      b.addEventListener("click", () => {
+        $("#collection").close();
+        ouvrirFiche(d, true, {texte: "← Mes badges", action: () => { dessinerCollection(); $("#collection").showModal(); }});
+      });
       ul.append(el("li", {}, b));
     }
     if (!liste.length) ul.append(el("li", {class: "vide", text: "Aucune pour l'instant."}));
@@ -781,7 +795,7 @@ function choisirSuggestion(d) {
   $("#suggestions").hidden = true;
   $("#q").setAttribute("aria-expanded", "false");
   $("#q").blur();
-  ouvrirFiche(d, true);
+  ouvrirFiche(d, true, VERS_CARTE());
 }
 
 // ---------- Démarrage ----------
@@ -891,6 +905,7 @@ async function demarrer() {
   $("#fermer-fiche").addEventListener("click", () => { fermerFiche(false); document.body.classList.remove("droite-ouverte"); });
   $("#ouvrir-collection").addEventListener("click", () => { dessinerCollection(); $("#collection").showModal(); });
   $("#ouvrir-aide").addEventListener("click", () => $("#aide").showModal());
+  $("#vers-carte").addEventListener("click", toutFermer);
   for (const b of document.querySelectorAll("[data-fermer-dialog]")) b.addEventListener("click", () => b.closest("dialog").close());
   for (const dlg of document.querySelectorAll("dialog")) dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
   document.addEventListener("keydown", e => {
@@ -939,7 +954,12 @@ async function demarrer() {
     carte = await creerCarte({
       conteneur: "carte", contours, reduit: REDUIT, padding: paddingCarte,
       surSurvol: infobulle,
-      surClic: code => ouvrirFiche(PAR_CODE.get(code), false),
+      surClic: code => {
+        // Volet des règles ou du classement ouvert sur mobile : toucher la carte le referme d'abord
+        const volet = MOBILE() && document.querySelector(".panneau:not(.fiche):not(.ferme)");
+        if (volet) { ouvrirPanneau(volet.id, false); return; }
+        ouvrirFiche(PAR_CODE.get(code), false, VERS_CARTE());
+      },
     });
     majCarte();
     majLieu();

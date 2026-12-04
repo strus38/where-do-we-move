@@ -59,7 +59,7 @@ export function ouvrirComparaison(api) {
     const ph = el("div", {class: "photo mini sans-photo", text: "📷"});
     photoDe(d.c).then(p => ph.isConnected && p && ph.replaceWith(figurePhoto(p, d.n, "photo mini")));
     const voir = el("button", {type: "button", class: "lien", text: d.n});
-    voir.addEventListener("click", () => { dlg.close(); api.ouvrirFiche(d, true); });
+    voir.addEventListener("click", () => { dlg.close(); api.ouvrirFiche(d, true, {texte: "← Comparaison", action: () => dlg.showModal()}); });
     const retirer = el("button", {type: "button", class: "retirer", "aria-label": "Retirer " + d.n, text: "✕"});
     retirer.addEventListener("click", () => { basculerComparaison(api, d); ouvrirComparaison(api); });
     const note = api.avis(d.c)?.note;
@@ -154,7 +154,7 @@ export function ouvrirDuel(api) {
       el("ul", {class: "collection-liste"}, liste.length ? liste.map(d => {
         const b = el("button", {type: "button", text: `${d.n} `},
           el("small", {text: `vous ${mesNotes[d.c] ? BADGES[mesNotes[d.c]][0] : "·"} · ${autre.nom} ${lui[d.c] ? BADGES[lui[d.c]][0] : "·"}`}));
-        b.addEventListener("click", () => { dlg.close(); api.ouvrirFiche(d, true); });
+        b.addEventListener("click", () => { dlg.close(); api.ouvrirFiche(d, true, {texte: "← Duel", action: () => dlg.showModal()}); });
         return el("li", {}, b);
       }) : el("li", {class: "vide", text: "Aucune pour l'instant."})));
   });
