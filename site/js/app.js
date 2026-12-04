@@ -78,7 +78,7 @@ function criteresModifies() {
   ecrireJSON(CLE_CRITERES, toPlain(criteres));
   if (depuisLien) {  // les règles du lien deviennent les miennes : on retire le lien de l'adresse
     depuisLien = false;
-    history.replaceState(null, "", location.pathname + location.search);
+    history.replaceState(history.state, "", location.pathname + location.search);
     $("#partage").hidden = true;
   }
   // Retour visible : le volet des règles cache souvent la liste et la carte. Un seul message par salve de
@@ -436,6 +436,80 @@ function fermerFiche(retourClassement = true) {
   if (retourClassement) ouvrirPanneau("panneau-classement");
 }
 
+// ---------- Bouton « retour » du navigateur et du téléphone ----------
+// Chaque couche ouverte par-dessus la carte (fenêtre, fiche, et sur mobile le volet des règles ou du classement)
+// ajoute une entrée à l'historique : « retour » ferme la couche du dessus au lieu de quitter le site. Fermer une
+// couche avec ses propres boutons retire l'entrée correspondante. Les couches sont observées dans la page plutôt
+// que déclarées à chaque ouverture : les fenêtres créées par les autres modules sont prises en compte.
+let profondeur = 0, ignorerRetour = 0, navPrevue = false;
+function couches() {
+  const l = [...document.querySelectorAll("dialog[open]")];
+  if (!$("#fiche").hidden) l.push($("#fiche"));
+  if (MOBILE()) l.push(...document.querySelectorAll(".panneau:not(.fiche):not(.ferme)"));
+  return l;
+}
+function fermerCouche() {
+  const dlg = [...document.querySelectorAll("dialog[open]")].pop();
+  if (dlg) { dlg.close(); return true; }
+  if (!$("#fiche").hidden) { $("#retour").click(); return true; }  // même effet que « ← Classement » (ou « ← Découvrir »)
+  const p = MOBILE() && document.querySelector(".panneau:not(.fiche):not(.ferme)");
+  if (p) { ouvrirPanneau(p.id, false); return true; }
+  return false;
+}
+function synchroniserHistorique() {
+  navPrevue = false;
+  if (ignorerRetour) return;  // un retour lancé par la page est en cours : on reprend quand il est arrivé
+  const n = couches().length;
+  if (n > profondeur) {
+    for (; profondeur < n; profondeur++) history.pushState({...history.state, couche: profondeur + 1}, "");
+  } else if (n < profondeur) {
+    ignorerRetour = profondeur - n;
+    history.go(-ignorerRetour);
+    profondeur = n;
+  }
+}
+function initHistorique() {
+  if (history.state?.couche) history.replaceState({...history.state, couche: 0}, "");  // page rechargée
+  new MutationObserver(() => {
+    if (!navPrevue) { navPrevue = true; queueMicrotask(synchroniserHistorique); }
+  }).observe(document.body, {subtree: true, attributes: true, attributeFilter: ["open", "hidden", "class"]});
+  addEventListener("popstate", e => {
+    const cible = e.state?.couche || 0;
+    if (ignorerRetour) { ignorerRetour = 0; profondeur = cible; synchroniserHistorique(); return; }
+    // Retour : une couche fermée par pas (plusieurs si l'utilisateur a remonté plusieurs pas d'un coup). Fermer
+    // la fiche rouvre le classement : la couche suivante sera alors le classement.
+    for (let pas = profondeur - cible; pas > 0 && fermerCouche(); pas--);
+    profondeur = cible;
+    // Avancer (bouton « suivant ») ne rouvre pas une fenêtre fermée : on remet l'historique d'accord
+    synchroniserHistorique();
+  });
+}
+
+// Sur mobile, un volet (règles, classement, fiche) se ferme en faisant glisser sa poignée vers le bas.
+function initGlisser() {
+  for (const tete of document.querySelectorAll(".panneau-tete")) {
+    const p = tete.closest(".panneau");
+    let y0 = null, dy = 0;
+    tete.addEventListener("touchstart", e => {
+      if (!MOBILE() || e.target.closest("button, a, input, select")) return;
+      y0 = e.touches[0].clientY; dy = 0; p.classList.add("glisse");
+    }, {passive: true});
+    tete.addEventListener("touchmove", e => {
+      if (y0 == null) return;
+      dy = Math.max(0, e.touches[0].clientY - y0);
+      p.style.transform = `translateY(${dy}px)`;
+    }, {passive: true});
+    const fin = annule => {
+      if (y0 == null) return;
+      y0 = null; p.classList.remove("glisse"); p.style.transform = "";
+      if (annule || dy < 70) return;
+      if (p.id === "fiche") $("#fermer-fiche").click(); else ouvrirPanneau(p.id, false);
+    };
+    tete.addEventListener("touchend", () => fin(false));
+    tete.addEventListener("touchcancel", () => fin(true));
+  }
+}
+
 function anneau(score, statut) {
   const r = 30, L = 2 * Math.PI * r;
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -721,7 +795,7 @@ async function demarrer() {
   criteres = chargerCriteres();
   $("#partage").hidden = !depuisLien;
   $("#revenir").addEventListener("click", () => {
-    history.replaceState(null, "", location.pathname + location.search);
+    history.replaceState(history.state, "", location.pathname + location.search);
     depuisLien = false;
     $("#partage").hidden = true;
     const stockes = lireJSON(CLE_CRITERES, null);
@@ -841,6 +915,8 @@ async function demarrer() {
   $("#ouvrir-comparer").addEventListener("click", () => ouvrirComparaison(api));
   $("#ouvrir-duel").addEventListener("click", () => { $("#collection").close(); ouvrirDuel(api); });
   majPanier(api);
+  initHistorique();
+  initGlisser();
 
   eval_ = evaluateAll(DATA, criteres);
   dessinerCriteres();

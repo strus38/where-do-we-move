@@ -104,7 +104,7 @@ export function duelDepuisLien(api) {
   const m = location.hash.match(/[#&]duel=([\w-]+)/);
   if (!m) return false;
   const recu = decoderBadges(m[1]);
-  history.replaceState(null, "", location.pathname + location.search);
+  history.replaceState(history.state, "", location.pathname + location.search);
   if (!recu) { api.toast("👫 Lien de duel illisible"); return false; }
   recu.notes = Object.fromEntries(Object.entries(recu.notes).filter(([c]) => api.PAR_CODE.has(c)));
   ecrireJSON(CLE_DUEL, {...recu, recu: new Date().toISOString()});

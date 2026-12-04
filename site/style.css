@@ -304,9 +304,17 @@ dialog > .actions { padding-bottom: 16px; }
     border-radius: 20px 20px 0 0; padding-bottom: 64px; }
   .panneau.gauche.ferme, .panneau.droite.ferme { transform: translateY(105%); }
   .dock { bottom: 8px; z-index: 25; }
-  .dock button span { display: none; }
-  .dock button { padding: 8px 14px; font-size: 20px; }
+  /* Barre du bas : l'icône et un petit libellé dessous, pour savoir ce que fait chaque bouton */
+  .dock button { flex-direction: column; gap: 1px; padding: 5px 8px 4px; font-size: 19px; line-height: 1.1; }
+  .dock button span { display: block; font-size: 10px; }
   .dock button b { display: inline; }
+  /* Volet ouvert : les boutons de la carte (zoom, 3D) ne doivent pas passer devant ou à travers */
+  body.droite-ouverte .maplibregl-ctrl-bottom-right, body.regles-ouvertes .maplibregl-ctrl-bottom-right { display: none; }
+  /* Poignée : un volet se ferme en le faisant glisser vers le bas */
+  .panneau-tete { position: relative; padding-top: 18px; touch-action: none; }
+  .panneau-tete::before { content: ""; position: absolute; top: 7px; left: 50%; width: 40px; height: 4px; margin-left: -20px;
+    border-radius: 99px; background: rgba(226, 232, 240, .3); }
+  .panneau.glisse { transition: none; }
   .legende { display: none; }
   body.droite-ouverte .maplibregl-ctrl-bottom-right { right: 8px; }
   .maplibregl-ctrl-bottom-right { bottom: 64px; }
@@ -456,7 +464,6 @@ dialog.decouvrir { width: min(440px, calc(100vw - 16px)); max-height: calc(100vh
 @media (max-width: 760px) {
   dialog.large, dialog.decouvrir { width: calc(100vw - 12px); max-height: calc(100vh - 12px); }
   .dock { gap: 0; }
-  .dock button { padding: 8px 10px; }
   .pile { min-height: 0; }
   .carte-jeu .photo { aspect-ratio: 16 / 10; }
 }
@@ -468,3 +475,4 @@ dialog.decouvrir { width: min(440px, calc(100vw - 16px)); max-height: calc(100vh
    recalculer la carte sous chaque panneau à chaque image ; les fonds sont déjà presque opaques. */
 .rendu-lent *, .rendu-lent dialog::backdrop { backdrop-filter: none !important; }
 .rendu-lent .logo-icone { animation: none; }
+.rendu-lent { --verre: rgba(13, 19, 38, .96); }  /* sans flou, des fonds presque pleins pour que la carte ne transparaisse pas */
