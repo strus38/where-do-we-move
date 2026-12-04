@@ -6,6 +6,14 @@
 <title>Où poser nos valises ? Communes et critères</title>
 <meta name="description" content="Explorez sur une carte 2 390 communes de Bretagne (et autour de Rennes), Vendée, Isère et autour de Tain-Tournon selon vos propres critères : prix, accès à Paris, services, fibre, risques, climat, ski, soleil.">
 <meta name="theme-color" content="#0b1020">
+<!-- Application installable : icône sur l'écran d'accueil, plein écran, utilisable hors ligne (sw.js) -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Valises">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css"
  integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
 <link rel="stylesheet" href="style.css">
@@ -132,6 +140,10 @@
  <div class="dialog-tete"><h2 id="titre-aide">❔ Méthode, sources et limites</h2><button type="button" class="fermer" data-fermer-dialog aria-label="Fermer">✕</button></div>
  <ul class="methode">
   <li><b>Comment jouer</b> : 🧭 l'assistant pose 4 questions et crée vos règles ; ajustez-les ensuite à gauche (↶ pour annuler), la carte et le classement suivent. Cliquez une commune pour sa fiche et donnez-lui un badge (❤️ coup de cœur, 🔍 à creuser, 😐 bof, ❌ non), ou passez-les en revue une par une avec 🃏 Découvrir. ⚖️ compare jusqu'à 4 communes ; 👫 Duel (dans Mes badges) croise vos badges avec ceux d'un ou une partenaire. « Distance à mon lieu » place un point (travail, famille) sur la carte. Le bouton 3D de la carte montre le relief.</li>
+  <li class="installer" id="installer-ligne"><b>📲 Sur téléphone</b> : installez le site comme une application (icône sur l'écran d'accueil, plein écran, utilisable sans réseau une fois ouvert).
+   <button type="button" id="installer" hidden>📲 Installer l'application</button>
+   <span id="installer-ios" hidden>Sur iPhone : bouton Partager <span aria-hidden="true">⎋</span> puis « Sur l'écran d'accueil ».</span>
+   <span id="installer-fait" hidden>✅ Application installée.</span></li>
   <li><b>À lire d'abord</b> : tout est calculé à l'échelle de la commune, au point de la mairie. C'est une aide pour repérer où chercher, pas un avis sur un bien.</li>
   <li><b>Prix</b> : DVF (ventes notariées) 2022-2025, maisons seules ; médiane €/m². Lissé sur les communes voisines quand moins de 5 ventes. Un €/m² médian appliqué à une grande surface surestime souvent le prix.</li>
   <li><b>Accès</b> : temps de route OSRM sur les données OpenStreetMap, en circulation fluide (souvent 10 à 25 % trop optimistes). Gares : au moins un train direct par jour vers Paris dans les horaires SNCF (GTFS, déc. 2026-mai 2027). Aéroports : trafic toute l'année et ≥ 50 000 passagers (DGAC 2025). Îles sans pont : accès non calculé.</li>

@@ -22,6 +22,11 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--fond);
   font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 button, select, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
+/* Comportement d'application : pas de rebond ni de « tirer pour actualiser », pas de surlignage gris au toucher,
+   pas de zoom au double appui sur les boutons, pas de sélection de texte en tenant les commandes */
+html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+button, select, .dock, .zones, .gemmes, .panneau-tete, .dialog-tete { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.installer button { margin: 6px 0 2px; padding: 8px 14px; border: 0; border-radius: 10px; background: var(--or); color: #1a1405; font-weight: 600; }
 a { color: var(--ciel); }
 :focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
 h1, h2, h3 { margin: 0; letter-spacing: .01em; }
@@ -289,7 +294,7 @@ dialog > .actions { padding-bottom: 16px; }
 
 }
 @media (max-width: 760px) {
-  .hud { top: 8px; left: 8px; right: 8px; padding: 8px 10px; }
+  .hud { top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); padding: 8px 10px; }
   .logo h1 { font-size: 15px; }
   .logo-icone { font-size: 22px; }
   .gemmes { margin-left: auto; gap: 4px; }
@@ -301,9 +306,9 @@ dialog > .actions { padding-bottom: 16px; }
   .zones button { flex: 1 1 auto; padding: 5px 3px; font-size: 12px; }
   .zones .pas-etroit { display: none; }
   .panneau, .panneau.gauche, .panneau.droite { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: min(68vh, 620px);
-    border-radius: 20px 20px 0 0; padding-bottom: 64px; }
+    border-radius: 20px 20px 0 0; padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
   .panneau.gauche.ferme, .panneau.droite.ferme { transform: translateY(105%); }
-  .dock { bottom: 8px; z-index: 25; }
+  .dock { bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 25; }
   /* Barre du bas : l'icône et un petit libellé dessous, pour savoir ce que fait chaque bouton */
   .dock button { flex-direction: column; gap: 1px; padding: 5px 8px 4px; font-size: 19px; line-height: 1.1; }
   .dock button span { display: block; font-size: 10px; }
@@ -476,3 +481,4 @@ dialog.decouvrir { width: min(440px, calc(100vw - 16px)); max-height: calc(100vh
 .rendu-lent *, .rendu-lent dialog::backdrop { backdrop-filter: none !important; }
 .rendu-lent .logo-icone { animation: none; }
 .rendu-lent { --verre: rgba(13, 19, 38, .96); }  /* sans flou, des fonds presque pleins pour que la carte ne transparaisse pas */
+.toast .toast-action { margin-top: 6px; padding: 6px 12px; border: 0; border-radius: 9px; background: var(--or); color: #1a1405; font-weight: 600; pointer-events: auto; }

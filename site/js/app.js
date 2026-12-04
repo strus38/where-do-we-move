@@ -14,6 +14,7 @@ import {basculerComparaison, ouvrirComparaison, majPanier, ouvrirDuel, duelDepui
 const CLE_CRITERES = "communes:criteres:v1";
 const CLE_AVIS = "communes:avis:v1";
 const CLE_VU = "communes:assistant-vu:v1";
+const CLE_INSTALL = "communes:installation-proposee:v1";
 const SYM = {ideal: "⭐", ok: "✅", limite: "⚠️", ko: "❌", inconnu: "❔"};
 const PAGE = 50;
 // Indicateurs dont la ligne de la fiche ouvre la liste des ventes DVF
@@ -961,6 +962,48 @@ addEventListener("hashchange", () => {
   dessinerCriteres(); recalculer();
   toast("🔗 Règles partagées chargées", "Vos propres règles restent enregistrées.");
 });
+
+// ---------- Application installable ----------
+// Le service worker garde le site et les données pour les ouvertures suivantes (y compris sans réseau).
+// Le bouton « Installer » (fenêtre Méthode) apparaît quand le navigateur le permet ; sur iPhone, une consigne.
+let invitation = null;
+function initApplication() {
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+  const installee = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (!$("#installer")) return;  // page en cache d'une version précédente
+  $("#installer-fait").hidden = !installee;
+  $("#installer-ios").hidden = installee || !ios;
+  if (installee) document.documentElement.classList.add("installee");
+  addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    invitation = e;
+    $("#installer").hidden = false;
+    // Sur téléphone, une seule proposition discrète (en plus du bouton de la fenêtre Méthode)
+    if (MOBILE() && !lireJSON(CLE_INSTALL, false)) {
+      ecrireJSON(CLE_INSTALL, true);
+      const b = el("button", {type: "button", class: "toast-action", text: "Installer"});
+      const t = el("div", {class: "toast"}, el("b", {text: "📲 Installer l'application ?"}),
+        el("span", {text: "Icône sur l'écran d'accueil, plein écran, utilisable sans réseau."}), b);
+      b.addEventListener("click", () => { t.remove(); $("#installer").click(); });
+      $("#toasts").append(t);
+      setTimeout(() => t.classList.add("sort"), 9000);
+      setTimeout(() => t.remove(), 9600);
+    }
+  });
+  $("#installer").addEventListener("click", async () => {
+    if (!invitation) return;
+    invitation.prompt();
+    const {outcome} = await invitation.userChoice;
+    invitation = null;
+    $("#installer").hidden = true;
+    if (outcome === "accepted") toast("📲 Application installée", "Retrouvez-la sur votre écran d'accueil.");
+  });
+  addEventListener("appinstalled", () => { $("#installer").hidden = true; $("#installer-fait").hidden = false; });
+}
+initApplication();
 
 demarrer().catch(e => {
   const fichier = location.protocol === "file:";
