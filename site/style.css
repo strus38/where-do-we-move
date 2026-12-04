@@ -14,6 +14,12 @@
   --rayon: 16px;
   --ombre: 0 18px 50px rgba(0, 0, 0, .45), 0 0 0 1px var(--bord);
   --panneau: 380px;
+  /* Bords d'écran à éviter : encoche et barre de geste (env), plus ce que les barres du navigateur cachent
+     (mesuré par app.js, utile sur iPhone où Safari superpose ses barres à la page) */
+  --masque-haut: 0px;
+  --masque-bas: 0px;
+  --sur-haut: max(env(safe-area-inset-top), var(--masque-haut));
+  --sur-bas: max(env(safe-area-inset-bottom), var(--masque-bas));
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -80,7 +86,7 @@ body.droite-ouverte .maplibregl-ctrl-bottom-right { right: calc(var(--panneau) +
 #q { width: 100%; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--bord); background: rgba(2, 6, 23, .6); }
 #q:focus { border-color: var(--or); outline: none; box-shadow: 0 0 0 3px rgba(250, 204, 21, .2); }
 #suggestions { position: absolute; top: calc(100% + 6px); left: 0; right: 0; list-style: none; margin: 0; padding: 6px;
-  background: var(--verre); border-radius: 12px; box-shadow: var(--ombre); backdrop-filter: blur(12px); max-height: 60vh; overflow: auto; }
+  background: var(--verre); border-radius: 12px; box-shadow: var(--ombre); backdrop-filter: blur(12px); max-height: 60vh; max-height: 60dvh; overflow: auto; }
 #suggestions li { padding: 7px 10px; border-radius: 8px; cursor: pointer; }
 #suggestions li:hover, #suggestions li[aria-selected="true"] { background: rgba(250, 204, 21, .12); }
 #suggestions small { color: var(--doux); }
@@ -257,13 +263,15 @@ span.s-eligible, small.s-eligible { color: #4ade80; } span.s-limite, small.s-lim
 @keyframes toast { from { opacity: 0; transform: translateY(-16px) scale(.9); } }
 /* Mobile : les volets occupent le bas et le milieu, le toast passe sur le bandeau du haut. */
 @media (max-width: 760px) {
-  #toasts { top: max(8px, env(safe-area-inset-top)); width: calc(100vw - 24px); z-index: 60; }
+  #toasts { top: calc(8px + var(--sur-haut)); width: calc(100vw - 24px); z-index: 60; }
   .toast { max-width: 100%; text-align: center; }
 }
 
 /* ---------- Dialogues ---------- */
-dialog { border: 0; padding: 0; width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 48px); color: var(--texte);
+dialog { border: 0; padding: 0; width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px - var(--sur-haut) - var(--sur-bas)); color: var(--texte);
   background: var(--verre); border-radius: var(--rayon); box-shadow: var(--ombre); backdrop-filter: blur(14px); }
+/* Fenêtres centrées dans la partie visible de l'écran, entre les barres du navigateur ou l'encoche */
+dialog { inset-block: var(--sur-haut) var(--sur-bas); }
 dialog[open] { display: flex; flex-direction: column; animation: monte .3s ease-out; }
 dialog::backdrop { background: rgba(2, 6, 23, .6); backdrop-filter: blur(3px); }
 dialog > :not(.dialog-tete) { padding-inline: 18px; }
@@ -294,7 +302,7 @@ dialog > .actions { padding-bottom: 16px; }
 
 }
 @media (max-width: 760px) {
-  .hud { top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); padding: 8px 10px; }
+  .hud { top: calc(8px + var(--sur-haut)); left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); padding: 8px 10px; }
   .logo h1 { font-size: 15px; }
   .logo-icone { font-size: 22px; }
   .gemmes { margin-left: auto; gap: 4px; }
@@ -305,10 +313,11 @@ dialog > .actions { padding-bottom: 16px; }
   .zones { gap: 3px; }
   .zones button { flex: 1 1 auto; padding: 5px 3px; font-size: 12px; }
   .zones .pas-etroit { display: none; }
-  .panneau, .panneau.gauche, .panneau.droite { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: min(68vh, 620px);
-    border-radius: 20px 20px 0 0; padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .panneau, .panneau.gauche, .panneau.droite { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: min(68vh, 620px); height: min(68dvh, 620px, calc(100dvh - var(--haut-hud, 200px) - 8px - var(--masque-bas)));
+    border-radius: 20px 20px 0 0; padding-bottom: calc(64px + var(--sur-bas) - var(--masque-bas)); }
+  .panneau, .panneau.gauche, .panneau.droite { bottom: var(--masque-bas); }
   .panneau.gauche.ferme, .panneau.droite.ferme { transform: translateY(105%); }
-  .dock { bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 25; }
+  .dock { bottom: calc(8px + var(--sur-bas)); z-index: 25; }
   /* Barre du bas : l'icône et un petit libellé dessous, pour savoir ce que fait chaque bouton */
   .dock button { flex-direction: column; gap: 1px; padding: 5px 6px 4px; font-size: 19px; line-height: 1.1; }
   .dock button span { display: block; font-size: 10px; }
@@ -433,7 +442,7 @@ dialog.assistant { width: min(620px, calc(100vw - 24px)); }
 /* ---------- Découvrir (swipe) ---------- */
 .dock button.vedette span { color: #fde68a; }
 .dock .seul-mobile { display: none; }
-dialog.decouvrir { width: min(440px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: hidden; }
+dialog.decouvrir { width: min(440px, calc(100vw - 16px)); max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px - var(--sur-haut) - var(--sur-bas)); overflow: hidden; }
 .score-jeu { margin-left: auto; margin-right: 10px; font-size: 12.5px; color: var(--doux); }
 .pile { position: relative; flex: 1; display: grid; place-items: center; padding-top: 12px !important; min-height: 380px; }
 .carte-jeu { position: relative; width: 100%; background: #101935; border-radius: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, .5), 0 0 0 1px var(--bord);
@@ -469,7 +478,7 @@ dialog.decouvrir { width: min(440px, calc(100vw - 16px)); max-height: calc(100vh
 .fin-jeu .gros { font-size: 56px; margin: 0; }
 @keyframes arrive { from { transform: scale(.9) translateY(14px); opacity: 0; } }
 @media (max-width: 760px) {
-  dialog.large, dialog.decouvrir { width: calc(100vw - 12px); max-height: calc(100vh - 12px); }
+  dialog.large, dialog.decouvrir { width: calc(100vw - 12px); max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px - var(--sur-haut) - var(--sur-bas)); }
   .dock { gap: 0; }
   .pile { min-height: 0; }
   .carte-jeu .photo { aspect-ratio: 16 / 10; }
@@ -484,3 +493,5 @@ dialog.decouvrir { width: min(440px, calc(100vw - 16px)); max-height: calc(100vh
 .rendu-lent .logo-icone { animation: none; }
 .rendu-lent { --verre: rgba(13, 19, 38, .96); }  /* sans flou, des fonds presque pleins pour que la carte ne transparaisse pas */
 .toast .toast-action { margin-top: 6px; padding: 6px 12px; border: 0; border-radius: 9px; background: var(--or); color: #1a1405; font-weight: 600; pointer-events: auto; }
+#sonde-haut, #sonde-bas { position: fixed; left: 0; width: 0; height: 0; pointer-events: none; visibility: hidden; }
+#sonde-haut { top: 0; } #sonde-bas { bottom: 0; }

@@ -983,6 +983,36 @@ addEventListener("hashchange", () => {
   toast("🔗 Règles partagées chargées", "Vos propres règles restent enregistrées.");
 });
 
+// ---------- Partie visible de l'écran ----------
+// Sur iPhone, Safari peut superposer ses barres (adresse, onglets) au haut et au bas de la page. On mesure ce qu'elles
+// cachent : un repère collé en haut et un en bas de l'écran, comparés à la zone réellement visible (visualViewport).
+// Les menus du haut et du bas, les volets et les fenêtres s'en écartent d'autant (variables --masque-haut / --masque-bas).
+function initEcran() {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const haut = el("div", {id: "sonde-haut"}), bas = el("div", {id: "sonde-bas"});
+  document.body.append(haut, bas);
+  let prevu = false;
+  const mesurer = () => {
+    prevu = false;
+    if (Math.abs(vv.scale - 1) > 0.01) return;  // zoom avec deux doigts : on ne bouge rien
+    const h = Math.round(vv.offsetTop - haut.getBoundingClientRect().top);
+    const b = Math.round(bas.getBoundingClientRect().bottom - (vv.offsetTop + vv.height));
+    const st = document.documentElement.style;
+    st.setProperty("--masque-haut", Math.max(0, Math.min(h, 120)) + "px");
+    // au-delà de 120 px, c'est le clavier : les menus restent à leur place au lieu de monter avec lui
+    st.setProperty("--masque-bas", (b > 0 && b <= 120 ? b : 0) + "px");
+    // le bandeau du haut a pu descendre : les volets s'arrêtent sous lui
+    requestAnimationFrame(() => st.setProperty("--haut-hud", $("#hud").getBoundingClientRect().bottom + "px"));
+  };
+  const plus_tard = () => { if (!prevu) { prevu = true; requestAnimationFrame(mesurer); } };
+  vv.addEventListener("resize", plus_tard);
+  vv.addEventListener("scroll", plus_tard);
+  addEventListener("orientationchange", () => setTimeout(mesurer, 300));
+  mesurer();
+}
+initEcran();
+
 // ---------- Application installable ----------
 // Le service worker garde le site et les données pour les ouvertures suivantes (y compris sans réseau).
 // Le bouton « Installer » (fenêtre Méthode) apparaît quand le navigateur le permet ; sur iPhone, une consigne.
