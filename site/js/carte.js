@@ -20,13 +20,19 @@ const COULEUR = ["case",
   ["==", ST, "eligible"], ["interpolate", ["linear"], PC, 0, "#0f766e", 0.5, "#22c55e", 0.85, "#a3e635", 0.92, "#facc15"],
   ["==", ST, "limite"], "#ea580c",
   "#b91c1c"];
-const OPACITE = ["case",
-  ["boolean", ["feature-state", "sel"], false], 0.85,
-  ["boolean", ["feature-state", "hov"], false], 0.85,
-  ["!", ["boolean", ["feature-state", "vis"], true]], 0.05,
-  ["==", ST, "exclue"], 0.28,
-  ["==", ST, "limite"], 0.5,
-  0.62];
+const opacite = ([sel, vis, exclue, limite, autre]) => ["case",
+  ["boolean", ["feature-state", "sel"], false], sel,
+  ["boolean", ["feature-state", "hov"], false], sel,
+  ["!", ["boolean", ["feature-state", "vis"], true]], vis,
+  ["==", ST, "exclue"], exclue,
+  ["==", ST, "limite"], limite,
+  autre];
+// Vue d'ensemble : aplats bien colorés. En zoomant, les aplats pâlissent pour laisser lire routes, hameaux et
+// noms de lieux ; la couleur passe alors au contour de chaque commune (voir communes-trait).
+const OPACITE = ["interpolate", ["linear"], ["zoom"],
+  9, opacite([0.85, 0.05, 0.28, 0.5, 0.62]),
+  12.5, opacite([0.22, 0.02, 0.08, 0.14, 0.18])];
+const TRAIT_COULEUR = ["step", ["zoom"], "#e2e8f0", 10.5, COULEUR];
 const NOTE_COULEUR = ["match", ["get", "note"], 1, "#f472b6", 2, "#38bdf8", 3, "#94a3b8", "#475569"];
 
 // Rendu WebGL sans carte graphique (pilote logiciel) : chaque image est calculée par le processeur.
@@ -64,6 +70,22 @@ export async function creerCarte({conteneur, contours, padding, surSurvol, surCl
   });
 
   const avant = map.getStyle().layers.find(l => l.type === "symbol")?.id;
+  // Noms de lieux et de routes du fond de carte : texte clair cerné de sombre, lisible sur toutes les couleurs
+  for (const l of map.getStyle().layers) {
+    if (l.type !== "symbol" || !l.layout?.["text-field"]) continue;
+    map.setPaintProperty(l.id, "text-color", "#f1f5f9");
+    map.setPaintProperty(l.id, "text-halo-color", "rgba(11, 16, 32, 0.9)");
+    map.setPaintProperty(l.id, "text-halo-width", 1.6);
+  }
+  // Routes et voies ferrées du fond sombre, trop discrètes une fois les aplats pâlis : éclaircies, mais seulement
+  // en vue rapprochée (la vue d'ensemble reste sobre)
+  const ROUTES = [[/^highway_(path|minor)$/, "#5b6578"], [/^highway_major_inner$/, "#9aa5b8"], [/^railway$/, "#6b7280"]];
+  for (const l of map.getStyle().layers) {
+    const c = l.type === "line" && ROUTES.find(([re]) => re.test(l.id));
+    if (!c) continue;
+    map.setPaintProperty(l.id, "line-color", c[1]);
+    map.setPaintProperty(l.id, "line-opacity", ["interpolate", ["linear"], ["zoom"], 9, 0.25, 11.5, 1]);
+  }
   // maxzoom 10 : les contours sont arrondis à ~80 m, des tuiles plus fines n'apportent rien. Au-delà, MapLibre
   // agrandit les tuiles du niveau 10 au lieu de tout redécouper (et de réappliquer l'état des 2 390 communes)
   // à chaque niveau de zoom : le zoom reste fluide.
@@ -80,7 +102,9 @@ export async function creerCarte({conteneur, contours, padding, surSurvol, surCl
   map.addLayer({id: "communes-fond", type: "fill", source: "communes",
     paint: {"fill-color": COULEUR, "fill-opacity": OPACITE, "fill-opacity-transition": {duration: 400}}}, avant);
   map.addLayer({id: "communes-trait", type: "line", source: "communes",
-    paint: {"line-color": "#e2e8f0", "line-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0.05, 10, 0.25], "line-width": 0.5}}, avant);
+    paint: {"line-color": TRAIT_COULEUR, "line-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0.05, 10, 0.25,
+      11, ["case", ["boolean", ["feature-state", "vis"], true], 0.7, 0.1], 13, ["case", ["boolean", ["feature-state", "vis"], true], 0.9, 0.15]],
+      "line-width": ["interpolate", ["linear"], ["zoom"], 6, 0.5, 10.5, 0.6, 11, 1.8, 14, 3]}}, avant);
   map.addLayer({id: "deps-trait", type: "line", source: "deps",
     paint: {"line-color": "#cbd5e1", "line-opacity": 0.55, "line-width": ["interpolate", ["linear"], ["zoom"], 6, 0.8, 10, 2]}}, avant);
   // Survol (carte ou liste) : contour blanc des seules communes survolées
