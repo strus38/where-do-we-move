@@ -85,6 +85,37 @@ def exporter_contours(sortie):
     print(sortie, len(feats), "contours,", os.path.getsize(sortie) // 1024, "Ko")
 
 
+def rotation(ventes, maisons, annees=4):
+    """Part des maisons de la commune vendues chaque année (ventes DVF 2022-2025 / 4 / maisons du recensement), en %."""
+    if not ventes or not maisons or maisons < 20:
+        return None
+    return round(100 * ventes / annees / maisons, 2)
+
+
+# Indice de tension du marché (0 à 100) : moyenne des rangs (centiles) de la commune parmi celles du site sur
+# quatre signes de tension. Plus haut = marché plus tendu (plus de demande que d'offre).
+TENSION = (("abc", 1), ("vacance_pct", -1), ("rs_pct", 1), ("tendance", 1))
+
+
+def indice_tension(lignes):
+    rangs = {}
+    for cle, sens in TENSION:
+        vals = sorted(sens * l[cle] for l in lignes if l.get(cle) is not None)
+        n = len(vals)
+        if n < 2:
+            continue
+        # centile moyen des ex aequo (le zonage ABC n'a que 5 valeurs)
+        premiers, derniers = {}, {}
+        for i, v in enumerate(vals):
+            premiers.setdefault(v, i)
+            derniers[v] = i
+        rangs[cle] = {v: (premiers[v] + derniers[v]) / 2 / (n - 1) for v in premiers}
+    for l in lignes:
+        parts = [rangs[c][s * l[c]] for c, s in TENSION if c in rangs and l.get(c) is not None]
+        if len(parts) >= 3:
+            l["tension"] = round(100 * sum(parts) / len(parts))
+
+
 def main():
     alti, _ = charger("base/alti.json", None)
     pts = {}
@@ -102,6 +133,7 @@ def main():
     rev, _ = charger("revenus.json")
     prox, _ = charger("proximites.json")
     sport, _ = charger("sport.json")
+    marche, _ = charger("marche.json")
     cps, _ = charger("base/codes_postaux.json", None)
 
     lignes = []
@@ -168,6 +200,9 @@ def main():
             # Handball (ministère des Sports / INJEP, recensement des clubs)
             "hb_clubs": (sport.get(code) or {}).get("hb_clubs"), "hb_km": (sport.get(code) or {}).get("hb_km"),
             "hb_commune": (sport.get(code) or {}).get("hb_commune"),
+            # Marché du logement (zonage ABC, Insee recensement) ; rotation = ventes DVF de maisons par an / maisons
+            **{k: (marche.get(code) or {}).get(k) for k in ("abc", "vacance_pct", "rs_pct")},
+            "rotation": rotation(p.get("n_ventes"), (marche.get(code) or {}).get("maisons")),
         }
         # Risques recensés (Géorisques GASPAR) : 1 = oui, 0 = non
         for k in RISQUES:
@@ -178,6 +213,7 @@ def main():
         if notes:
             l["notes"] = notes
         lignes.append({k: v for k, v in l.items() if v is not None})
+    indice_tension(lignes)
 
     meta = {
         "genere": date.today().isoformat(),
@@ -187,7 +223,8 @@ def main():
         "catnat_recent_depuis": terr_j.get("meta", {}).get("catnat_recent_depuis"),
         "sources": ("DVF (DGFiP/Etalab), Météo-France, IGN RGE ALTI, geo.api.gouv.fr, SNCF (GTFS), DGAC, OurAirports, "
                     "OpenStreetMap / OpenSkiMap / OSRM, DGALN (loi Montagne), Insee BPE 2025, Arcep, "
-                    "CatNat (GASPAR), Drees (APL), DGFiP (REI), SSMSI, Éducation nationale (IPS)"),
+                    "CatNat (GASPAR), Drees (APL), DGFiP (REI, IRCOM), SSMSI, Éducation nationale (IPS), Insee (Filosofi, "
+                    "recensement), ministère du Logement (zonage ABC)"),
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:

@@ -142,3 +142,24 @@ test("revenus : niveau de vie (Insee) et revenu fiscal (DGFiP)", () => {
   assert.equal(evaluate(rennes, [regle]).status, "exclue");
   assert.equal(evaluate(rennes, [newCriterion("niv_vie", 10000)]).status, "eligible");
 });
+
+test("marché : zonage ABC, recensement, indice de tension 0-100", () => {
+  const rennes = byCode["35238"], quiberon = byCode["56186"];
+  assert.equal(rennes.abc, 4);
+  assert.ok(quiberon.rs_pct > 40 && quiberon.tension > 70);
+  assert.ok(DATA.filter(d => typeof d.tension === "number").length > 2300);
+  assert.ok(DATA.every(d => d.tension == null || (d.tension >= 0 && d.tension <= 100)));
+  assert.ok(DATA.every(d => d.abc == null || [1, 2, 3, 4, 5].includes(d.abc)));
+  assert.equal(METRIC.abc.fmt(5), "A bis (très tendu)");
+  const detendu = assistantCriteria({priorites: ["marche"]}).find(c => c.metric === "tension");
+  assert.ok(detendu && !detendu.required);
+});
+
+test("assistant : taille de la commune", () => {
+  const ok = (taille, d) => evaluate(d, assistantCriteria({taille, budget: 5_000_000, surface: 60})).status !== "exclue";
+  const rennes = byCode["35238"], sein = byCode["29083"], quiberon = byCode["56186"];
+  assert.ok(ok("ville", rennes) && !ok("ville", sein));
+  assert.ok(ok("village", sein) && !ok("village", rennes));
+  assert.ok(ok("bourg", quiberon) && !ok("bourg", rennes) && !ok("bourg", sein));
+  assert.equal(assistantCriteria({taille: "constructor"}).filter(c => c.metric === "pop").length, 0);
+});

@@ -1,7 +1,7 @@
 // Assistant de départ : 4 questions, un compteur de communes qui bouge à chaque réponse,
 // puis des règles ordinaires que l'on peut ensuite modifier dans le panneau.
 import {$, el, nombre, REDUIT} from "./dom.js";
-import {assistantCriteria, evaluateAll, PRIORITES} from "./engine.js";
+import {assistantCriteria, evaluateAll, PRIORITES, TAILLES} from "./engine.js";
 
 const kEur = v => `${nombre(Math.round(v / 1000))} k€`;
 const ACCES = [[30, "30 min"], [45, "45 min"], [60, "1 h"], [90, "1 h 30"], [null, "Peu importe"]];
@@ -31,7 +31,7 @@ function dialogue() {
 
 export function ouvrirAssistant(api, {premiere = false} = {}) {
   const dlg = dialogue();
-  const rep = {budget: 400000, surface: 120, acces: 60, paris: false, cadre: "tout", priorites: []};
+  const rep = {budget: 400000, surface: 120, acces: 60, paris: false, cadre: "tout", taille: null, priorites: []};
   let etape = 0, minuteur, affiche = 0;
 
   const compter = () => {
@@ -86,7 +86,9 @@ export function ouvrirAssistant(api, {premiere = false} = {}) {
           el("span", {class: "ic", text: ic}), el("b", {text: titre}), el("small", {text: sous}));
         b.addEventListener("click", () => { rep.cadre = k; dessiner(); compter(); });
         return b;
-      }))],
+      })),
+      el("h3", {text: "👥 Plutôt village ou ville ?"}),
+      choix([...Object.entries(TAILLES).map(([k, t]) => [k, t.label]), [null, "Peu importe"]], rep.taille, v => (rep.taille = v))],
     () => [el("h3", {text: "✨ Ce qui compte pour vous (plusieurs choix)"}),
       el("p", {class: "aide", text: "Ces choix ne retirent aucune commune : ils montent dans le classement celles qui les remplissent."}),
       choix(Object.entries(PRIORITES).map(([k, p]) => [k, p.label]), rep.priorites,

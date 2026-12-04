@@ -181,6 +181,22 @@ export const METRICS = [
    fmt: v => `${num(v, 0)} %`,
    desc: "Part des foyers fiscaux qui paient l'impôt sur le revenu, revenus 2024 (DGFiP). Plus elle est haute, plus les revenus de la commune sont élevés (moyenne nationale proche de 45 %)."},
 
+  {id: "tension", group: "Marché", label: "Indice de tension du marché", unit: "/100", op: "le",
+   fmt: v => `${num(v)} / 100 (${v >= 67 ? "tendu" : v >= 34 ? "moyen" : "détendu"})`, ctx: () => "médiane du site ≈ 49",
+   desc: "Plus il est haut, plus la demande dépasse l'offre : les biens partent vite et se négocient peu. Calculé par ce site : moyenne du classement de la commune, parmi les communes du site, sur quatre signes de tension (zonage ABC, logements vacants rares, résidences secondaires nombreuses, prix en hausse 2022 → 2025). 0 = la plus détendue, 100 = la plus tendue. Au moins trois des quatre doivent être connus."},
+  {id: "abc", group: "Marché", label: "Zonage ABC (classement officiel)", unit: "zone", op: "le",
+   fmt: v => ["", "C (détendu)", "B2", "B1", "A", "A bis (très tendu)"][v] ?? String(v),
+   desc: "Classement des communes par l'État selon le déséquilibre entre l'offre et la demande de logements (ministère chargé du Logement, arrêté en vigueur) : 1 = C (le moins tendu), 2 = B2, 3 = B1, 4 = A, 5 = A bis. Il sert aux aides (prêt à taux zéro, plafonds de loyers…). La plupart des communes du site sont en C."},
+  {id: "vacance_pct", group: "Marché", label: "Logements vacants", unit: "%", op: "ge",
+   fmt: v => `${num(v, 1)} %`, ctx: () => "médiane du site ≈ 6,6 %",
+   desc: "Part des logements inoccupés au recensement 2023 (Insee). Moins de 5 % signale un marché tendu (peu de biens libres) ; plus de 10 %, un marché détendu, parfois une commune qui perd des habitants."},
+  {id: "rs_pct", group: "Marché", label: "Résidences secondaires", unit: "%", op: "le",
+   fmt: v => `${num(v, 1)} %`, ctx: () => "médiane du site ≈ 6,7 %",
+   desc: "Part des résidences secondaires et logements occasionnels au recensement 2023 (Insee). Une part élevée (littoral, stations) fait monter les prix et vide la commune hors saison."},
+  {id: "rotation", group: "Marché", label: "Maisons vendues chaque année", unit: "%", op: "ge",
+   fmt: v => `${num(v, 1)} % du parc`, ctx: () => "médiane du site ≈ 2,2 %",
+   desc: "Ventes de maisons par an (DVF 2022-2025, moyenne) rapportées au nombre de maisons de la commune (Insee, recensement 2023). Plus il est haut, plus il y a d'occasions d'acheter. Non calculé pour les communes de moins de 20 maisons."},
+
   {id: "hb_clubs", group: "Sport", label: "Club de handball dans la commune", unit: "clubs", op: "ge", defaut: 1,
    fmt: v => (v ? `${num(v)} club${v > 1 ? "s" : ""}` : "aucun"),
    desc: `Clubs affiliés à la Fédération française de handball dont le siège est dans la commune. ${HB}`},
@@ -192,7 +208,8 @@ export const METRICS = [
    value: (d, c) => (c.lieu ? kmVol(d.lat, d.lon, c.lieu.lat, c.lieu.lon) : null), fmt: v => `${num(v, 1)} km`,
    desc: "Distance à vol d'oiseau entre la mairie et le point que vous placez sur la carte. Par la route, compter 1,2 à 1,5 fois plus."},
 
-  {id: "pop", group: "Commune", label: "Population", unit: "hab.", op: "ge", fmt: v => `${num(v)} hab.`, desc: ""},
+  {id: "pop", group: "Commune", label: "Nombre d'habitants", unit: "hab.", op: "ge", fmt: v => `${num(v)} hab.`,
+   desc: "Population municipale, Insee (recensement le plus récent). Choisir « au plus » pour un village, « au moins » pour une ville."},
   {id: "alt", group: "Commune", label: "Altitude de la mairie", unit: "m", op: "le", fmt: v => `${num(v)} m`, desc: ""},
 ];
 // Sans prototype : un nom venu d'un lien partagé (« constructor », « __proto__ ») ne doit rien trouver.
@@ -226,7 +243,7 @@ export const PRESETS = {
 
 // Assistant de départ : quelques réponses simples deviennent des règles ordinaires (modifiables ensuite).
 // r = {budget (€), surface (m²), acces (min ou null), paris (bool), cadre ("mer" | "montagne" | "tout"),
-//      priorites: ["sante", "ecoles", "commerces", "fibre", "risques", "calme", "impots", "revenus"]}
+//      taille ("village" | "bourg" | "ville" | null), priorites: ["sante", "ecoles", …, "marche"]}
 export const PRIORITES = {
   sante: {label: "🩺 Médecin et hôpital proches", regles: [
     {label: "Médecin généraliste", metric: "s_medecin", op: "le", ok: 5, limit: 10},
@@ -248,10 +265,23 @@ export const PRIORITES = {
     {label: "Taxe foncière", metric: "tf_taux", op: "le", ok: 40, limit: 50}]},
   revenus: {label: "💰 Habitants plutôt aisés", regles: [
     {label: "Niveau de vie médian", metric: "niv_vie", op: "ge", ok: 27500, limit: 24500, missing: "ignore"}]},
+  marche: {label: "🤝 Marché détendu (plus de choix, prix négociables)", regles: [
+    {label: "Tension du marché", metric: "tension", op: "le", ok: 45, limit: 65}]},
   handball: {label: "🤾 Club de handball proche", regles: [
     {label: "Club de handball", metric: "hb_km", op: "le", ok: 5, limit: 12}]},
   soleil: {label: "☀️ Étés chauds", regles: [
     {label: "Jours chauds", metric: "j25", op: "ge", ok: 25, limit: 12, scope: "lowland"}]},
+};
+
+// Taille de la commune (règles obligatoires, avec une marge de tolérance)
+export const TAILLES = {
+  village: {label: "🏡 Village (moins de 2 000 hab.)", regles: [
+    {label: "Village", metric: "pop", op: "le", ok: 2000, limit: 3000}]},
+  bourg: {label: "🏘️ Petite ville (2 000 à 10 000 hab.)", regles: [
+    {label: "Au moins 2 000 habitants", metric: "pop", op: "ge", ok: 2000, limit: 1500},
+    {label: "Au plus 10 000 habitants", metric: "pop", op: "le", ok: 10000, limit: 15000}]},
+  ville: {label: "🏙️ Ville (plus de 10 000 hab.)", regles: [
+    {label: "Ville", metric: "pop", op: "ge", ok: 10000, limit: 7000}]},
 };
 
 export function assistantCriteria(r = {}) {
@@ -265,6 +295,7 @@ export function assistantCriteria(r = {}) {
     out.push(C({label: "Soleil d'été", metric: "sol_moy", op: "ge", ok: 9, limit: 8, scope: "mountain"}));
     out.push(C({label: "Ski", metric: "ski_min", op: "le", ok: 30, limit: 45, scope: "mountain", required: false}));
   }
+  if (propre(TAILLES, r.taille)) for (const x of TAILLES[r.taille].regles) out.push(C(x));
   for (const k of r.priorites || []) {
     if (!propre(PRIORITES, k)) continue;
     for (const x of PRIORITES[k].regles) out.push(C({required: false, ...x}));
