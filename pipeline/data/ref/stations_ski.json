@@ -11,7 +11,7 @@
    45.9,
    6.55
   ],
-  "genere": "2026-12-03"
+  "genere": "2026-12-07"
  },
  "stations": [
   {
@@ -1773,7 +1773,54 @@
    "doublons": []
   },
   {
-   "id": "967509bb-a7ac-4b42-8d63-603ad8f68116",
+   "id": "840b9d3dbdc95f1e40d5e8a6d2fe7d73cefcb5aa",
+   "nom": "Col de Porte",
+   "lat": 45.298295,
+   "lon": 5.759158,
+   "remontees": 1,
+   "teleskis": 0,
+   "km_pistes": 1.0,
+   "alt_min": 1226.0,
+   "alt_max": 1660.0,
+   "communes": "Proveysieux;Saint-Pierre-de-Chartreuse;Sarcenas",
+   "sources": [
+    "https://www.openstreetmap.org/relation/6090461",
+    "https://www.skimap.org/SkiAreas/view/721"
+   ],
+   "openskimap": "https://openskimap.org/?obj=840b9d3dbdc95f1e40d5e8a6d2fe7d73cefcb5aa",
+   "acces": [
+    [
+     45.30703,
+     5.76781,
+     1160
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "91bd12f3-7936-4e79-8671-0e0fe5346b20",
+   "nom": "(sans nom)",
+   "lat": 45.671757,
+   "lon": 6.304263,
+   "remontees": 1,
+   "teleskis": 1,
+   "km_pistes": 0,
+   "alt_min": 930.0,
+   "alt_max": 972.0,
+   "communes": "Plancherine",
+   "sources": [],
+   "openskimap": "https://openskimap.org/?obj=91bd12f3-7936-4e79-8671-0e0fe5346b20",
+   "acces": [
+    [
+     45.67243,
+     6.30472,
+     930
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "94b0b5b5-4882-42d9-96dd-25dec1cdfdb8",
    "nom": "(sans nom)",
    "lat": 44.984942,
    "lon": 5.755391,
@@ -1784,7 +1831,7 @@
    "alt_max": 1026.0,
    "communes": "Notre-Dame-de-Vaulx",
    "sources": [],
-   "openskimap": "https://openskimap.org/?obj=967509bb-a7ac-4b42-8d63-603ad8f68116",
+   "openskimap": "https://openskimap.org/?obj=94b0b5b5-4882-42d9-96dd-25dec1cdfdb8",
    "acces": [
     [
      44.98524,
@@ -1815,28 +1862,6 @@
      44.93415,
      5.73746,
      1280
-    ]
-   ],
-   "doublons": []
-  },
-  {
-   "id": "e96f1f7b-2720-46b3-bf1f-a44d589202cf",
-   "nom": "(sans nom)",
-   "lat": 45.671757,
-   "lon": 6.304263,
-   "remontees": 1,
-   "teleskis": 1,
-   "km_pistes": 0,
-   "alt_min": 930.0,
-   "alt_max": 972.0,
-   "communes": "Plancherine",
-   "sources": [],
-   "openskimap": "https://openskimap.org/?obj=e96f1f7b-2720-46b3-bf1f-a44d589202cf",
-   "acces": [
-    [
-     45.67243,
-     6.30472,
-     930
     ]
    ],
    "doublons": []

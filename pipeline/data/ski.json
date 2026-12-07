@@ -1,6 +1,6 @@
 {
  "meta": {
-  "date": "2026-12-03",
+  "date": "2026-12-07",
   "source_temps": "OSRM demo router.project-osrm.org (voiture, sans neige ni trafic), mairie -> gare aval",
   "repli": "orthodromie x1.5 a 45 km/h, source='estime'",
   "stations": {
@@ -15,7 +15,7 @@
     45.9,
     6.55
    ],
-   "genere": "2026-12-03"
+   "genere": "2026-12-07"
   },
   "montagne": {
    "source": "DGALN, Communes de la loi Montagne au COG 2022 (data.gouv.fr), Licence Ouverte 2.0",
@@ -15781,8 +15781,8 @@
    },
    "station_haut": {
     "nom": "L'Alpe du Grand Serre",
-    "minutes": 49.2,
-    "km": 47.0,
+    "minutes": 49.3,
+    "km": 49.9,
     "source": "osrm",
     "remontees": 14,
     "km_pistes": 37.0,
@@ -16472,6 +16472,10 @@
     ],
     [
      "Col de Porte",
+     35.3
+    ],
+    [
+     "Col de Porte",
      36.2
     ],
     [
@@ -16790,6 +16794,10 @@
     [
      "Saint-Hilaire-du-Touvet",
      25.0
+    ],
+    [
+     "Col de Porte",
+     25.6
     ],
     [
      "Col de Porte",
@@ -17386,6 +17394,10 @@
      34.6
     ],
     [
+     "Col de Porte",
+     35.3
+    ],
+    [
      "(sans nom)",
      36.0
     ],
@@ -17538,6 +17550,10 @@
     ],
     [
      "Col de Porte",
+     40.5
+    ],
+    [
+     "Col de Porte",
      41.5
     ]
    ]
@@ -17642,6 +17658,10 @@
     ],
     [
      "Les Egaux - St Hugues",
+     39.1
+    ],
+    [
+     "Col de Porte",
      39.1
     ],
     [
@@ -18029,6 +18049,10 @@
     ],
     [
      "Col de Porte",
+     40.4
+    ],
+    [
+     "Col de Porte",
      41.3
     ],
     [
@@ -18152,6 +18176,10 @@
     ],
     [
      "Col de Porte",
+     40.9
+    ],
+    [
+     "Col de Porte",
      41.8
     ],
     [
@@ -18229,6 +18257,10 @@
     [
      "Alpe d'Huez Grand Domaine",
      35.7
+    ],
+    [
+     "Col de Porte",
+     41.2
     ],
     [
      "Col de Porte",
@@ -18476,6 +18508,10 @@
     [
      "Sappey-en-Chartreuse",
      40.9
+    ],
+    [
+     "Col de Porte",
+     42.8
     ]
    ]
   },
@@ -18867,6 +18903,10 @@
     [
      "Les Egaux - St Hugues",
      44.5
+    ],
+    [
+     "Col de Porte",
+     44.9
     ]
    ]
   },
@@ -19541,6 +19581,10 @@
      35.1
     ],
     [
+     "Col de Porte",
+     44.9
+    ],
+    [
      "La Féclaz",
      45.0
     ]
@@ -19772,6 +19816,10 @@
     [
      "Les Egaux - St Hugues",
      37.4
+    ],
+    [
+     "Col de Porte",
+     39.4
     ],
     [
      "Saint-Pierre-de-Chartreuse",
@@ -20109,6 +20157,10 @@
     [
      "L'Alpe du Grand Serre",
      35.9
+    ],
+    [
+     "Col de Porte",
+     36.3
     ],
     [
      "Col de Porte",
@@ -20586,6 +20638,10 @@
     ],
     [
      "Col de Porte",
+     40.2
+    ],
+    [
+     "Col de Porte",
      41.1
     ],
     [
@@ -20682,6 +20738,10 @@
     [
      "Sappey-en-Chartreuse",
      13.5
+    ],
+    [
+     "Col de Porte",
+     23.5
     ],
     [
      "Col de Porte",
@@ -21134,6 +21194,10 @@
      31.6
     ],
     [
+     "Col de Porte",
+     33.6
+    ],
+    [
      "Saint-Pierre-de-Chartreuse",
      34.3
     ],
@@ -21481,6 +21545,10 @@
      30.5
     ],
     [
+     "Col de Porte",
+     36.5
+    ],
+    [
      "Le Granier",
      36.7
     ],
@@ -21823,6 +21891,10 @@
      30.8
     ],
     [
+     "Col de Porte",
+     31.9
+    ],
+    [
      "Col de Marcieu",
      32.5
     ],
@@ -21909,6 +21981,10 @@
     [
      "(sans nom)",
      32.5
+    ],
+    [
+     "Col de Porte",
+     32.7
     ],
     [
      "Col de Porte",
@@ -22190,6 +22266,10 @@
      22.8
     ],
     [
+     "Col de Porte",
+     24.2
+    ],
+    [
      "Les Entremonts",
      25.3
     ],
@@ -22346,6 +22426,10 @@
     [
      "Saint-Hilaire-du-Touvet",
      32.8
+    ],
+    [
+     "Col de Porte",
+     32.9
     ],
     [
      "(sans nom)",
@@ -22804,6 +22888,10 @@
     ],
     [
      "Col de Porte",
+     32.2
+    ],
+    [
+     "Col de Porte",
      33.1
     ],
     [
@@ -22889,6 +22977,10 @@
     [
      "Sappey-en-Chartreuse",
      29.8
+    ],
+    [
+     "Col de Porte",
+     30.8
     ],
     [
      "Col de Porte",
@@ -23190,6 +23282,10 @@
     ],
     [
      "Col de Porte",
+     38.2
+    ],
+    [
+     "Col de Porte",
      39.2
     ],
     [
@@ -23369,6 +23465,10 @@
     ],
     [
      "Col de Porte",
+     29.5
+    ],
+    [
+     "Col de Porte",
      30.5
     ],
     [
@@ -23525,6 +23625,10 @@
     [
      "Les Entremonts",
      36.0
+    ],
+    [
+     "Col de Porte",
+     41.1
     ],
     [
      "Col de Porte",
@@ -23718,6 +23822,10 @@
     [
      "Saint-Nizier-du-Moucherotte",
      25.9
+    ],
+    [
+     "Col de Porte",
+     27.8
     ],
     [
      "Col de Porte",
@@ -23950,6 +24058,10 @@
     [
      "Saint-Hilaire-du-Touvet",
      40.5
+    ],
+    [
+     "Col de Porte",
+     40.6
     ],
     [
      "Col de Porte",
@@ -24523,6 +24635,10 @@
     ],
     [
      "Col de Porte",
+     41.2
+    ],
+    [
+     "Col de Porte",
      42.2
     ]
    ]
@@ -24780,6 +24896,10 @@
     [
      "Le Granier",
      39.8
+    ],
+    [
+     "Col de Porte",
+     40.1
     ],
     [
      "Col de Porte",
@@ -25228,6 +25348,10 @@
     [
      "Le Collet d'Allevard",
      39.8
+    ],
+    [
+     "Col de Porte",
+     41.4
     ],
     [
      "Les Entremonts",
@@ -25849,6 +25973,10 @@
      36.2
     ],
     [
+     "Col de Porte",
+     38.2
+    ],
+    [
      "Saint-Pierre-de-Chartreuse",
      39.0
     ],
@@ -25911,6 +26039,10 @@
     [
      "Sappey-en-Chartreuse",
      14.6
+    ],
+    [
+     "Col de Porte",
+     24.6
     ],
     [
      "Col de Porte",
@@ -26194,6 +26326,10 @@
      23.9
     ],
     [
+     "Col de Porte",
+     25.9
+    ],
+    [
      "Saint-Pierre-de-Chartreuse",
      26.6
     ],
@@ -26371,6 +26507,10 @@
     [
      "Saint-Nizier-du-Moucherotte",
      40.1
+    ],
+    [
+     "Col de Porte",
+     41.3
     ],
     [
      "Les Egaux - St Hugues",
@@ -26817,6 +26957,10 @@
     ],
     [
      "Col de Porte",
+     43.9
+    ],
+    [
+     "Col de Porte",
      44.9
     ]
    ]
@@ -26866,6 +27010,10 @@
     [
      "Sappey-en-Chartreuse",
      16.3
+    ],
+    [
+     "Col de Porte",
+     26.3
     ],
     [
      "Col de Porte",
@@ -27322,6 +27470,10 @@
     [
      "Sappey-en-Chartreuse",
      38.1
+    ],
+    [
+     "Col de Porte",
+     39.1
     ],
     [
      "Col de Porte",
@@ -27912,6 +28064,10 @@
      41.7
     ],
     [
+     "Col de Porte",
+     42.4
+    ],
+    [
      "Saint-Pierre-de-Chartreuse",
      43.2
     ],
@@ -27970,6 +28126,10 @@
     [
      "Saint-Hilaire-du-Touvet",
      29.9
+    ],
+    [
+     "Col de Porte",
+     33.6
     ],
     [
      "Chamrousse",
@@ -28393,6 +28553,10 @@
     [
      "Domaine Alpin du Col d'Ornon",
      44.2
+    ],
+    [
+     "Col de Porte",
+     44.2
     ]
    ]
   },
@@ -28505,6 +28669,10 @@
     [
      "Saint-Nizier-du-Moucherotte",
      32.7
+    ],
+    [
+     "Col de Porte",
+     33.9
     ],
     [
      "Col de Porte",
@@ -29535,6 +29703,10 @@
     ],
     [
      "Col de Porte",
+     39.1
+    ],
+    [
+     "Col de Porte",
      40.1
     ],
     [
@@ -29750,6 +29922,10 @@
     [
      "Saint-Hilaire-du-Touvet",
      32.2
+    ],
+    [
+     "Col de Porte",
+     32.3
     ],
     [
      "Col de Porte",
@@ -30083,6 +30259,10 @@
      39.9
     ],
     [
+     "Col de Porte",
+     41.1
+    ],
+    [
      "Les Entremonts",
      42.4
     ],
@@ -30192,6 +30372,10 @@
     [
      "L'Alpe du Grand Serre",
      31.1
+    ],
+    [
+     "Col de Porte",
+     35.7
     ],
     [
      "Col de Porte",
@@ -30635,6 +30819,10 @@
     ],
     [
      "Col de Porte",
+     26.2
+    ],
+    [
+     "Col de Porte",
      27.2
     ],
     [
@@ -30756,6 +30944,10 @@
     [
      "Sappey-en-Chartreuse",
      16.3
+    ],
+    [
+     "Col de Porte",
+     16.8
     ],
     [
      "Col de Porte",
@@ -31116,6 +31308,10 @@
     [
      "Saint-Hilaire-du-Touvet",
      32.9
+    ],
+    [
+     "Col de Porte",
+     38.5
     ],
     [
      "Col de Marcieu",
@@ -31904,6 +32100,10 @@
     ],
     [
      "Col de Porte",
+     41.7
+    ],
+    [
+     "Col de Porte",
      42.7
     ]
    ]
@@ -32085,11 +32285,15 @@
     ],
     [
      "Le Granier",
-     35.8
+     35.9
     ],
     [
      "Saint-Pierre-de-Chartreuse",
      36.3
+    ],
+    [
+     "Col de Porte",
+     37.4
     ],
     [
      "Les Entremonts",
@@ -32216,7 +32420,7 @@
    "montagne": false,
    "station_tout": {
     "nom": "Les Egaux - St Hugues",
-    "minutes": 55.7,
+    "minutes": 55.8,
     "km": 48.3,
     "source": "osrm",
     "remontees": 4,
@@ -32225,7 +32429,7 @@
    },
    "station_3": {
     "nom": "Les Egaux - St Hugues",
-    "minutes": 55.7,
+    "minutes": 55.8,
     "km": 48.3,
     "source": "osrm",
     "remontees": 4,
@@ -32234,7 +32438,7 @@
    },
    "station_10": {
     "nom": "Saint-Pierre-de-Chartreuse",
-    "minutes": 56.5,
+    "minutes": 56.6,
     "km": 48.0,
     "source": "osrm",
     "remontees": 10,
@@ -32482,6 +32686,10 @@
     [
      "Les Egaux - St Hugues",
      29.6
+    ],
+    [
+     "Col de Porte",
+     31.5
     ],
     [
      "Saint-Pierre-de-Chartreuse",
@@ -32900,11 +33108,15 @@
     ],
     [
      "Le Granier",
-     37.2
+     37.3
     ],
     [
      "Saint-Pierre-de-Chartreuse",
      37.7
+    ],
+    [
+     "Col de Porte",
+     38.8
     ],
     [
      "Les Entremonts",
@@ -32965,6 +33177,10 @@
     [
      "Les Egaux - St Hugues",
      40.7
+    ],
+    [
+     "Col de Porte",
+     42.7
     ],
     [
      "Saint-Nizier-du-Moucherotte",
@@ -33136,6 +33352,10 @@
     [
      "Les Egaux - St Hugues",
      23.1
+    ],
+    [
+     "Col de Porte",
+     25.0
     ],
     [
      "Col de Porte",
@@ -33410,6 +33630,10 @@
     ],
     [
      "Col de Porte",
+     27.1
+    ],
+    [
+     "Col de Porte",
      28.1
     ],
     [
@@ -33491,6 +33715,10 @@
     [
      "Les Egaux - St Hugues",
      26.1
+    ],
+    [
+     "Col de Porte",
+     28.0
     ],
     [
      "Saint-Pierre-de-Chartreuse",
@@ -33610,6 +33838,10 @@
     [
      "Saint-Pierre-de-Chartreuse",
      43.6
+    ],
+    [
+     "Col de Porte",
+     44.0
     ]
    ]
   },
@@ -34085,6 +34317,10 @@
      34.3
     ],
     [
+     "Col de Porte",
+     37.6
+    ],
+    [
      "Sappey-en-Chartreuse",
      37.9
     ],
@@ -34214,6 +34450,10 @@
     ],
     [
      "Col de Porte",
+     28.2
+    ],
+    [
+     "Col de Porte",
      29.2
     ],
     [
@@ -34303,6 +34543,10 @@
     [
      "Saint-Pierre-de-Chartreuse",
      40.9
+    ],
+    [
+     "Col de Porte",
+     42.0
     ],
     [
      "Les Entremonts",
@@ -34406,6 +34650,10 @@
     [
      "Saint-Nizier-du-Moucherotte",
      40.1
+    ],
+    [
+     "Col de Porte",
+     41.3
     ],
     [
      "Saint-Pierre-de-Chartreuse",
@@ -34651,6 +34899,10 @@
      34.0
     ],
     [
+     "Col de Porte",
+     39.1
+    ],
+    [
      "Col de Marcieu",
      39.8
     ],
@@ -34713,6 +34965,10 @@
     [
      "Les Egaux - St Hugues",
      19.0
+    ],
+    [
+     "Col de Porte",
+     21.0
     ],
     [
      "Saint-Pierre-de-Chartreuse",
@@ -34824,6 +35080,10 @@
     [
      "Les Egaux - St Hugues",
      26.4
+    ],
+    [
+     "Col de Porte",
+     28.4
     ],
     [
      "Saint-Pierre-de-Chartreuse",
@@ -35047,6 +35307,10 @@
     [
      "Les Egaux - St Hugues",
      14.8
+    ],
+    [
+     "Col de Porte",
+     16.8
     ],
     [
      "Saint-Pierre-de-Chartreuse",
@@ -35381,6 +35645,10 @@
     ],
     [
      "Col de Porte",
+     43.6
+    ],
+    [
+     "Col de Porte",
      44.6
     ]
    ]
@@ -35564,6 +35832,10 @@
      42.3
     ],
     [
+     "Col de Porte",
+     43.4
+    ],
+    [
      "Les Entremonts",
      44.7
     ]
@@ -35618,6 +35890,10 @@
     [
      "Saint-Nizier-du-Moucherotte",
      29.1
+    ],
+    [
+     "Col de Porte",
+     29.6
     ],
     [
      "Col de Porte",
@@ -35728,6 +36004,10 @@
      43.7
     ],
     [
+     "Col de Porte",
+     43.8
+    ],
+    [
      "Saint-Nizier-du-Moucherotte",
      43.9
     ],
@@ -35782,6 +36062,10 @@
     [
      "Sappey-en-Chartreuse",
      20.1
+    ],
+    [
+     "Col de Porte",
+     24.0
     ],
     [
      "Col de Porte",
@@ -36239,6 +36523,10 @@
      35.3
     ],
     [
+     "Col de Porte",
+     44.4
+    ],
+    [
      "Le Granier",
      45.0
     ]
@@ -36297,6 +36585,10 @@
     [
      "Col de Marcieu",
      28.5
+    ],
+    [
+     "Col de Porte",
+     31.9
     ],
     [
      "Les 7 Laux",
@@ -36385,6 +36677,10 @@
     [
      "Les Egaux - St Hugues",
      30.7
+    ],
+    [
+     "Col de Porte",
+     32.7
     ],
     [
      "Saint-Pierre-de-Chartreuse",
@@ -36544,8 +36840,8 @@
    },
    "station_10": {
     "nom": "L'Alpe du Grand Serre",
-    "minutes": 42.8,
-    "km": 34.6,
+    "minutes": 43.0,
+    "km": 37.5,
     "source": "osrm",
     "remontees": 14,
     "km_pistes": 37.0,
@@ -36553,8 +36849,8 @@
    },
    "station_haut": {
     "nom": "L'Alpe du Grand Serre",
-    "minutes": 42.8,
-    "km": 34.6,
+    "minutes": 43.0,
+    "km": 37.5,
     "source": "osrm",
     "remontees": 14,
     "km_pistes": 37.0,
@@ -36574,8 +36870,12 @@
      38.5
     ],
     [
+     "Col de Porte",
+     42.3
+    ],
+    [
      "L'Alpe du Grand Serre",
-     42.8
+     43.0
     ],
     [
      "Col de Porte",
@@ -36849,6 +37149,10 @@
     ],
     [
      "Col de Porte",
+     9.9
+    ],
+    [
+     "Col de Porte",
      13.4
     ],
     [
@@ -37091,7 +37395,7 @@
    },
    "station_haut": {
     "nom": "Les 7 Laux",
-    "minutes": 57.2,
+    "minutes": 57.3,
     "km": 53.7,
     "source": "osrm",
     "remontees": 23,
@@ -37114,6 +37418,10 @@
     [
      "Les Egaux - St Hugues",
      19.2
+    ],
+    [
+     "Col de Porte",
+     21.1
     ],
     [
      "Col de Porte",
@@ -37264,6 +37572,10 @@
     [
      "Saint-Nizier-du-Moucherotte",
      41.4
+    ],
+    [
+     "Col de Porte",
+     42.6
     ],
     [
      "Col de Porte",
@@ -38014,6 +38326,10 @@
     ],
     [
      "Col de Porte",
+     43.5
+    ],
+    [
+     "Col de Porte",
      44.4
     ]
    ]
@@ -38276,6 +38592,10 @@
     ],
     [
      "Col de Porte",
+     8.9
+    ],
+    [
+     "Col de Porte",
      9.8
     ],
     [
@@ -38307,12 +38627,12 @@
    "montagne": true,
    "station_tout": {
     "nom": "Col de Porte",
-    "minutes": 7.0,
-    "km": 4.6,
+    "minutes": 6.1,
+    "km": 5.6,
     "source": "osrm",
-    "remontees": 5,
+    "remontees": 1,
     "km_pistes": 1.0,
-    "alt_max": 1327.0
+    "alt_max": 1660.0
    },
    "station_3": {
     "nom": "Col de Porte",
@@ -38342,6 +38662,10 @@
     "alt_max": 2246.0
    },
    "stations_45": [
+    [
+     "Col de Porte",
+     6.1
+    ],
     [
      "Col de Porte",
      7.0
@@ -38476,6 +38800,10 @@
     [
      "Montagnes de Lans",
      33.8
+    ],
+    [
+     "Col de Porte",
+     34.2
     ],
     [
      "Domaine Autrans - Méaudre",
@@ -38936,6 +39264,10 @@
     ],
     [
      "Col de Porte",
+     29.0
+    ],
+    [
+     "Col de Porte",
      30.0
     ],
     [
@@ -39049,6 +39381,10 @@
     [
      "(sans nom)",
      32.9
+    ],
+    [
+     "Col de Porte",
+     33.1
     ],
     [
      "Col de Porte",
@@ -39319,8 +39655,8 @@
    },
    "station_haut": {
     "nom": "L'Alpe du Grand Serre",
-    "minutes": 50.6,
-    "km": 48.4,
+    "minutes": 50.8,
+    "km": 51.2,
     "source": "osrm",
     "remontees": 14,
     "km_pistes": 37.0,
@@ -39773,6 +40109,10 @@
      35.6
     ],
     [
+     "Col de Porte",
+     41.0
+    ],
+    [
      "Les Entremonts",
      41.6
     ],
@@ -39859,6 +40199,10 @@
     [
      "Les Egaux - St Hugues",
      44.3
+    ],
+    [
+     "Col de Porte",
+     44.5
     ]
    ]
   },
@@ -40186,6 +40530,10 @@
     ],
     [
      "Col de Porte",
+     41.3
+    ],
+    [
+     "Col de Porte",
      42.2
     ],
     [
@@ -40275,8 +40623,8 @@
    },
    "station_haut": {
     "nom": "L'Alpe du Grand Serre",
-    "minutes": 56.5,
-    "km": 52.1,
+    "minutes": 56.7,
+    "km": 55.0,
     "source": "osrm",
     "remontees": 14,
     "km_pistes": 37.0,
@@ -40429,6 +40777,10 @@
     [
      "Sappey-en-Chartreuse",
      14.3
+    ],
+    [
+     "Col de Porte",
+     24.4
     ],
     [
      "Col de Porte",
@@ -40906,6 +41258,10 @@
     ],
     [
      "Col de Porte",
+     39.3
+    ],
+    [
+     "Col de Porte",
      40.2
     ],
     [
@@ -41214,6 +41570,10 @@
     [
      "Saint-Hilaire-du-Touvet",
      44.2
+    ],
+    [
+     "Col de Porte",
+     44.3
     ]
    ]
   },
@@ -41399,6 +41759,10 @@
     [
      "Saint-Hilaire-du-Touvet",
      35.1
+    ],
+    [
+     "Col de Porte",
+     35.2
     ],
     [
      "Col de Porte",
@@ -41611,6 +41975,10 @@
     ],
     [
      "Col de Porte",
+     34.1
+    ],
+    [
+     "Col de Porte",
      35.1
     ],
     [
@@ -41731,6 +42099,10 @@
     [
      "Saint-Nizier-du-Moucherotte",
      33.1
+    ],
+    [
+     "Col de Porte",
+     34.3
     ],
     [
      "Col de Porte",
@@ -41963,6 +42335,10 @@
     ],
     [
      "Col de Porte",
+     41.4
+    ],
+    [
+     "Col de Porte",
      42.4
     ]
    ]
@@ -42071,6 +42447,10 @@
     [
      "Stade des Neiges du Barioz",
      31.7
+    ],
+    [
+     "Col de Porte",
+     36.3
     ],
     [
      "Col de Porte",
@@ -42863,6 +43243,10 @@
     [
      "Domaine Alpin du Col d'Ornon",
      44.1
+    ],
+    [
+     "Col de Porte",
+     44.3
     ]
    ]
   },
@@ -42911,6 +43295,10 @@
     [
      "Les Egaux - St Hugues",
      35.2
+    ],
+    [
+     "Col de Porte",
+     37.1
     ],
     [
      "Saint-Pierre-de-Chartreuse",
@@ -42985,6 +43373,10 @@
      38.2
     ],
     [
+     "Col de Porte",
+     39.3
+    ],
+    [
      "Les Entremonts",
      40.6
     ],
@@ -43047,6 +43439,10 @@
     [
      "Saint-Nizier-du-Moucherotte",
      35.1
+    ],
+    [
+     "Col de Porte",
+     35.6
     ],
     [
      "Saint-Pierre-de-Chartreuse",
@@ -44730,7 +45126,7 @@
    "montagne": true,
    "station_tout": {
     "nom": "Les Estables",
-    "minutes": 39.3,
+    "minutes": 39.2,
     "km": 39.0,
     "source": "osrm",
     "remontees": 7,
@@ -44739,7 +45135,7 @@
    },
    "station_3": {
     "nom": "Les Estables",
-    "minutes": 39.3,
+    "minutes": 39.2,
     "km": 39.0,
     "source": "osrm",
     "remontees": 7,
@@ -44748,7 +45144,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 154.0,
+    "minutes": 153.9,
     "km": 161.6,
     "source": "osrm",
     "remontees": 25,
@@ -44757,7 +45153,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 154.0,
+    "minutes": 153.9,
     "km": 161.6,
     "source": "osrm",
     "remontees": 25,
@@ -44767,7 +45163,7 @@
    "stations_45": [
     [
      "Les Estables",
-     39.3
+     39.2
     ]
    ]
   },
