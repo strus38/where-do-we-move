@@ -3,14 +3,14 @@
   "source": "SNCF Voyageurs, Horaires SNCF (GTFS)",
   "url": "https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip",
   "licence": "ODbL",
-  "feed_version": "2026-12-06",
+  "feed_version": "2026-12-09",
   "periode": [
-   "20261206",
+   "20261209",
    "20270531"
   ],
-  "nb_jours": 177,
+  "nb_jours": 174,
   "regle": "trains directs province -> gare parisienne, moyenne >= 1.0/jour sur la période",
-  "genere": "2026-12-07"
+  "genere": "2026-12-10"
  },
  "gares": [
   {
@@ -22,12 +22,13 @@
     "bzh"
    ],
    "min_paris": 72,
-   "median_paris": 75,
-   "trains_jour": 8.1,
+   "median_paris": 89,
+   "trains_jour": 9.8,
    "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
    "types": [
     "OUIGO",
-    "TGV INOUI"
+    "TGV INOUI",
+    "Train"
    ]
   },
   {
@@ -40,12 +41,13 @@
     "vendee"
    ],
    "min_paris": 81,
-   "median_paris": 96,
-   "trains_jour": 18.3,
+   "median_paris": 98,
+   "trains_jour": 20.8,
    "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
    "types": [
     "OUIGO",
-    "TGV INOUI"
+    "TGV INOUI",
+    "Train"
    ]
   },
   {
@@ -57,12 +59,13 @@
     "bzh"
    ],
    "min_paris": 87,
-   "median_paris": 91,
-   "trains_jour": 26.3,
+   "median_paris": 92,
+   "trains_jour": 28.0,
    "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
    "types": [
     "OUIGO",
-    "TGV INOUI"
+    "TGV INOUI",
+    "Train"
    ]
   },
   {
@@ -90,13 +93,14 @@
     "bzh",
     "vendee"
    ],
-   "min_paris": 117,
-   "median_paris": 135,
-   "trains_jour": 20.2,
+   "min_paris": 118,
+   "median_paris": 137,
+   "trains_jour": 22.7,
    "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
    "types": [
     "OUIGO",
-    "TGV INOUI"
+    "TGV INOUI",
+    "Train"
    ]
   },
   {
@@ -107,7 +111,7 @@
    "zones": [
     "bzh"
    ],
-   "min_paris": 122,
+   "min_paris": 123,
    "median_paris": 137,
    "trains_jour": 3.7,
    "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
@@ -124,7 +128,7 @@
     "bzh"
    ],
    "min_paris": 126,
-   "median_paris": 137,
+   "median_paris": 138,
    "trains_jour": 2.1,
    "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
    "types": [
@@ -141,7 +145,7 @@
    ],
    "min_paris": 132,
    "median_paris": 147,
-   "trains_jour": 10.1,
+   "trains_jour": 10.0,
    "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
    "types": [
     "OUIGO",
@@ -190,7 +194,7 @@
    ],
    "min_paris": 136,
    "median_paris": 146,
-   "trains_jour": 2.9,
+   "trains_jour": 2.8,
    "gare_paris_rapide": "Paris Montparnasse Vaugirard",
    "types": [
     "Train TER"
@@ -223,7 +227,7 @@
    ],
    "min_paris": 153,
    "median_paris": 164,
-   "trains_jour": 2.9,
+   "trains_jour": 2.8,
    "gare_paris_rapide": "Paris Montparnasse Vaugirard",
    "types": [
     "Train TER"
@@ -289,8 +293,8 @@
     "bzh"
    ],
    "min_paris": 169,
-   "median_paris": 180,
-   "trains_jour": 2.9,
+   "median_paris": 181,
+   "trains_jour": 2.8,
    "gare_paris_rapide": "Paris Montparnasse Vaugirard",
    "types": [
     "Train TER"
@@ -370,8 +374,8 @@
    "zones": [
     "bzh"
    ],
-   "min_paris": 188,
-   "median_paris": 201,
+   "min_paris": 189,
+   "median_paris": 202,
    "trains_jour": 2.6,
    "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
    "types": [
@@ -404,7 +408,7 @@
     "bzh"
    ],
    "min_paris": 194,
-   "median_paris": 215,
+   "median_paris": 216,
    "trains_jour": 2.7,
    "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
    "types": [
@@ -421,7 +425,7 @@
     "vendee"
    ],
    "min_paris": 194,
-   "median_paris": 201,
+   "median_paris": 200,
    "trains_jour": 3.6,
    "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
    "types": [
@@ -436,7 +440,7 @@
    "zones": [
     "bzh"
    ],
-   "min_paris": 201,
+   "min_paris": 204,
    "median_paris": 229,
    "trains_jour": 9.1,
    "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
@@ -453,7 +457,7 @@
    "zones": [
     "bzh"
    ],
-   "min_paris": 205,
+   "min_paris": 208,
    "median_paris": 225,
    "trains_jour": 8.9,
    "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
@@ -471,7 +475,7 @@
     "bzh"
    ],
    "min_paris": 209,
-   "median_paris": 230,
+   "median_paris": 231,
    "trains_jour": 2.7,
    "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
    "types": [
@@ -487,7 +491,7 @@
     "isere",
     "rhone"
    ],
-   "min_paris": 110,
+   "min_paris": 111,
    "median_paris": 113,
    "trains_jour": 12.2,
    "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
@@ -507,7 +511,7 @@
    ],
    "min_paris": 112,
    "median_paris": 124,
-   "trains_jour": 25.5,
+   "trains_jour": 25.4,
    "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
    "types": [
     "OUIGO",
@@ -543,7 +547,7 @@
     "rhone"
    ],
    "min_paris": 130,
-   "median_paris": 135,
+   "median_paris": 136,
    "trains_jour": 16.6,
    "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
    "types": [
@@ -581,7 +585,7 @@
    ],
    "min_paris": 163,
    "median_paris": 176,
-   "trains_jour": 9.4,
+   "trains_jour": 9.6,
    "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
    "types": [
     "TGV INOUI"
@@ -606,6 +610,23 @@
    ]
   },
   {
+   "id": "StopArea:OCE87741132",
+   "nom": "Aix-les-Bains le Revard",
+   "lat": 45.688161,
+   "lon": 5.909371,
+   "zones": [
+    "isere",
+    "rhone"
+   ],
+   "min_paris": 178,
+   "median_paris": 197,
+   "trains_jour": 5.0,
+   "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
+   "types": [
+    "TGV INOUI"
+   ]
+  },
+  {
    "id": "StopArea:OCE87764001",
    "nom": "Montélimar",
    "lat": 44.558936,
@@ -616,24 +637,7 @@
    ],
    "min_paris": 178,
    "median_paris": 182,
-   "trains_jour": 2.0,
-   "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
-   "types": [
-    "TGV INOUI"
-   ]
-  },
-  {
-   "id": "StopArea:OCE87741132",
-   "nom": "Aix-les-Bains le Revard",
-   "lat": 45.688161,
-   "lon": 5.909371,
-   "zones": [
-    "isere",
-    "rhone"
-   ],
-   "min_paris": 180,
-   "median_paris": 197,
-   "trains_jour": 5.0,
+   "trains_jour": 1.9,
    "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
    "types": [
     "TGV INOUI"
@@ -665,7 +669,7 @@
     "isere"
    ],
    "min_paris": 206,
-   "median_paris": 246,
+   "median_paris": 247,
    "trains_jour": 1.4,
    "gare_paris_rapide": "Paris Gare de Lyon Hall 1 - 2",
    "types": [
@@ -699,8 +703,8 @@
     "rhone"
    ],
    "min_paris": 282,
-   "median_paris": 288,
-   "trains_jour": 4.6,
+   "median_paris": 287,
+   "trains_jour": 4.5,
    "gare_paris_rapide": "Paris Bercy Bourg. Pays d'Auv.",
    "types": [
     "Train TER"
@@ -717,7 +721,7 @@
    ],
    "min_paris": 291,
    "median_paris": 297,
-   "trains_jour": 4.6,
+   "trains_jour": 4.5,
    "gare_paris_rapide": "Paris Bercy Bourg. Pays d'Auv.",
    "types": [
     "Train TER"
@@ -780,12 +784,13 @@
     "vendee"
    ],
    "min_paris": 78,
-   "median_paris": 88,
-   "trains_jour": 14.2,
+   "median_paris": 92,
+   "trains_jour": 14.5,
    "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
    "types": [
     "OUIGO",
-    "TGV INOUI"
+    "TGV INOUI",
+    "Train"
    ]
   },
   {
@@ -797,12 +802,13 @@
     "vendee"
    ],
    "min_paris": 97,
-   "median_paris": 106,
-   "trains_jour": 2.6,
+   "median_paris": 110,
+   "trains_jour": 2.9,
    "gare_paris_rapide": "Paris Montparnasse Hall 1 - 2",
    "types": [
     "OUIGO",
-    "TGV INOUI"
+    "TGV INOUI",
+    "Train"
    ]
   },
   {
@@ -870,6 +876,23 @@
    "types": [
     "OUIGO",
     "TGV INOUI"
+   ]
+  },
+  {
+   "id": "StopArea:OCE87487603",
+   "nom": "Saumur",
+   "lat": 47.268994,
+   "lon": -0.071403,
+   "zones": [
+    "vendee"
+   ],
+   "min_paris": 168,
+   "median_paris": 176,
+   "trains_jour": 2.5,
+   "gare_paris_rapide": "Paris Austerlitz",
+   "types": [
+    "OUIGO",
+    "Train"
    ]
   },
   {

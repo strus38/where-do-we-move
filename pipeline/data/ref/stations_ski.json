@@ -11,7 +11,7 @@
    45.9,
    6.55
   ],
-  "genere": "2026-12-07"
+  "genere": "2026-12-10"
  },
  "stations": [
   {
@@ -56,7 +56,7 @@
    "lon": 6.085778,
    "remontees": 82,
    "teleskis": 34,
-   "km_pistes": 163.0,
+   "km_pistes": 175.0,
    "alt_min": 1124.0,
    "alt_max": 3306.0,
    "communes": "Auris;Clavans-en-Haut-Oisans;Huez;La Garde;Le Freney-d'Oisans;Oz;Vaujany;Villard-Reculas",
@@ -199,7 +199,7 @@
    "lon": 6.150014,
    "remontees": 46,
    "teleskis": 22,
-   "km_pistes": 106.0,
+   "km_pistes": 116.0,
    "alt_min": 1284.0,
    "alt_max": 3511.0,
    "communes": "La Grave;Saint-Christophe-En-Oisans;Vénosc",
@@ -338,7 +338,7 @@
    "lon": 5.554017,
    "remontees": 25,
    "teleskis": 16,
-   "km_pistes": 56.0,
+   "km_pistes": 62.0,
    "alt_min": 1108.0,
    "alt_max": 2055.0,
    "communes": "Corrençon-en-Vercors;Villard-de-Lans",
@@ -408,7 +408,7 @@
    "lon": 6.02186,
    "remontees": 23,
    "teleskis": 14,
-   "km_pistes": 55.0,
+   "km_pistes": 61.0,
    "alt_min": 1333.0,
    "alt_max": 2372.0,
    "communes": "La Ferrière;Laval;Les Adrets;Theys",
@@ -443,7 +443,7 @@
    "lon": 5.890722,
    "remontees": 20,
    "teleskis": 12,
-   "km_pistes": 51.0,
+   "km_pistes": 53.0,
    "alt_min": 1411.0,
    "alt_max": 2246.0,
    "communes": "Chamrousse;Livet-Et-Gavet;Saint-Martin-d'Uriage;Séchilienne;Vaulnaveys-le-Haut",
@@ -480,7 +480,7 @@
    "lon": 6.544309,
    "remontees": 15,
    "teleskis": 10,
-   "km_pistes": 38.0,
+   "km_pistes": 43.0,
    "alt_min": 1022.0,
    "alt_max": 2319.0,
    "communes": "Beaufort;La Bâthie",
@@ -505,7 +505,7 @@
    "lon": 5.528666,
    "remontees": 14,
    "teleskis": 11,
-   "km_pistes": 22.0,
+   "km_pistes": 24.0,
    "alt_min": 1003.0,
    "alt_max": 1605.0,
    "communes": "Autrans;Engins;Rencurel",
@@ -695,7 +695,7 @@
    "lon": 5.61686,
    "remontees": 12,
    "teleskis": 12,
-   "km_pistes": 23.0,
+   "km_pistes": 25.0,
    "alt_min": 1374.0,
    "alt_max": 1789.0,
    "communes": "Claix;Lans-en-Vercors",
@@ -836,7 +836,7 @@
    "lon": 5.543748,
    "remontees": 10,
    "teleskis": 9,
-   "km_pistes": 13.0,
+   "km_pistes": 14.0,
    "alt_min": 1247.0,
    "alt_max": 1696.0,
    "communes": "Gresse-en-Vercors",
@@ -910,7 +910,7 @@
    "lon": 6.102745,
    "remontees": 9,
    "teleskis": 7,
-   "km_pistes": 16.0,
+   "km_pistes": 17.0,
    "alt_min": 1412.0,
    "alt_max": 1693.0,
    "communes": "Gruffy;Leschaux;Quintal;Saint-Jorioz;Viuz-la-Chiésaz",
@@ -1025,7 +1025,7 @@
    "lon": 3.813872,
    "remontees": 8,
    "teleskis": 7,
-   "km_pistes": 9.0,
+   "km_pistes": 11.0,
    "alt_min": 1108.0,
    "alt_max": 1592.0,
    "communes": "Chalmazel;Sauvain",
@@ -1175,7 +1175,7 @@
    "lon": 6.475231,
    "remontees": 7,
    "teleskis": 5,
-   "km_pistes": 15.0,
+   "km_pistes": 16.0,
    "alt_min": 1231.0,
    "alt_max": 2219.0,
    "communes": "Vallouise",
@@ -1670,8 +1670,8 @@
    "lon": 6.277115,
    "remontees": 3,
    "teleskis": 1,
-   "km_pistes": 4.0,
-   "alt_min": 3196.0,
+   "km_pistes": 20.0,
+   "alt_min": 1457.0,
    "alt_max": 3543.0,
    "communes": "La Grave;Saint-Christophe-En-Oisans",
    "sources": [
@@ -1748,6 +1748,28 @@
    "doublons": []
   },
   {
+   "id": "31eaa614-f173-4c32-b02f-bbadc53f031e",
+   "nom": "(sans nom)",
+   "lat": 44.984942,
+   "lon": 5.755391,
+   "remontees": 1,
+   "teleskis": 1,
+   "km_pistes": 0,
+   "alt_min": 973.0,
+   "alt_max": 1026.0,
+   "communes": "Notre-Dame-de-Vaulx",
+   "sources": [],
+   "openskimap": "https://openskimap.org/?obj=31eaa614-f173-4c32-b02f-bbadc53f031e",
+   "acces": [
+    [
+     44.98524,
+     5.75427,
+     973
+    ]
+   ],
+   "doublons": []
+  },
+  {
    "id": "414f21311376623dfb404c547bfafb9f03d6a1de",
    "nom": "Saint-Nizier-du-Moucherotte",
    "lat": 45.168826,
@@ -1773,6 +1795,28 @@
    "doublons": []
   },
   {
+   "id": "54ca0099-1ca9-4b4f-86a6-ac03e5f70d24",
+   "nom": "(sans nom)",
+   "lat": 45.671757,
+   "lon": 6.304263,
+   "remontees": 1,
+   "teleskis": 1,
+   "km_pistes": 0,
+   "alt_min": 930.0,
+   "alt_max": 972.0,
+   "communes": "Plancherine",
+   "sources": [],
+   "openskimap": "https://openskimap.org/?obj=54ca0099-1ca9-4b4f-86a6-ac03e5f70d24",
+   "acces": [
+    [
+     45.67243,
+     6.30472,
+     930
+    ]
+   ],
+   "doublons": []
+  },
+  {
    "id": "840b9d3dbdc95f1e40d5e8a6d2fe7d73cefcb5aa",
    "nom": "Col de Porte",
    "lat": 45.298295,
@@ -1793,50 +1837,6 @@
      45.30703,
      5.76781,
      1160
-    ]
-   ],
-   "doublons": []
-  },
-  {
-   "id": "91bd12f3-7936-4e79-8671-0e0fe5346b20",
-   "nom": "(sans nom)",
-   "lat": 45.671757,
-   "lon": 6.304263,
-   "remontees": 1,
-   "teleskis": 1,
-   "km_pistes": 0,
-   "alt_min": 930.0,
-   "alt_max": 972.0,
-   "communes": "Plancherine",
-   "sources": [],
-   "openskimap": "https://openskimap.org/?obj=91bd12f3-7936-4e79-8671-0e0fe5346b20",
-   "acces": [
-    [
-     45.67243,
-     6.30472,
-     930
-    ]
-   ],
-   "doublons": []
-  },
-  {
-   "id": "94b0b5b5-4882-42d9-96dd-25dec1cdfdb8",
-   "nom": "(sans nom)",
-   "lat": 44.984942,
-   "lon": 5.755391,
-   "remontees": 1,
-   "teleskis": 1,
-   "km_pistes": 0,
-   "alt_min": 973.0,
-   "alt_max": 1026.0,
-   "communes": "Notre-Dame-de-Vaulx",
-   "sources": [],
-   "openskimap": "https://openskimap.org/?obj=94b0b5b5-4882-42d9-96dd-25dec1cdfdb8",
-   "acces": [
-    [
-     44.98524,
-     5.75427,
-     973
     ]
    ],
    "doublons": []
