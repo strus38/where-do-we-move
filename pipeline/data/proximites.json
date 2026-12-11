@@ -8,7 +8,7 @@
   "centrales": 23,
   "centres_de_donnees": 308,
   "distance": "à vol d'oiseau depuis la mairie",
-  "genere": "2026-12-03"
+  "genere": "2026-12-11"
  },
  "communes": {
   "07001": {
@@ -12961,11 +12961,32 @@
    "datacenter_nom": "Datacenter Groupe Casino",
    "datacenter_10km": 0
   },
+  "44006": {
+   "nucleaire_km": 194.5,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 58.5,
+   "datacenter_nom": "ETIX Nantes #3",
+   "datacenter_10km": 0
+  },
+  "44010": {
+   "nucleaire_km": 200.0,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 61.3,
+   "datacenter_nom": "ETIX Nantes #3",
+   "datacenter_10km": 0
+  },
   "44036": {
    "nucleaire_km": 128.6,
    "nucleaire_nom": "Centrale de Chinon",
    "datacenter_km": 42.3,
    "datacenter_nom": "BT Blue",
+   "datacenter_10km": 0
+  },
+  "44049": {
+   "nucleaire_km": 202.7,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 64.1,
+   "datacenter_nom": "ETIX Nantes #3",
    "datacenter_10km": 0
   },
   "44051": {
@@ -12975,6 +12996,13 @@
    "datacenter_nom": "Bouygues Télécom",
    "datacenter_10km": 0
   },
+  "44055": {
+   "nucleaire_km": 193.8,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 55.1,
+   "datacenter_nom": "ETIX Nantes #3",
+   "datacenter_10km": 0
+  },
   "44058": {
    "nucleaire_km": 134.9,
    "nucleaire_nom": "Centrale de Chinon",
@@ -12982,11 +13010,32 @@
    "datacenter_nom": "BT Blue",
    "datacenter_10km": 0
   },
+  "44069": {
+   "nucleaire_km": 196.3,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 58.1,
+   "datacenter_nom": "ETIX Nantes #3",
+   "datacenter_10km": 0
+  },
   "44086": {
    "nucleaire_km": 141.6,
    "nucleaire_nom": "Centrale de Chinon",
    "datacenter_km": 45.2,
    "datacenter_nom": "Bouygues Télécom",
+   "datacenter_10km": 0
+  },
+  "44097": {
+   "nucleaire_km": 199.4,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 62.5,
+   "datacenter_nom": "ETIX Nantes #3",
+   "datacenter_10km": 0
+  },
+  "44103": {
+   "nucleaire_km": 175.5,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 37.7,
+   "datacenter_nom": "ETIX Nantes #3",
    "datacenter_10km": 0
   },
   "44105": {
@@ -13010,6 +13059,34 @@
    "datacenter_nom": "Datacenter Groupama",
    "datacenter_10km": 0
   },
+  "44126": {
+   "nucleaire_km": 178.8,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 41.1,
+   "datacenter_nom": "ETIX Nantes #3",
+   "datacenter_10km": 0
+  },
+  "44132": {
+   "nucleaire_km": 189.6,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 50.9,
+   "datacenter_nom": "ETIX Nantes #3",
+   "datacenter_10km": 0
+  },
+  "44135": {
+   "nucleaire_km": 196.0,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 57.2,
+   "datacenter_nom": "ETIX Nantes #3",
+   "datacenter_10km": 0
+  },
+  "44136": {
+   "nucleaire_km": 180.8,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 43.2,
+   "datacenter_nom": "ETIX Nantes #3",
+   "datacenter_10km": 0
+  },
   "44146": {
    "nucleaire_km": 136.6,
    "nucleaire_nom": "Centrale de Chinon",
@@ -13024,11 +13101,67 @@
    "datacenter_nom": "BT Blue",
    "datacenter_10km": 0
   },
+  "44151": {
+   "nucleaire_km": 187.5,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 49.2,
+   "datacenter_nom": "ETIX Nantes #3",
+   "datacenter_10km": 0
+  },
   "44153": {
    "nucleaire_km": 136.0,
    "nucleaire_nom": "Centrale de Chinon",
    "datacenter_km": 42.8,
    "datacenter_nom": "BT Blue",
+   "datacenter_10km": 0
+  },
+  "44154": {
+   "nucleaire_km": 176.6,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 37.8,
+   "datacenter_nom": "ETIX Nantes #3",
+   "datacenter_10km": 0
+  },
+  "44168": {
+   "nucleaire_km": 179.6,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 43.2,
+   "datacenter_nom": "ETIX Nantes #3",
+   "datacenter_10km": 0
+  },
+  "44175": {
+   "nucleaire_km": 188.0,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 51.5,
+   "datacenter_nom": "ETIX Nantes #3",
+   "datacenter_10km": 0
+  },
+  "44176": {
+   "nucleaire_km": 177.8,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 40.6,
+   "datacenter_nom": "ETIX Nantes #3",
+   "datacenter_10km": 0
+  },
+  "44182": {
+   "nucleaire_km": 175.3,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 36.8,
+   "datacenter_nom": "ETIX Nantes #3",
+   "datacenter_10km": 0
+  },
+  "44183": {
+   "nucleaire_km": 196.6,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 59.6,
+   "datacenter_nom": "ETIX Nantes #3",
+   "datacenter_10km": 0
+  },
+  "44184": {
+   "nucleaire_km": 180.1,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 41.4,
+   "datacenter_nom": "ETIX Nantes #3",
    "datacenter_10km": 0
   },
   "44197": {
@@ -13043,6 +13176,20 @@
    "nucleaire_nom": "Centrale de Chinon",
    "datacenter_km": 30.7,
    "datacenter_nom": "BT Blue",
+   "datacenter_10km": 0
+  },
+  "44210": {
+   "nucleaire_km": 178.3,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 40.2,
+   "datacenter_nom": "ETIX Nantes #3",
+   "datacenter_10km": 0
+  },
+  "44211": {
+   "nucleaire_km": 202.6,
+   "nucleaire_nom": "Centrale de Chinon",
+   "datacenter_km": 64.5,
+   "datacenter_nom": "ETIX Nantes #3",
    "datacenter_10km": 0
   },
   "44218": {

@@ -1,6 +1,6 @@
 # Où chercher une maison ? Communes et critères personnalisables
 
-Application web statique qui classe **2 390 communes** (Bretagne : 22, 29, 35, 56, plus les 32 communes de Loire-Atlantique, Mayenne et Manche à 50 km ou moins de Rennes ; Vendée : 85 ; Isère : 38 ;
+Application web statique qui classe **2 411 communes** (Bretagne : 22, 29, 35, 56, plus les 32 communes de Loire-Atlantique, Mayenne et Manche à 50 km ou moins de Rennes et les 21 communes de Loire-Atlantique à 20 km ou moins de Pornichet (Saint-Nazaire, La Baule, Guérande…) ; Vendée : 85 ; Isère : 38 ;
 Drôme-Ardèche : les 391 communes de Drôme, Ardèche, Loire, Haute-Loire et Rhône à 50 km ou moins de Tain-l'Hermitage / Tournon-sur-Rhône)
 selon des critères que chacun peut ajouter, supprimer et régler : prix des maisons, accès à Paris,
 services (commerces, médecins, hôpitaux, écoles…), fibre, risques naturels, distance aux centrales nucléaires et aux centres de données,
@@ -90,7 +90,7 @@ python3 -I pipeline/scripts/ref_gares.py       # gares avec trains directs pour 
 python3 -I pipeline/scripts/ref_aeroports.py   # aéroports à vols réguliers (DGAC)
 python3 -I pipeline/scripts/ref_ski.py         # domaines skiables (OpenSkiMap / OSM)
 python3 -I pipeline/scripts/ref_montagne.py    # zone loi Montagne (DGALN)
-python3 -I pipeline/scripts/ref_perimetre.py   # communes à 50 km de Rennes et de Tain-Tournon, contours, codes postaux
+python3 -I pipeline/scripts/ref_perimetre.py   # communes à 50 km de Rennes et de Tain-Tournon, 20 km de Pornichet ; contours, codes postaux
 python3 -I pipeline/scripts/regions_ajouts.py  # climat mensuel des communes ajoutées (même modèle)
 python3 -I pipeline/scripts/dvf_telecharger.py # DVF 2022-2025, découpé par département
 # 2. Temps de route (serveur public OSRM, réponses en cache)
@@ -128,7 +128,7 @@ Licence Ouverte Etalab 2.0 :
 - Insee, Base permanente des équipements 2025 — services ;
 - Arcep, déploiements fibre par commune (2026 T2) — fibre ;
 - Arrêtés de catastrophe naturelle par commune et base GASPAR de Géorisques (DDRM, PPRN, AZI) — risques ;
-- API Découpage administratif (geo.api.gouv.fr) et altimétrie IGN — communes ajoutées autour de Rennes et de Tain-Tournon, codes postaux ;
+- API Découpage administratif (geo.api.gouv.fr) et altimétrie IGN — communes ajoutées autour de Rennes, de Tain-Tournon et de Pornichet, codes postaux ;
 - Drees, Accessibilité potentielle localisée aux médecins généralistes (2024) — santé ;
 - DGFiP, fichier REI 2025 — taux de taxe foncière ;
 - Ministère de l'Intérieur (SSMSI), délinquance enregistrée par commune 2016-2025 — cambriolages, violences ;

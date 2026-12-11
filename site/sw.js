@@ -2,7 +2,7 @@
 //  - fichiers du site et données : réseau d'abord (toujours la dernière version en ligne), copie locale hors ligne ;
 //  - bibliothèque de carte (version figée sur unpkg) : copie locale d'abord ;
 //  - fond de carte, polices et photos : copie locale tout de suite, mise à jour en arrière-plan, nombre limité.
-const VERSION = "v3";
+const VERSION = "v4";
 const COQUILLE = "coquille-" + VERSION, TUILES = "tuiles-" + VERSION, IMAGES = "images-" + VERSION, LIBS = "libs-" + VERSION;
 const A_PRECHARGER = [
   "index.html", "style.css", "manifest.webmanifest",

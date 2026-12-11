@@ -9,8 +9,8 @@ import {
 const DATA = JSON.parse(fs.readFileSync(new URL("../site/data/communes.json", import.meta.url), "utf8")).communes;
 const byCode = Object.fromEntries(DATA.map(d => [d.c, d]));
 
-test("les données couvrent 2 390 communes avec les champs attendus", () => {
-  assert.equal(DATA.length, 2390);
+test("les données couvrent 2 411 communes avec les champs attendus", () => {
+  assert.equal(DATA.length, 2411);
   for (const d of DATA) {
     assert.match(d.c, /^\d{5}$/);
     assert.equal(typeof d.lat, "number");
@@ -49,7 +49,7 @@ test("préréglage d'origine : résultats de référence", () => {
   assert.equal(st("29083"), "exclue");     // Île-de-Sein : accès non calculé => éliminée
   assert.equal(st("35238"), "limite");     // Rennes : budget 125 m² au-dessus de 600 k€
   const n = s => [...results.values()].filter(r => r.status === s).length;
-  assert.equal(n("eligible") + n("limite") + n("exclue"), 2390);
+  assert.equal(n("eligible") + n("limite") + n("exclue"), 2411);
   assert.ok(n("eligible") > 1000 && n("eligible") < 1400, String(n("eligible")));
 });
 

@@ -1,6 +1,6 @@
 # climat.json : chaleur estivale et piscine, par commune
 
-2 390 communes (22, 29, 35, 56, 85, 38, 32 communes de 44, 53, 50 à 50 km ou moins de Rennes et 391 communes de 26, 07, 42, 43, 69 à 50 km ou moins de Tain-Tournon, modèle « isere » ; pas de station de l'Ardèche ni de la Haute-Loire : valeurs interpolées). Période 2011-2025, données mensuelles Météo-France (MENSQ).
+2 411 communes (22, 29, 35, 56, 85, 38, 32 communes de 44, 53, 50 à 50 km ou moins de Rennes, 21 communes de 44 à 20 km ou moins de Pornichet et 391 communes de 26, 07, 42, 43, 69 à 50 km ou moins de Tain-Tournon, modèle « isere » ; pas de station de l'Ardèche ni de la Haute-Loire : valeurs interpolées). Période 2011-2025, données mensuelles Météo-France (MENSQ).
 Construit le 2026-11-30.
 
 ## Fichiers

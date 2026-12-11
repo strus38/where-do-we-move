@@ -1,7 +1,7 @@
 {
   "name": "Où poser nos valises ? Communes et critères",
   "short_name": "Valises",
-  "description": "Explorez sur une carte 2 390 communes selon vos propres critères : prix, accès, services, risques, climat, revenus.",
+  "description": "Explorez sur une carte 2 411 communes selon vos propres critères : prix, accès, services, risques, climat, revenus.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

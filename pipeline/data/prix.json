@@ -949,48 +949,32 @@
   "44085": 29,
   "44134": 41,
   "44159": 48,
-  "44069": 605,
   "44128": 283,
   "44045": 140,
   "44111": 77,
-  "44135": 291,
   "44186": 273,
-  "44055": 862,
   "44185": 154,
   "44068": 178,
-  "44154": 801,
   "44116": 136,
-  "44182": 420,
   "44057": 119,
   "44007": 113,
-  "44136": 162,
-  "44151": 276,
   "44131": 946,
   "44061": 157,
   "44152": 139,
   "44030": 196,
   "44137": 118,
   "44038": 120,
-  "44126": 380,
   "44203": 81,
   "44047": 865,
-  "44211": 345,
   "44072": 325,
   "44139": 67,
-  "44184": 1983,
-  "44132": 558,
   "44196": 95,
   "44195": 324,
   "44023": 109,
-  "44210": 337,
   "44089": 143,
   "44046": 99,
-  "44010": 255,
-  "44175": 199,
-  "44049": 261,
   "44025": 144,
   "44187": 199,
-  "44168": 224,
   "44220": 78,
   "44012": 299,
   "44145": 95,
@@ -1001,8 +985,6 @@
   "44129": 448,
   "44192": 120,
   "44050": 131,
-  "44097": 203,
-  "44183": 119,
   "44067": 270,
   "44189": 94,
   "44021": 238,
@@ -1014,10 +996,8 @@
   "44120": 201,
   "44056": 164,
   "44053": 88,
-  "44103": 222,
   "44062": 98,
   "44217": 232,
-  "44176": 110,
   "44125": 237,
   "44133": 115,
   "44164": 86,
@@ -1026,7 +1006,6 @@
   "44044": 43,
   "44092": 45,
   "44039": 36,
-  "44006": 136,
   "44019": 53,
   "44091": 88,
   "44080": 36,
@@ -62867,6 +62846,72 @@
    "prix_m2_retenu": 2041,
    "prix_125": 255000
   },
+  "44006": {
+   "nom": "Assérac",
+   "n_ventes": 136,
+   "prix_median": 240000,
+   "prix_m2_median": 2744,
+   "surface_mediane": 88,
+   "terrain_median": 806,
+   "n_cible": 28,
+   "n_ideal": 15,
+   "par_annee": {
+    "2022": {
+     "n": 35,
+     "prix_m2_median": 2833
+    },
+    "2023": {
+     "n": 35,
+     "prix_m2_median": 2736
+    },
+    "2024": {
+     "n": 31,
+     "prix_m2_median": 2333
+    },
+    "2025": {
+     "n": 35,
+     "prix_m2_median": 2895
+    }
+   },
+   "prix_m2_dernier_an": 2895,
+   "tendance_pct": 2.2,
+   "lisse": false,
+   "prix_m2_retenu": 2744,
+   "prix_125": 343000
+  },
+  "44010": {
+   "nom": "Batz-sur-Mer",
+   "n_ventes": 255,
+   "prix_median": 310000,
+   "prix_m2_median": 4759,
+   "surface_mediane": 77,
+   "terrain_median": 300,
+   "n_cible": 29,
+   "n_ideal": 8,
+   "par_annee": {
+    "2022": {
+     "n": 86,
+     "prix_m2_median": 4310
+    },
+    "2023": {
+     "n": 60,
+     "prix_m2_median": 5573
+    },
+    "2024": {
+     "n": 55,
+     "prix_m2_median": 4740
+    },
+    "2025": {
+     "n": 54,
+     "prix_m2_median": 4419
+    }
+   },
+   "prix_m2_dernier_an": 4419,
+   "tendance_pct": 2.5,
+   "lisse": false,
+   "prix_m2_retenu": 4759,
+   "prix_125": 595000
+  },
   "44036": {
    "nom": "Châteaubriant",
    "n_ventes": 535,
@@ -62899,6 +62944,39 @@
    "lisse": false,
    "prix_m2_retenu": 1868,
    "prix_125": 234000
+  },
+  "44049": {
+   "nom": "Le Croisic",
+   "n_ventes": 261,
+   "prix_median": 400000,
+   "prix_m2_median": 4478,
+   "surface_mediane": 90,
+   "terrain_median": 401,
+   "n_cible": 66,
+   "n_ideal": 11,
+   "par_annee": {
+    "2022": {
+     "n": 75,
+     "prix_m2_median": 4471
+    },
+    "2023": {
+     "n": 66,
+     "prix_m2_median": 4781
+    },
+    "2024": {
+     "n": 49,
+     "prix_m2_median": 4370
+    },
+    "2025": {
+     "n": 71,
+     "prix_m2_median": 4320
+    }
+   },
+   "prix_m2_dernier_an": 4320,
+   "tendance_pct": -3.4,
+   "lisse": false,
+   "prix_m2_retenu": 4478,
+   "prix_125": 560000
   },
   "44051": {
    "nom": "Derval",
@@ -62933,6 +63011,39 @@
    "prix_m2_retenu": 1846,
    "prix_125": 231000
   },
+  "44055": {
+   "nom": "La Baule-Escoublac",
+   "n_ventes": 862,
+   "prix_median": 623000,
+   "prix_m2_median": 5826,
+   "surface_mediane": 108,
+   "terrain_median": 474,
+   "n_cible": 87,
+   "n_ideal": 20,
+   "par_annee": {
+    "2022": {
+     "n": 256,
+     "prix_m2_median": 5911
+    },
+    "2023": {
+     "n": 200,
+     "prix_m2_median": 5892
+    },
+    "2024": {
+     "n": 190,
+     "prix_m2_median": 5800
+    },
+    "2025": {
+     "n": 216,
+     "prix_m2_median": 5525
+    }
+   },
+   "prix_m2_dernier_an": 5525,
+   "tendance_pct": -6.5,
+   "lisse": false,
+   "prix_m2_retenu": 5826,
+   "prix_125": 728000
+  },
   "44058": {
    "nom": "Fercé",
    "n_ventes": 26,
@@ -62966,6 +63077,39 @@
    "prix_m2_retenu": 1390,
    "prix_125": 174000
   },
+  "44069": {
+   "nom": "Guérande",
+   "n_ventes": 605,
+   "prix_median": 375000,
+   "prix_m2_median": 3676,
+   "surface_mediane": 103,
+   "terrain_median": 700,
+   "n_cible": 178,
+   "n_ideal": 57,
+   "par_annee": {
+    "2022": {
+     "n": 177,
+     "prix_m2_median": 3830
+    },
+    "2023": {
+     "n": 135,
+     "prix_m2_median": 3798
+    },
+    "2024": {
+     "n": 144,
+     "prix_m2_median": 3530
+    },
+    "2025": {
+     "n": 149,
+     "prix_m2_median": 3588
+    }
+   },
+   "prix_m2_dernier_an": 3588,
+   "tendance_pct": -6.3,
+   "lisse": false,
+   "prix_m2_retenu": 3676,
+   "prix_125": 460000
+  },
   "44086": {
    "nom": "Lusanger",
    "n_ventes": 62,
@@ -62998,6 +63142,72 @@
    "lisse": false,
    "prix_m2_retenu": 1528,
    "prix_125": 191000
+  },
+  "44097": {
+   "nom": "Mesquer",
+   "n_ventes": 203,
+   "prix_median": 407000,
+   "prix_m2_median": 3958,
+   "surface_mediane": 106,
+   "terrain_median": 736,
+   "n_cible": 52,
+   "n_ideal": 9,
+   "par_annee": {
+    "2022": {
+     "n": 52,
+     "prix_m2_median": 3841
+    },
+    "2023": {
+     "n": 47,
+     "prix_m2_median": 4000
+    },
+    "2024": {
+     "n": 48,
+     "prix_m2_median": 3994
+    },
+    "2025": {
+     "n": 56,
+     "prix_m2_median": 3925
+    }
+   },
+   "prix_m2_dernier_an": 3925,
+   "tendance_pct": 2.2,
+   "lisse": false,
+   "prix_m2_retenu": 3958,
+   "prix_125": 495000
+  },
+  "44103": {
+   "nom": "Montoir-de-Bretagne",
+   "n_ventes": 222,
+   "prix_median": 211150,
+   "prix_m2_median": 2377,
+   "surface_mediane": 88,
+   "terrain_median": 436,
+   "n_cible": 51,
+   "n_ideal": 23,
+   "par_annee": {
+    "2022": {
+     "n": 69,
+     "prix_m2_median": 2303
+    },
+    "2023": {
+     "n": 46,
+     "prix_m2_median": 2478
+    },
+    "2024": {
+     "n": 42,
+     "prix_m2_median": 2354
+    },
+    "2025": {
+     "n": 65,
+     "prix_m2_median": 2451
+    }
+   },
+   "prix_m2_dernier_an": 2451,
+   "tendance_pct": 6.4,
+   "lisse": false,
+   "prix_m2_retenu": 2377,
+   "prix_125": 297000
   },
   "44105": {
    "nom": "Mouais",
@@ -63098,6 +63308,138 @@
    "prix_m2_retenu": 1405,
    "prix_125": 176000
   },
+  "44126": {
+   "nom": "La Plaine-sur-Mer",
+   "n_ventes": 380,
+   "prix_median": 290000,
+   "prix_m2_median": 3948,
+   "surface_mediane": 75,
+   "terrain_median": 520,
+   "n_cible": 61,
+   "n_ideal": 17,
+   "par_annee": {
+    "2022": {
+     "n": 111,
+     "prix_m2_median": 4118
+    },
+    "2023": {
+     "n": 91,
+     "prix_m2_median": 4048
+    },
+    "2024": {
+     "n": 82,
+     "prix_m2_median": 3878
+    },
+    "2025": {
+     "n": 96,
+     "prix_m2_median": 3794
+    }
+   },
+   "prix_m2_dernier_an": 3794,
+   "tendance_pct": -7.9,
+   "lisse": false,
+   "prix_m2_retenu": 3948,
+   "prix_125": 494000
+  },
+  "44132": {
+   "nom": "Pornichet",
+   "n_ventes": 558,
+   "prix_median": 505000,
+   "prix_m2_median": 5139,
+   "surface_mediane": 99,
+   "terrain_median": 464,
+   "n_cible": 90,
+   "n_ideal": 11,
+   "par_annee": {
+    "2022": {
+     "n": 165,
+     "prix_m2_median": 5000
+    },
+    "2023": {
+     "n": 138,
+     "prix_m2_median": 5152
+    },
+    "2024": {
+     "n": 126,
+     "prix_m2_median": 5420
+    },
+    "2025": {
+     "n": 129,
+     "prix_m2_median": 5000
+    }
+   },
+   "prix_m2_dernier_an": 5000,
+   "tendance_pct": 0.0,
+   "lisse": false,
+   "prix_m2_retenu": 5139,
+   "prix_125": 642000
+  },
+  "44135": {
+   "nom": "Le Pouliguen",
+   "n_ventes": 291,
+   "prix_median": 477000,
+   "prix_m2_median": 5294,
+   "surface_mediane": 90,
+   "terrain_median": 379,
+   "n_cible": 33,
+   "n_ideal": 2,
+   "par_annee": {
+    "2022": {
+     "n": 66,
+     "prix_m2_median": 5425
+    },
+    "2023": {
+     "n": 70,
+     "prix_m2_median": 5598
+    },
+    "2024": {
+     "n": 76,
+     "prix_m2_median": 5251
+    },
+    "2025": {
+     "n": 79,
+     "prix_m2_median": 4839
+    }
+   },
+   "prix_m2_dernier_an": 4839,
+   "tendance_pct": -10.8,
+   "lisse": false,
+   "prix_m2_retenu": 5294,
+   "prix_125": 662000
+  },
+  "44136": {
+   "nom": "Préfailles",
+   "n_ventes": 162,
+   "prix_median": 380000,
+   "prix_m2_median": 4879,
+   "surface_mediane": 79,
+   "terrain_median": 564,
+   "n_cible": 19,
+   "n_ideal": 1,
+   "par_annee": {
+    "2022": {
+     "n": 52,
+     "prix_m2_median": 4443
+    },
+    "2023": {
+     "n": 38,
+     "prix_m2_median": 5115
+    },
+    "2024": {
+     "n": 31,
+     "prix_m2_median": 5509
+    },
+    "2025": {
+     "n": 41,
+     "prix_m2_median": 4602
+    }
+   },
+   "prix_m2_dernier_an": 4602,
+   "tendance_pct": 3.6,
+   "lisse": false,
+   "prix_m2_retenu": 4879,
+   "prix_125": 610000
+  },
   "44146": {
    "nom": "Rougé",
    "n_ventes": 86,
@@ -63164,6 +63506,39 @@
    "prix_m2_retenu": 1341,
    "prix_125": 168000
   },
+  "44151": {
+   "nom": "Saint-André-des-Eaux",
+   "n_ventes": 276,
+   "prix_median": 332500,
+   "prix_m2_median": 3367,
+   "surface_mediane": 104,
+   "terrain_median": 682,
+   "n_cible": 84,
+   "n_ideal": 27,
+   "par_annee": {
+    "2022": {
+     "n": 99,
+     "prix_m2_median": 3460
+    },
+    "2023": {
+     "n": 60,
+     "prix_m2_median": 3599
+    },
+    "2024": {
+     "n": 48,
+     "prix_m2_median": 3189
+    },
+    "2025": {
+     "n": 69,
+     "prix_m2_median": 3222
+    }
+   },
+   "prix_m2_dernier_an": 3222,
+   "tendance_pct": -6.9,
+   "lisse": false,
+   "prix_m2_retenu": 3367,
+   "prix_125": 421000
+  },
   "44153": {
    "nom": "Saint-Aubin-des-Châteaux",
    "n_ventes": 92,
@@ -63196,6 +63571,237 @@
    "lisse": false,
    "prix_m2_retenu": 1555,
    "prix_125": 194000
+  },
+  "44154": {
+   "nom": "Saint-Brevin-les-Pins",
+   "n_ventes": 801,
+   "prix_median": 320000,
+   "prix_m2_median": 3917,
+   "surface_mediane": 84,
+   "terrain_median": 565,
+   "n_cible": 192,
+   "n_ideal": 34,
+   "par_annee": {
+    "2022": {
+     "n": 219,
+     "prix_m2_median": 4141
+    },
+    "2023": {
+     "n": 194,
+     "prix_m2_median": 4049
+    },
+    "2024": {
+     "n": 192,
+     "prix_m2_median": 3842
+    },
+    "2025": {
+     "n": 196,
+     "prix_m2_median": 3714
+    }
+   },
+   "prix_m2_dernier_an": 3714,
+   "tendance_pct": -10.3,
+   "lisse": false,
+   "prix_m2_retenu": 3917,
+   "prix_125": 490000
+  },
+  "44168": {
+   "nom": "Saint-Joachim",
+   "n_ventes": 224,
+   "prix_median": 177000,
+   "prix_m2_median": 2067,
+   "surface_mediane": 88,
+   "terrain_median": 730,
+   "n_cible": 54,
+   "n_ideal": 24,
+   "par_annee": {
+    "2022": {
+     "n": 74,
+     "prix_m2_median": 2122
+    },
+    "2023": {
+     "n": 49,
+     "prix_m2_median": 2070
+    },
+    "2024": {
+     "n": 47,
+     "prix_m2_median": 1981
+    },
+    "2025": {
+     "n": 54,
+     "prix_m2_median": 2137
+    }
+   },
+   "prix_m2_dernier_an": 2137,
+   "tendance_pct": 0.7,
+   "lisse": false,
+   "prix_m2_retenu": 2067,
+   "prix_125": 258000
+  },
+  "44175": {
+   "nom": "Saint-Lyphard",
+   "n_ventes": 199,
+   "prix_median": 300000,
+   "prix_m2_median": 3021,
+   "surface_mediane": 103,
+   "terrain_median": 802,
+   "n_cible": 62,
+   "n_ideal": 31,
+   "par_annee": {
+    "2022": {
+     "n": 65,
+     "prix_m2_median": 2920
+    },
+    "2023": {
+     "n": 48,
+     "prix_m2_median": 3150
+    },
+    "2024": {
+     "n": 40,
+     "prix_m2_median": 3125
+    },
+    "2025": {
+     "n": 46,
+     "prix_m2_median": 2795
+    }
+   },
+   "prix_m2_dernier_an": 2795,
+   "tendance_pct": -4.3,
+   "lisse": false,
+   "prix_m2_retenu": 3021,
+   "prix_125": 378000
+  },
+  "44176": {
+   "nom": "Saint-Malo-de-Guersac",
+   "n_ventes": 110,
+   "prix_median": 222500,
+   "prix_m2_median": 2362,
+   "surface_mediane": 96,
+   "terrain_median": 684,
+   "n_cible": 45,
+   "n_ideal": 23,
+   "par_annee": {
+    "2022": {
+     "n": 34,
+     "prix_m2_median": 2505
+    },
+    "2023": {
+     "n": 30,
+     "prix_m2_median": 2387
+    },
+    "2024": {
+     "n": 22,
+     "prix_m2_median": 2298
+    },
+    "2025": {
+     "n": 24,
+     "prix_m2_median": 2193
+    }
+   },
+   "prix_m2_dernier_an": 2193,
+   "tendance_pct": -12.5,
+   "lisse": false,
+   "prix_m2_retenu": 2362,
+   "prix_125": 295000
+  },
+  "44182": {
+   "nom": "Saint-Michel-Chef-Chef",
+   "n_ventes": 420,
+   "prix_median": 320000,
+   "prix_m2_median": 4105,
+   "surface_mediane": 78,
+   "terrain_median": 514,
+   "n_cible": 83,
+   "n_ideal": 13,
+   "par_annee": {
+    "2022": {
+     "n": 115,
+     "prix_m2_median": 4146
+    },
+    "2023": {
+     "n": 101,
+     "prix_m2_median": 4245
+    },
+    "2024": {
+     "n": 100,
+     "prix_m2_median": 4029
+    },
+    "2025": {
+     "n": 104,
+     "prix_m2_median": 4087
+    }
+   },
+   "prix_m2_dernier_an": 4087,
+   "tendance_pct": -1.4,
+   "lisse": false,
+   "prix_m2_retenu": 4105,
+   "prix_125": 513000
+  },
+  "44183": {
+   "nom": "Saint-Molf",
+   "n_ventes": 119,
+   "prix_median": 295000,
+   "prix_m2_median": 3191,
+   "surface_mediane": 93,
+   "terrain_median": 683,
+   "n_cible": 32,
+   "n_ideal": 12,
+   "par_annee": {
+    "2022": {
+     "n": 48,
+     "prix_m2_median": 3192
+    },
+    "2023": {
+     "n": 17,
+     "prix_m2_median": 3478
+    },
+    "2024": {
+     "n": 25,
+     "prix_m2_median": 2895
+    },
+    "2025": {
+     "n": 29,
+     "prix_m2_median": 3352
+    }
+   },
+   "prix_m2_dernier_an": 3352,
+   "tendance_pct": 5.0,
+   "lisse": false,
+   "prix_m2_retenu": 3191,
+   "prix_125": 399000
+  },
+  "44184": {
+   "nom": "Saint-Nazaire",
+   "n_ventes": 1983,
+   "prix_median": 271000,
+   "prix_m2_median": 2973,
+   "surface_mediane": 92,
+   "terrain_median": 320,
+   "n_cible": 420,
+   "n_ideal": 164,
+   "par_annee": {
+    "2022": {
+     "n": 595,
+     "prix_m2_median": 2995
+    },
+    "2023": {
+     "n": 505,
+     "prix_m2_median": 3000
+    },
+    "2024": {
+     "n": 430,
+     "prix_m2_median": 3045
+    },
+    "2025": {
+     "n": 453,
+     "prix_m2_median": 2863
+    }
+   },
+   "prix_m2_dernier_an": 2863,
+   "tendance_pct": -4.4,
+   "lisse": false,
+   "prix_m2_retenu": 2973,
+   "prix_125": 372000
   },
   "44197": {
    "nom": "Sion-les-Mines",
@@ -63262,6 +63868,72 @@
    "lisse": false,
    "prix_m2_retenu": 1268,
    "prix_125": 158000
+  },
+  "44210": {
+   "nom": "Trignac",
+   "n_ventes": 337,
+   "prix_median": 219000,
+   "prix_m2_median": 2429,
+   "surface_mediane": 88,
+   "terrain_median": 455,
+   "n_cible": 89,
+   "n_ideal": 35,
+   "par_annee": {
+    "2022": {
+     "n": 92,
+     "prix_m2_median": 2365
+    },
+    "2023": {
+     "n": 86,
+     "prix_m2_median": 2578
+    },
+    "2024": {
+     "n": 73,
+     "prix_m2_median": 2400
+    },
+    "2025": {
+     "n": 86,
+     "prix_m2_median": 2410
+    }
+   },
+   "prix_m2_dernier_an": 2410,
+   "tendance_pct": 1.9,
+   "lisse": false,
+   "prix_m2_retenu": 2429,
+   "prix_125": 304000
+  },
+  "44211": {
+   "nom": "La Turballe",
+   "n_ventes": 345,
+   "prix_median": 340000,
+   "prix_m2_median": 3987,
+   "surface_mediane": 89,
+   "terrain_median": 456,
+   "n_cible": 82,
+   "n_ideal": 27,
+   "par_annee": {
+    "2022": {
+     "n": 90,
+     "prix_m2_median": 3850
+    },
+    "2023": {
+     "n": 76,
+     "prix_m2_median": 3969
+    },
+    "2024": {
+     "n": 86,
+     "prix_m2_median": 4075
+    },
+    "2025": {
+     "n": 93,
+     "prix_m2_median": 3987
+    }
+   },
+   "prix_m2_dernier_an": 3987,
+   "tendance_pct": 3.6,
+   "lisse": false,
+   "prix_m2_retenu": 3987,
+   "prix_125": 498000
   },
   "44218": {
    "nom": "Villepot",

@@ -4,7 +4,7 @@
   "federation": "FF de Handball (code 115)",
   "annee": "2023",
   "distance": "à vol d'oiseau, de la mairie au centre de la commune la plus proche ayant un club (0 si la commune en a un)",
-  "genere": "2026-12-03"
+  "genere": "2026-12-11"
  },
  "communes": {
   "07001": {
@@ -9257,25 +9257,60 @@
    "hb_km": 12.4,
    "hb_commune": "Saint-Agrève"
   },
+  "44006": {
+   "hb_clubs": 0,
+   "hb_km": 10.3,
+   "hb_commune": "Guérande"
+  },
+  "44010": {
+   "hb_clubs": 0,
+   "hb_km": 8.1,
+   "hb_commune": "Guérande"
+  },
   "44036": {
    "hb_clubs": 1,
    "hb_km": 0.0,
    "hb_commune": "Châteaubriant"
+  },
+  "44049": {
+   "hb_clubs": 0,
+   "hb_km": 8.9,
+   "hb_commune": "Guérande"
   },
   "44051": {
    "hb_clubs": 0,
    "hb_km": 11.6,
    "hb_commune": "Guémené-Penfao"
   },
+  "44055": {
+   "hb_clubs": 0,
+   "hb_km": 6.1,
+   "hb_commune": "Guérande"
+  },
   "44058": {
    "hb_clubs": 0,
    "hb_km": 8.6,
    "hb_commune": "Châteaubriant"
   },
+  "44069": {
+   "hb_clubs": 1,
+   "hb_km": 0.0,
+   "hb_commune": "Guérande"
+  },
   "44086": {
    "hb_clubs": 0,
    "hb_km": 9.7,
    "hb_commune": "Saint-Aubin-des-Châteaux"
+  },
+  "44097": {
+   "hb_clubs": 0,
+   "hb_km": 8.0,
+   "hb_commune": "Guérande"
+  },
+  "44103": {
+   "hb_clubs": 1,
+   "hb_km": 0.0,
+   "hb_commune": "Montoir-de-Bretagne"
   },
   "44105": {
    "hb_clubs": 0,
@@ -9292,6 +9327,26 @@
    "hb_km": 8.3,
    "hb_commune": "Guémené-Penfao"
   },
+  "44126": {
+   "hb_clubs": 0,
+   "hb_km": 10.2,
+   "hb_commune": "Pornic"
+  },
+  "44132": {
+   "hb_clubs": 0,
+   "hb_km": 7.4,
+   "hb_commune": "Saint-André-des-Eaux"
+  },
+  "44135": {
+   "hb_clubs": 0,
+   "hb_km": 7.4,
+   "hb_commune": "Guérande"
+  },
+  "44136": {
+   "hb_clubs": 0,
+   "hb_km": 12.1,
+   "hb_commune": "Pornic"
+  },
   "44146": {
    "hb_clubs": 0,
    "hb_km": 8.1,
@@ -9302,10 +9357,50 @@
    "hb_km": 5.3,
    "hb_commune": "Saint-Aubin-des-Châteaux"
   },
+  "44151": {
+   "hb_clubs": 1,
+   "hb_km": 0.0,
+   "hb_commune": "Saint-André-des-Eaux"
+  },
   "44153": {
    "hb_clubs": 1,
    "hb_km": 0.0,
    "hb_commune": "Saint-Aubin-des-Châteaux"
+  },
+  "44154": {
+   "hb_clubs": 1,
+   "hb_km": 0.0,
+   "hb_commune": "Saint-Brevin-les-Pins"
+  },
+  "44168": {
+   "hb_clubs": 0,
+   "hb_km": 3.1,
+   "hb_commune": "Saint-Malo-de-Guersac"
+  },
+  "44175": {
+   "hb_clubs": 0,
+   "hb_km": 7.8,
+   "hb_commune": "Saint-André-des-Eaux"
+  },
+  "44176": {
+   "hb_clubs": 1,
+   "hb_km": 0.0,
+   "hb_commune": "Saint-Malo-de-Guersac"
+  },
+  "44182": {
+   "hb_clubs": 0,
+   "hb_km": 6.9,
+   "hb_commune": "Saint-Brevin-les-Pins"
+  },
+  "44183": {
+   "hb_clubs": 0,
+   "hb_km": 6.2,
+   "hb_commune": "Guérande"
+  },
+  "44184": {
+   "hb_clubs": 2,
+   "hb_km": 0.0,
+   "hb_commune": "Saint-Nazaire"
   },
   "44197": {
    "hb_clubs": 0,
@@ -9316,6 +9411,16 @@
    "hb_clubs": 0,
    "hb_km": 12.8,
    "hb_commune": "Retiers"
+  },
+  "44210": {
+   "hb_clubs": 1,
+   "hb_km": 0.0,
+   "hb_commune": "Trignac"
+  },
+  "44211": {
+   "hb_clubs": 0,
+   "hb_km": 7.3,
+   "hb_commune": "Guérande"
   },
   "44218": {
    "hb_clubs": 0,

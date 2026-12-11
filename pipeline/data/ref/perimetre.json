@@ -1,11 +1,11 @@
 {
  "meta": {
-  "regle": "départements 22, 29, 35, 56, 85, 38 en entier ; plus les communes dont la mairie est à 50 km ou moins (à vol d'oiseau) d'un centre : Rennes (44, 53, 50) ; Tain-l'Hermitage / Tournon-sur-Rhône (26, 07, 42, 43, 69)",
+  "regle": "départements 22, 29, 35, 56, 85, 38 en entier ; plus les communes dont la mairie est à une distance donnée ou moins (à vol d'oiseau) d'un centre : Rennes, 50 km (44, 53, 50) ; Tain-l'Hermitage / Tournon-sur-Rhône, 50 km (26, 07, 42, 43, 69) ; Pornichet, 20 km (44)",
   "sources": [
    "API Découpage administratif, geo.api.gouv.fr (Licence Ouverte 2.0)",
    "IGN Géoplateforme, altimétrie RGE ALTI (Licence Ouverte 2.0)"
   ],
-  "genere": "2026-12-03"
+  "genere": "2026-12-11"
  },
  "departements": [
   "22",
@@ -2326,11 +2326,29 @@
    "centre": "Tain-l'Hermitage / Tournon-sur-Rhône",
    "km_centre": 46.1
   },
+  "44006": {
+   "nom": "Assérac",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 18.6
+  },
+  "44010": {
+   "nom": "Batz-sur-Mer",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 10.5
+  },
   "44036": {
    "nom": "Châteaubriant",
    "dep": "44",
    "centre": "Rennes",
    "km_centre": 49.0
+  },
+  "44049": {
+   "nom": "Le Croisic",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 13.5
   },
   "44051": {
    "nom": "Derval",
@@ -2338,17 +2356,41 @@
    "centre": "Rennes",
    "km_centre": 49.3
   },
+  "44055": {
+   "nom": "La Baule-Escoublac",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 4.6
+  },
   "44058": {
    "nom": "Fercé",
    "dep": "44",
    "centre": "Rennes",
    "km_centre": 40.2
   },
+  "44069": {
+   "nom": "Guérande",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 9.6
+  },
   "44086": {
    "nom": "Lusanger",
    "dep": "44",
    "centre": "Rennes",
    "km_centre": 48.3
+  },
+  "44097": {
+   "nom": "Mesquer",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 17.7
+  },
+  "44103": {
+   "nom": "Montoir-de-Bretagne",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 16.0
   },
   "44105": {
    "nom": "Mouais",
@@ -2368,6 +2410,30 @@
    "centre": "Rennes",
    "km_centre": 47.3
   },
+  "44126": {
+   "nom": "La Plaine-sur-Mer",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 18.0
+  },
+  "44132": {
+   "nom": "Pornichet",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 0.0
+  },
+  "44135": {
+   "nom": "Le Pouliguen",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 6.4
+  },
+  "44136": {
+   "nom": "Préfailles",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 17.7
+  },
   "44146": {
    "nom": "Rougé",
    "dep": "44",
@@ -2380,11 +2446,59 @@
    "centre": "Rennes",
    "km_centre": 41.9
   },
+  "44151": {
+   "nom": "Saint-André-des-Eaux",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 6.0
+  },
   "44153": {
    "nom": "Saint-Aubin-des-Châteaux",
    "dep": "44",
    "centre": "Rennes",
    "km_centre": 45.9
+  },
+  "44154": {
+   "nom": "Saint-Brevin-les-Pins",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 13.1
+  },
+  "44168": {
+   "nom": "Saint-Joachim",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 16.9
+  },
+  "44175": {
+   "nom": "Saint-Lyphard",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 15.1
+  },
+  "44176": {
+   "nom": "Saint-Malo-de-Guersac",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 15.6
+  },
+  "44182": {
+   "nom": "Saint-Michel-Chef-Chef",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 17.1
+  },
+  "44183": {
+   "nom": "Saint-Molf",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 15.6
+  },
+  "44184": {
+   "nom": "Saint-Nazaire",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 9.6
   },
   "44197": {
    "nom": "Sion-les-Mines",
@@ -2397,6 +2511,18 @@
    "dep": "44",
    "centre": "Rennes",
    "km_centre": 35.0
+  },
+  "44210": {
+   "nom": "Trignac",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 13.0
+  },
+  "44211": {
+   "nom": "La Turballe",
+   "dep": "44",
+   "centre": "Pornichet",
+   "km_centre": 15.7
   },
   "44218": {
    "nom": "Villepot",

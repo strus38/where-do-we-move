@@ -23,7 +23,7 @@ DEPS = ("22", "29", "35", "56", "85", "38", "44", "53", "50", "26", "07", "42", 
 RISQUES = ("ppri", "azi", "pprmt", "rq_inond", "rq_crue", "rq_crue_rapide", "rq_ruissellement", "rq_nappe",
            "rq_submersion", "rq_terrain", "rq_littoral", "rq_tempete", "rq_feu", "rq_avalanche", "rq_seisme",
            "rq_barrage", "rq_industriel", "rq_nucleaire", "rq_nb")
-# 44, 53, 50 : seulement les communes à 50 km ou moins de Rennes (ref_perimetre.py), rangées avec la Bretagne
+# 44, 53, 50 : seulement les communes à 50 km ou moins de Rennes ou 20 km de Pornichet (ref_perimetre.py), rangées avec la Bretagne
 ZONE = {"22": "Bretagne", "29": "Bretagne", "35": "Bretagne", "56": "Bretagne",
         "85": "Vendée", "38": "Isère", "44": "Bretagne", "53": "Bretagne", "50": "Bretagne",
         "26": "Drôme-Ardèche", "07": "Drôme-Ardèche", "42": "Drôme-Ardèche", "43": "Drôme-Ardèche", "69": "Drôme-Ardèche"}

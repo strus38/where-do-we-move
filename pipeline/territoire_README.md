@@ -92,7 +92,7 @@ actuelles et ne servent pas au calcul de distance. Le niveau des équipes n'est 
 ## photos.json : `scripts/photos_wikidata.py`
 
 Image principale (P18) de l'élément Wikidata de chaque commune (code Insee P374), vignette 960 px, auteur et licence
-lus dans Wikimedia Commons. Les 2 390 communes ont une image. Le site affiche l'auteur, la licence et le lien du fichier.
+lus dans Wikimedia Commons. Les 2 411 communes ont une image. Le site affiche l'auteur, la licence et le lien du fichier.
 
 **Non disponible** : jours de rafales ≥ 100 km/h et jours de pluie ≥ 50 mm. Ils figurent dans les fichiers
 mensuels Météo-France (MENSQ, champs NBJFXI28 et NBJRR50) déjà utilisés pour le climat, mais ces fichiers n'ont

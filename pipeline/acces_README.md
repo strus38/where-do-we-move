@@ -38,7 +38,7 @@ Les réponses OSRM sont en cache dans `osrm_cache/` (clé = hash de l'URL) : le 
 
 ## Temps de route
 
-- Départ : coordonnées de la mairie (`base/alti.json`), 2 390 communes (22, 29, 35, 56, 85, 38, 32 communes de 44, 53, 50 autour de Rennes et 391 communes de 26, 07, 42, 43, 69 autour de Tain-Tournon, zone de calcul « rhone »).
+- Départ : coordonnées de la mairie (`base/alti.json`), 2 411 communes (22, 29, 35, 56, 85, 38, 32 communes de 44, 53, 50 autour de Rennes, 21 communes de 44 autour de Pornichet et 391 communes de 26, 07, 42, 43, 69 autour de Tain-Tournon, zone de calcul « rhone »).
 - API table du serveur public OSRM (router.project-osrm.org, profil voiture), requêtes de ≤ 98 coordonnées,
   pause ≥ 1,5 s, User-Agent générique, seules des coordonnées sont envoyées.
 - Repli prévu : distance orthodromique × 1,35 à 65 km/h (`source_temps = "estime"`), non utilisé lors du dernier calcul.

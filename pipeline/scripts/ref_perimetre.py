@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Périmètre de l'étude et données de base des communes ajoutées autour de Rennes.
+"""Périmètre de l'étude et données de base des communes ajoutées autour de Rennes, Tain-Tournon et Pornichet.
 
-Le périmètre = les départements 22, 29, 35, 56, 85, 38 en entier, plus les communes dont la mairie est à 50 km
-ou moins (à vol d'oiseau) d'un centre :
-  - Rennes (mairie) : communes de Loire-Atlantique, Mayenne et Manche (44, 53, 50) ;
-  - Tain-l'Hermitage / Tournon-sur-Rhône (milieu des deux mairies, face à face sur le Rhône) : communes de Drôme,
-    Ardèche, Loire, Haute-Loire et Rhône (26, 07, 42, 43, 69). Celles de l'Isère y sont déjà.
+Le périmètre = les départements 22, 29, 35, 56, 85, 38 en entier, plus les communes dont la mairie est à une
+distance donnée ou moins (à vol d'oiseau) d'un centre :
+  - Rennes (mairie), 50 km : communes de Loire-Atlantique, Mayenne et Manche (44, 53, 50) ;
+  - Tain-l'Hermitage / Tournon-sur-Rhône (milieu des deux mairies, face à face sur le Rhône), 50 km : communes de
+    Drôme, Ardèche, Loire, Haute-Loire et Rhône (26, 07, 42, 43, 69). Celles de l'Isère y sont déjà ;
+  - Pornichet (mairie), 20 km : communes de Loire-Atlantique (44). Celles du Morbihan y sont déjà.
 
 Sources (Licence Ouverte 2.0) :
   - API Découpage administratif (geo.api.gouv.fr) : nom, population, mairie, contour des communes ;
@@ -28,13 +29,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get("ETUDE_DATA") or os.path.join(os.path.dirname(HERE), "data")
 BASE = os.path.join(DATA, "base")
 DEPS_ETUDE = ("22", "29", "35", "56", "85", "38")
-RAYON_KM = 50
-# Centres : (nom, codes Insee dont on prend le milieu des mairies, départements voisins concernés)
+# Centres : (nom, codes Insee dont on prend le milieu des mairies, départements voisins concernés, rayon en km)
 CENTRES = (
-    ("Rennes", ("35238",), ("44", "53", "50")),
-    ("Tain-l'Hermitage / Tournon-sur-Rhône", ("26347", "07324"), ("26", "07", "42", "43", "69")),
+    ("Rennes", ("35238",), ("44", "53", "50"), 50),
+    ("Tain-l'Hermitage / Tournon-sur-Rhône", ("26347", "07324"), ("26", "07", "42", "43", "69"), 50),
+    ("Pornichet", ("44132",), ("44",), 20),
 )
-DEPS_VOISINS = tuple(d for _, _, deps in CENTRES for d in deps)
+DEPS_VOISINS = tuple(dict.fromkeys(d for _, _, deps, _ in CENTRES for d in deps))  # sans doublon (44)
 UA = {"User-Agent": "etude-communes/1.0 (script de données publiques)"}
 GEO = "https://geo.api.gouv.fr/departements/{d}/communes?fields={f}&format={fmt}"
 ALTI = ("https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json"
@@ -76,8 +77,8 @@ def main():
     alti_p = os.path.join(BASE, "alti.json")
     alti = json.load(open(alti_p, encoding="utf-8"))
 
-    ajouts = {}
-    for nom_centre, codes_centre, deps in CENTRES:
+    ajouts, gardes = {}, {d: {} for d in DEPS_VOISINS}
+    for nom_centre, codes_centre, deps, rayon in CENTRES:
         mairies = []
         for c in codes_centre:
             p = get(f"https://geo.api.gouv.fr/communes/{c}?fields=mairie,centre")
@@ -85,16 +86,18 @@ def main():
         lon0, lat0 = sum(m[0] for m in mairies) / len(mairies), sum(m[1] for m in mairies) / len(mairies)
         for d in deps:
             pts = get(GEO.format(d=d, f="code,nom,mairie,centre,population", fmt="json"))
-            garde = []
+            n = 0
             for p in pts:
                 lon, lat = (p.get("mairie") or p["centre"])["coordinates"]
                 dist = km(lat0, lon0, lat, lon)
-                if dist <= RAYON_KM:
-                    garde.append(p)
+                if dist <= rayon and p["code"] not in ajouts:  # une commune proche de deux centres : le premier
+                    gardes[d][p["code"]] = p
                     ajouts[p["code"]] = {"nom": p["nom"], "dep": d, "centre": nom_centre, "km_centre": round(dist, 1)}
-            with open(os.path.join(BASE, "geo", f"pts_{d}.json"), "w", encoding="utf-8") as f:
-                json.dump(sorted(garde, key=lambda p: p["code"]), f, ensure_ascii=False)
-            print(d, len(garde), "communes à", RAYON_KM, "km ou moins de", nom_centre)
+                    n += 1
+            print(d, n, "communes à", rayon, "km ou moins de", nom_centre)
+    for d, garde in gardes.items():
+        with open(os.path.join(BASE, "geo", f"pts_{d}.json"), "w", encoding="utf-8") as f:
+            json.dump(sorted(garde.values(), key=lambda p: p["code"]), f, ensure_ascii=False)
 
     # Altitude de la mairie (RGE ALTI), par lots
     nouveaux = []
@@ -122,8 +125,8 @@ def main():
         print("contours", d, len(g["features"]))
 
     meta = {"regle": f"départements {', '.join(DEPS_ETUDE)} en entier ; plus les communes dont la mairie est à "
-                     f"{RAYON_KM} km ou moins (à vol d'oiseau) d'un centre : "
-                     + " ; ".join(f"{n} ({', '.join(deps)})" for n, _, deps in CENTRES),
+                     "une distance donnée ou moins (à vol d'oiseau) d'un centre : "
+                     + " ; ".join(f"{n}, {r} km ({', '.join(deps)})" for n, _, deps, r in CENTRES),
             "sources": ["API Découpage administratif, geo.api.gouv.fr (Licence Ouverte 2.0)",
                         "IGN Géoplateforme, altimétrie RGE ALTI (Licence Ouverte 2.0)"],
             "genere": date.today().isoformat()}

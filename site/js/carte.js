@@ -87,7 +87,7 @@ export async function creerCarte({conteneur, contours, padding, surSurvol, surCl
     map.setPaintProperty(l.id, "line-opacity", ["interpolate", ["linear"], ["zoom"], 9, 0.25, 11.5, 1]);
   }
   // maxzoom 10 : les contours sont arrondis à ~80 m, des tuiles plus fines n'apportent rien. Au-delà, MapLibre
-  // agrandit les tuiles du niveau 10 au lieu de tout redécouper (et de réappliquer l'état des 2 390 communes)
+  // agrandit les tuiles du niveau 10 au lieu de tout redécouper (et de réappliquer l'état des 2 411 communes)
   // à chaque niveau de zoom : le zoom reste fluide.
   map.addSource("communes", {type: "geojson", data: contours.communes, promoteId: "c", maxzoom: 10});
   map.addSource("deps", {type: "geojson", data: contours.deps, maxzoom: 10});

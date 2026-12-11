@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Ajoute à base/regions.json les communes ajoutées autour de Rennes et de Tain-Tournon (ref/perimetre.json).
+"""Ajoute à base/regions.json les communes ajoutées autour de Rennes, Tain-Tournon et Pornichet (ref/perimetre.json).
 
 Même méthode que build_regions_communes.py (régression sur l'altitude + résidus interpolés), sans recalculer
 les communes existantes, avec les stations Météo-France de base/stations.json :
-  - autour de Rennes : région « ouest » (stations 22, 29, 35, 56, 85, 50, 53, 44, 49, 79, 17) ;
+  - autour de Rennes et de Pornichet : région « ouest » (stations 22, 29, 35, 56, 85, 50, 53, 44, 49, 79, 17) ;
   - autour de Tain-Tournon : région « isere » (stations 38, 73, 26, 01, 69, 42, 05). Pas de station de
     l'Ardèche ni de la Haute-Loire dans ces données : pour ces communes, les valeurs sont interpolées depuis
     la Drôme, la Loire et l'Isère, avec la correction d'altitude. Contours : base/geo/com_XX.geojson (ref_perimetre.py), simplifiés à ~100 m.
@@ -73,7 +73,7 @@ def main():
         R = REGIONS[rk]
         pool = [s for s in stations if s["dep"] in R["pool"]]
         models = {v: Model(pool, v) for v in VARS}
-        mes = {c: x for c, x in ajouts.items() if (x.get("centre") or "Rennes").startswith("Rennes") == (rk == "ouest")}
+        mes = {c: x for c, x in ajouts.items() if (x.get("centre") or "").startswith("Tain") == (rk == "isere")}
         feats = ajouter(regions, rk, mes, ajouts, alti, pool, models, contours, pop)
         print(f"regions.json {rk} :", len(feats), "communes (dont", len(mes), "ajoutées)")
     with open(reg_p, "w", encoding="utf-8") as f:
