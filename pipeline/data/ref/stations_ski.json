@@ -11,7 +11,7 @@
    45.9,
    6.55
   ],
-  "genere": "2026-12-10"
+  "genere": "2026-12-14"
  },
  "stations": [
   {
@@ -1748,7 +1748,7 @@
    "doublons": []
   },
   {
-   "id": "31eaa614-f173-4c32-b02f-bbadc53f031e",
+   "id": "141e6987-7d94-52af-be8f-ed569821e848",
    "nom": "(sans nom)",
    "lat": 44.984942,
    "lon": 5.755391,
@@ -1759,7 +1759,7 @@
    "alt_max": 1026.0,
    "communes": "Notre-Dame-de-Vaulx",
    "sources": [],
-   "openskimap": "https://openskimap.org/?obj=31eaa614-f173-4c32-b02f-bbadc53f031e",
+   "openskimap": "https://openskimap.org/?obj=141e6987-7d94-52af-be8f-ed569821e848",
    "acces": [
     [
      44.98524,
@@ -1795,7 +1795,7 @@
    "doublons": []
   },
   {
-   "id": "54ca0099-1ca9-4b4f-86a6-ac03e5f70d24",
+   "id": "6387e417-ae13-550d-bd0c-2df80f7fb257",
    "nom": "(sans nom)",
    "lat": 45.671757,
    "lon": 6.304263,
@@ -1806,7 +1806,7 @@
    "alt_max": 972.0,
    "communes": "Plancherine",
    "sources": [],
-   "openskimap": "https://openskimap.org/?obj=54ca0099-1ca9-4b4f-86a6-ac03e5f70d24",
+   "openskimap": "https://openskimap.org/?obj=6387e417-ae13-550d-bd0c-2df80f7fb257",
    "acces": [
     [
      45.67243,

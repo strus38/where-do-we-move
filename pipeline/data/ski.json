@@ -1,6 +1,6 @@
 {
  "meta": {
-  "date": "2026-12-10",
+  "date": "2026-12-14",
   "source_temps": "OSRM demo router.project-osrm.org (voiture, sans neige ni trafic), mairie -> gare aval",
   "repli": "orthodromie x1.5 a 45 km/h, source='estime'",
   "stations": {
@@ -15,7 +15,7 @@
     45.9,
     6.55
    ],
-   "genere": "2026-12-10"
+   "genere": "2026-12-14"
   },
   "montagne": {
    "source": "DGALN, Communes de la loi Montagne au COG 2022 (data.gouv.fr), Licence Ouverte 2.0",
@@ -15781,8 +15781,8 @@
    },
    "station_haut": {
     "nom": "L'Alpe du Grand Serre",
-    "minutes": 49.3,
-    "km": 49.9,
+    "minutes": 49.2,
+    "km": 47.0,
     "source": "osrm",
     "remontees": 14,
     "km_pistes": 37.0,
@@ -20618,7 +20618,7 @@
     ],
     [
      "Saint-Hilaire-du-Touvet",
-     30.4
+     30.5
     ],
     [
      "Chamrousse",
@@ -20642,7 +20642,7 @@
     ],
     [
      "Col de Porte",
-     41.1
+     41.2
     ],
     [
      "Saint-Nizier-du-Moucherotte",
@@ -36508,7 +36508,7 @@
     ],
     [
      "Sappey-en-Chartreuse",
-     34.3
+     34.4
     ],
     [
      "Saint-Hilaire-du-Touvet",
@@ -36840,8 +36840,8 @@
    },
    "station_10": {
     "nom": "L'Alpe du Grand Serre",
-    "minutes": 43.0,
-    "km": 37.5,
+    "minutes": 42.8,
+    "km": 34.6,
     "source": "osrm",
     "remontees": 14,
     "km_pistes": 37.0,
@@ -36849,8 +36849,8 @@
    },
    "station_haut": {
     "nom": "L'Alpe du Grand Serre",
-    "minutes": 43.0,
-    "km": 37.5,
+    "minutes": 42.8,
+    "km": 34.6,
     "source": "osrm",
     "remontees": 14,
     "km_pistes": 37.0,
@@ -36875,7 +36875,7 @@
     ],
     [
      "L'Alpe du Grand Serre",
-     43.0
+     42.8
     ],
     [
      "Col de Porte",
@@ -39655,8 +39655,8 @@
    },
    "station_haut": {
     "nom": "L'Alpe du Grand Serre",
-    "minutes": 50.8,
-    "km": 51.2,
+    "minutes": 50.6,
+    "km": 48.4,
     "source": "osrm",
     "remontees": 14,
     "km_pistes": 37.0,
@@ -40623,8 +40623,8 @@
    },
    "station_haut": {
     "nom": "L'Alpe du Grand Serre",
-    "minutes": 56.7,
-    "km": 55.0,
+    "minutes": 56.5,
+    "km": 52.1,
     "source": "osrm",
     "remontees": 14,
     "km_pistes": 37.0,
@@ -41967,7 +41967,7 @@
     ],
     [
      "Saint-Hilaire-du-Touvet",
-     27.0
+     27.1
     ],
     [
      "Col de Marcieu",
@@ -42003,7 +42003,7 @@
     ],
     [
      "Le Granier",
-     41.8
+     41.9
     ]
    ]
   },
