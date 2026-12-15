@@ -173,3 +173,21 @@ test("argiles : carte d'exposition 2026 (BRGM), part de la commune", () => {
   const regle = assistantCriteria({priorites: ["argiles"]}).find(c => c.metric === "argiles_pct");
   assert.ok(regle && !regle.required);
 });
+
+test("Géorisques : radon, zone sismique, Seveso, sols pollués, mouvements de terrain", () => {
+  assert.ok(DATA.filter(d => [1, 2, 3].includes(d.radon)).length > 2350);
+  assert.ok(DATA.filter(d => [1, 2, 3, 4, 5].includes(d.sismique)).length > 2350);
+  assert.equal(byCode["29019"].radon, 3);                 // Brest : granite
+  assert.ok(byCode["44184"].seveso_km < 10);              // Saint-Nazaire : zone portuaire de Montoir et Donges
+  assert.ok(DATA.every(d => d.seveso_km == null || (d.seveso_km >= 0 && d.seveso_km < 150)));
+  assert.ok(byCode["38185"].mvt > 0 && byCode["44184"].sites_pollues > 0);
+  for (const k of ["seveso", "radon", "dynamique"]) assert.ok(assistantCriteria({priorites: [k]}).length >= 3);
+});
+
+test("Insee : évolution et âge de la population, âge des maisons", () => {
+  assert.ok(DATA.filter(d => typeof d.evol_pop === "number").length > 2350);
+  assert.ok(DATA.every(d => d.evol_pop == null || Math.abs(d.evol_pop) < 15));
+  assert.ok(DATA.every(d => d.jeunes_pct == null || (d.jeunes_pct + d.seniors_pct <= 100)));
+  assert.ok(DATA.filter(d => typeof d.maisons_av1971_pct === "number").length > 2300);
+  assert.ok(DATA.every(d => d.maisons_av1971_pct == null || d.maisons_av1971_pct + d.maisons_ap2006_pct <= 100.1));
+});

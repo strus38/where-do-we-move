@@ -101,6 +101,8 @@ python3 -I pipeline/scripts/ind_services.py    # Insee BPE
 python3 -I pipeline/scripts/ind_territoire.py  # Arcep, CatNat, GASPAR (risques), Drees
 python3 -I pipeline/scripts/ind_vie_locale.py  # taxe foncière (REI), délinquance (SSMSI), IPS des écoles
 python3 -I pipeline/scripts/ind_argiles.py    # retrait-gonflement des argiles, carte d'exposition 2026 (BRGM / Géorisques)
+python3 -I pipeline/scripts/ind_georisques.py # radon, zone sismique, Seveso, sols pollués, mouvements de terrain (API Géorisques)
+python3 -I pipeline/scripts/ind_population.py # évolution et âge de la population (Insee)
 python3 -I pipeline/scripts/ind_proximites.py --telecharger # centrale nucléaire, centre de données (OSM)
 python3 -I pipeline/scripts/ind_sport.py      # clubs de handball (ministère des Sports / INJEP)
 python3 -I pipeline/scripts/photos_wikidata.py # une photo par commune (Wikidata, Wikimedia Commons)
@@ -131,6 +133,8 @@ Licence Ouverte Etalab 2.0 :
 - Arrêtés de catastrophe naturelle par commune et base GASPAR de Géorisques (DDRM, PPRN, AZI) — risques ;
 - API Découpage administratif (geo.api.gouv.fr) et altimétrie IGN — communes ajoutées autour de Rennes, de Tain-Tournon et de Pornichet, codes postaux ;
 - BRGM / Géorisques, carte d'exposition au retrait-gonflement des argiles 2026 (arrêté du 9 janvier 2026) — part de la commune en exposition moyenne ou forte ;
+- Géorisques (API et installations classées) — radon (IRSN / ASNR), zone sismique, sites Seveso, sites et sols pollués (BASOL, SIS, CASIAS), mouvements de terrain (BDMvt) ;
+- Insee, recensement (évolution et structure de la population, période de construction des logements) ;
 - Drees, Accessibilité potentielle localisée aux médecins généralistes (2024) — santé ;
 - DGFiP, fichier REI 2025 — taux de taxe foncière ;
 - Ministère de l'Intérieur (SSMSI), délinquance enregistrée par commune 2016-2025 — cambriolages, violences ;

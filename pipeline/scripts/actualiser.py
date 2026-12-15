@@ -70,6 +70,8 @@ SOURCES = {
     "georisques/gaspar.zip": "https://files.georisques.fr/GASPAR/gaspar.zip",
     # carte d'exposition au retrait-gonflement des argiles 2026 (base « alearg_25 » de Géorisques), par département
     **{f"argiles/AleaRG_{d}.zip": georisques("alearg_25", d) for d in DEPS_DVF},
+    "georisques/icpe.csv": "https://mapsref.brgm.fr/wxs/georisques/georisques_dl?&service=wfs&version=2.0.0&request=getfeature&typename=InstallationsClassees&outputformat=CSVTEXT",
+    "population/DS_RP_POPULATION_PRINC.zip": melodi("DS_RP_POPULATION_PRINC"),
     "ssmsi/delinquance_com.csv.gz": dgouv("bases-statistiques-communale-departementale-et-regionale-de-la-delinquance-"
                                           "enregistree-par-la-police-et-la-gendarmerie-nationales", r"^COM - ", "csv.gz"),
     "arcep/*-commune.zip": dgouv("le-marche-du-haut-et-tres-haut-debit-fixe-deploiements", r"^\d{4}T\d-Commune$"),
@@ -114,6 +116,8 @@ ETAPES = [
     ("handball", ["scripts/ind_sport.py"], ["sport/clubs-data-*.csv", "sport/communes_centres.json"], ["sport.json"]),
     ("revenus", ["scripts/ind_revenus.py"], ["revenus/filosofi_cc.zip", "revenus/ircom.zip"], ["revenus.json"]),
     ("argiles", ["scripts/ind_argiles.py"], [f"argiles/AleaRG_{d}.zip" for d in DEPS_DVF], ["argiles.json"]),
+    ("géorisques", ["scripts/ind_georisques.py"], ["georisques/icpe.csv"], ["georisques.json"]),   # + API Géorisques
+    ("population", ["scripts/ind_population.py"], ["population/DS_RP_POPULATION_PRINC.zip"], ["population.json"]),
     ("marché", ["scripts/ind_marche.py"], ["marche/zonage_abc.csv", "marche/rp_logement.zip"], ["marche.json"]),
     ("proximités", ["scripts/ind_proximites.py", "--telecharger"], [], ["proximites.json"]),
     ("photos", ["scripts/photos_wikidata.py"], [], ["photos.json"]),

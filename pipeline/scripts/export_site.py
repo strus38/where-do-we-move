@@ -135,6 +135,8 @@ def main():
     sport, _ = charger("sport.json")
     marche, _ = charger("marche.json")
     argiles, _ = charger("argiles.json")
+    georisques, _ = charger("georisques.json")
+    population, _ = charger("population.json")
     cps, _ = charger("base/codes_postaux.json", None)
 
     lignes = []
@@ -189,6 +191,9 @@ def main():
             "catnat_inond_rec": t.get("catnat_inond_recent"), "catnat_terrain": t.get("catnat_terrain"),
             "catnat_tempete": t.get("catnat_tempete"), "catnat_sech": t.get("catnat_secheresse"),
             **{k: (argiles.get(code) or {}).get(k) for k in ("argiles_pct", "argiles_fort_pct")},
+            **{k: (georisques.get(code) or {}).get(k) for k in ("radon", "sismique", "seveso_km", "seveso_haut_km", "seveso_nom",
+                                                                "seveso_haut", "sites_pollues", "casias", "mvt")},
+            **{k: (population.get(code) or {}).get(k) for k in ("evol_pop", "jeunes_pct", "seniors_pct")},
             # Vie locale (DGFiP REI 2025, SSMSI 2023-2025, Éducation nationale IPS)
             "tf_taux": (vie.get(code) or {}).get("tf_taux"), "tf_moyen": (vie.get(code) or {}).get("tf_moyen"), "cambriolages": (vie.get(code) or {}).get("cambriolages"),
             "violences": (vie.get(code) or {}).get("violences"), "ips": (vie.get(code) or {}).get("ips"),
@@ -203,7 +208,7 @@ def main():
             "hb_clubs": (sport.get(code) or {}).get("hb_clubs"), "hb_km": (sport.get(code) or {}).get("hb_km"),
             "hb_commune": (sport.get(code) or {}).get("hb_commune"),
             # Marché du logement (zonage ABC, Insee recensement) ; rotation = ventes DVF de maisons par an / maisons
-            **{k: (marche.get(code) or {}).get(k) for k in ("abc", "vacance_pct", "rs_pct")},
+            **{k: (marche.get(code) or {}).get(k) for k in ("abc", "vacance_pct", "rs_pct", "maisons_av1971_pct", "maisons_ap2006_pct")},
             "rotation": rotation(p.get("n_ventes"), (marche.get(code) or {}).get("maisons")),
         }
         # Risques recensés (Géorisques GASPAR) : 1 = oui, 0 = non
@@ -226,7 +231,7 @@ def main():
         "sources": ("DVF (DGFiP/Etalab), Météo-France, IGN RGE ALTI, geo.api.gouv.fr, SNCF (GTFS), DGAC, OurAirports, "
                     "OpenStreetMap / OpenSkiMap / OSRM, DGALN (loi Montagne), Insee BPE 2025, Arcep, "
                     "CatNat (GASPAR), Drees (APL), DGFiP (REI, IRCOM), SSMSI, Éducation nationale (IPS), Insee (Filosofi, "
-                    "recensement), ministère du Logement (zonage ABC), BRGM / Géorisques (argiles 2026)"),
+                    "recensement), ministère du Logement (zonage ABC), BRGM / Géorisques (argiles 2026, radon, séismes, Seveso, sols pollués, mouvements de terrain)"),
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
