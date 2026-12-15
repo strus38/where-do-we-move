@@ -163,3 +163,13 @@ test("assistant : taille de la commune", () => {
   assert.ok(ok("bourg", quiberon) && !ok("bourg", rennes) && !ok("bourg", sein));
   assert.equal(assistantCriteria({taille: "constructor"}).filter(c => c.metric === "pop").length, 0);
 });
+
+test("argiles : carte d'exposition 2026 (BRGM), part de la commune", () => {
+  assert.ok(DATA.every(d => typeof d.argiles_pct === "number" && d.argiles_pct >= 0 && d.argiles_pct <= 100));
+  assert.ok(DATA.every(d => d.argiles_fort_pct <= d.argiles_pct));
+  assert.ok(byCode["26347"].argiles_pct > 80);   // Tain-l'Hermitage : vallée du Rhône argileuse
+  assert.ok(byCode["35238"].argiles_pct < 5);    // Rennes : socle armoricain
+  assert.ok(byCode["85194"].argiles_fort_pct > 5);
+  const regle = assistantCriteria({priorites: ["argiles"]}).find(c => c.metric === "argiles_pct");
+  assert.ok(regle && !regle.required);
+});

@@ -49,6 +49,17 @@ def melodi(jeu):
     return url
 
 
+def georisques(base, dep):
+    """Fichier d'une base Géorisques pour un département (service de téléchargement du site Géorisques)."""
+    def url():
+        u = f"https://www.georisques.gouv.fr/webappReport/ws/telechargements/formats/zip/{base}?echelle=departementale&codeDepartement={dep}"
+        d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60))
+        if not d:
+            raise LookupError(f"aucun fichier {base} pour le département {dep}")
+        return d[0]["lienFichier"], d[0]["lienFichier"].rsplit("/", 1)[-1]
+    return url
+
+
 def overpass(requete):
     return ("overpass", requete)
 
@@ -57,6 +68,8 @@ def overpass(requete):
 SOURCES = {
     "georisques/catnat.csv": dgouv("arretes-de-catastrophe-naturelle-par-commune", r"^catnat\.csv$"),
     "georisques/gaspar.zip": "https://files.georisques.fr/GASPAR/gaspar.zip",
+    # carte d'exposition au retrait-gonflement des argiles 2026 (base « alearg_25 » de Géorisques), par département
+    **{f"argiles/AleaRG_{d}.zip": georisques("alearg_25", d) for d in DEPS_DVF},
     "ssmsi/delinquance_com.csv.gz": dgouv("bases-statistiques-communale-departementale-et-regionale-de-la-delinquance-"
                                           "enregistree-par-la-police-et-la-gendarmerie-nationales", r"^COM - ", "csv.gz"),
     "arcep/*-commune.zip": dgouv("le-marche-du-haut-et-tres-haut-debit-fixe-deploiements", r"^\d{4}T\d-Commune$"),
@@ -100,6 +113,7 @@ ETAPES = [
     ("prix DVF", ["../scripts/dvf_prix.py", "dvf_raw", "base", "prix.json"], ["étape ventes DVF"] + [f"geo/com_{d}.geojson" for d in DEPS_DVF], ["prix.json", "ventes.json"]),
     ("handball", ["scripts/ind_sport.py"], ["sport/clubs-data-*.csv", "sport/communes_centres.json"], ["sport.json"]),
     ("revenus", ["scripts/ind_revenus.py"], ["revenus/filosofi_cc.zip", "revenus/ircom.zip"], ["revenus.json"]),
+    ("argiles", ["scripts/ind_argiles.py"], [f"argiles/AleaRG_{d}.zip" for d in DEPS_DVF], ["argiles.json"]),
     ("marché", ["scripts/ind_marche.py"], ["marche/zonage_abc.csv", "marche/rp_logement.zip"], ["marche.json"]),
     ("proximités", ["scripts/ind_proximites.py", "--telecharger"], [], ["proximites.json"]),
     ("photos", ["scripts/photos_wikidata.py"], [], ["photos.json"]),

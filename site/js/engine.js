@@ -14,6 +14,7 @@ export function kmVol(lat1, lon1, lat2, lon2) {
 }
 const BPE = "Distance à vol d'oiseau de la mairie au plus proche, dans ou hors de la commune (Insee, BPE 2025). Par la route, compter 1,2 à 1,5 fois plus.";
 const CATNAT = "Nombre d'arrêtés de catastrophe naturelle publiés pour la commune (base GASPAR). Mesure les sinistres reconnus, pas l'exposition de chaque parcelle : consulter Géorisques.";
+const ARGILES = "Les sols argileux gonflent quand ils sont humides et se rétractent en séchant : les maisons aux fondations peu profondes se fissurent, surtout après les sécheresses, de plus en plus fréquentes. Carte d'exposition 2026 du BRGM (Géorisques, arrêté du 9 janvier 2026) : en exposition moyenne ou forte, une étude de sol est obligatoire pour vendre un terrain à bâtir ou faire construire une maison. Calculé par ce site sur une grille de 50 m. Une maison peut être bien fondée dans une commune exposée : consulter l'adresse sur Géorisques.";
 const GASPAR = "Source : Géorisques, base GASPAR (novembre 2026).";
 const DDRM = "Risque listé pour la commune dans le dossier départemental des risques majeurs (DDRM, base GASPAR de Géorisques) : la commune est concernée, pas forcément chaque terrain. Chaque préfecture remplit ce dossier à sa façon.";
 const SKI = "Domaines skiables en activité OpenSkiMap / OpenStreetMap, route OSRM jusqu'au pied des remontées, sans neige ni fermeture de col. Isère et montagne autour de Tain-Tournon.";
@@ -79,6 +80,13 @@ export const METRICS = [
    fmt: v => `${num(v)} arrêtés`, desc: CATNAT},
   {id: "catnat_terrain", group: "Risques", label: "Arrêtés CatNat mouvement de terrain depuis 1982", unit: "arrêtés", op: "le",
    fmt: v => `${num(v)} arrêtés`, desc: CATNAT},
+  {id: "argiles_pct", group: "Risques", label: "Sols argileux qui gonflent et se rétractent", unit: "%", op: "le",
+   fmt: v => `${num(v, 0)} % de la commune`, ctx: d => d.argiles_fort_pct ? `dont ${num(d.argiles_fort_pct, 0)} % en exposition forte` : "médiane du site ≈ 7 %",
+   desc: `${ARGILES} Part de la surface de la commune en exposition moyenne ou forte.`},
+  {id: "argiles_fort_pct", group: "Risques", label: "Sols argileux en exposition forte", unit: "%", op: "le",
+   fmt: v => `${num(v, 0)} % de la commune`, desc: `${ARGILES} Part de la surface de la commune en exposition forte.`},
+  {id: "catnat_sech", group: "Risques", label: "Arrêtés CatNat sécheresse depuis 1982", unit: "arrêtés", op: "le",
+   fmt: v => `${num(v)} arrêtés`, desc: `${CATNAT} Sécheresse = dommages aux bâtiments dus au retrait-gonflement des argiles : ce sont les fissures déjà reconnues.`},
   {id: "ppri", group: "Risques", label: "Plan de prévention des inondations (PPRI)", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
    desc: `Un PPR inondation est en vigueur ou prescrit sur la commune : une partie du territoire est reconnue inondable. ${GASPAR}`},
   {id: "azi", group: "Risques", label: "Zone inondable cartographiée (atlas AZI)", unit: "", op: "le", fmt: v => (v ? "oui" : "non"), bool: true,
@@ -256,6 +264,8 @@ export const PRIORITES = {
     {label: "Boulangerie", metric: "s_boulangerie", op: "le", ok: 2, limit: 5}]},
   fibre: {label: "📶 Fibre (télétravail)", regles: [
     {label: "Fibre", metric: "fibre", op: "ge", ok: 80, limit: 50}]},
+  argiles: {label: "🏚️ Sols stables (peu d'argiles)", regles: [
+    {label: "Sols argileux", metric: "argiles_pct", op: "le", ok: 25, limit: 50}]},
   risques: {label: "🌊 Peu de risques naturels", regles: [
     {label: "Inondations reconnues", metric: "catnat_inond", op: "le", ok: 2, limit: 5},
     {label: "Risques naturels recensés", metric: "rq_nb", op: "le", ok: 3, limit: 5}]},
