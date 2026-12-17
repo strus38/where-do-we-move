@@ -11,7 +11,7 @@
    45.9,
    6.55
   ],
-  "genere": "2026-12-14"
+  "genere": "2026-12-17"
  },
  "stations": [
   {
@@ -367,41 +367,6 @@
    "doublons": []
   },
   {
-   "id": "8e5dbdde0808be45e5e47253e905635c9f867c3b",
-   "nom": "Dévoluy",
-   "lat": 44.669591,
-   "lon": 5.907521,
-   "remontees": 23,
-   "teleskis": 17,
-   "km_pistes": 70.0,
-   "alt_min": 1458.0,
-   "alt_max": 2494.0,
-   "communes": "La Cluse",
-   "sources": [
-    "https://www.openstreetmap.org/relation/8012984",
-    "https://www.skimap.org/SkiAreas/view/678"
-   ],
-   "openskimap": "https://openskimap.org/?obj=8e5dbdde0808be45e5e47253e905635c9f867c3b",
-   "acces": [
-    [
-     44.68654,
-     5.89182,
-     1459
-    ],
-    [
-     44.67422,
-     5.92976,
-     1475
-    ],
-    [
-     44.66008,
-     5.90731,
-     1849
-    ]
-   ],
-   "doublons": []
-  },
-  {
    "id": "c349bb235a74def4c527ddf3fdb200ce99c18fe2",
    "nom": "Les 7 Laux",
    "lat": 45.259009,
@@ -432,6 +397,41 @@
      45.24364,
      6.0172,
      1864
+    ]
+   ],
+   "doublons": []
+  },
+  {
+   "id": "8e5dbdde0808be45e5e47253e905635c9f867c3b",
+   "nom": "Dévoluy",
+   "lat": 44.669599,
+   "lon": 5.907532,
+   "remontees": 21,
+   "teleskis": 15,
+   "km_pistes": 70.0,
+   "alt_min": 1458.0,
+   "alt_max": 2494.0,
+   "communes": "La Cluse",
+   "sources": [
+    "https://www.openstreetmap.org/relation/8012984",
+    "https://www.skimap.org/SkiAreas/view/678"
+   ],
+   "openskimap": "https://openskimap.org/?obj=8e5dbdde0808be45e5e47253e905635c9f867c3b",
+   "acces": [
+    [
+     44.68654,
+     5.89182,
+     1459
+    ],
+    [
+     44.67422,
+     5.92976,
+     1475
+    ],
+    [
+     44.66552,
+     5.90661,
+     1490
     ]
    ],
    "doublons": []

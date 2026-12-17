@@ -1,6 +1,6 @@
 {
  "meta": {
-  "date": "2026-12-14",
+  "date": "2026-12-17",
   "source_temps": "OSRM demo router.project-osrm.org (voiture, sans neige ni trafic), mairie -> gare aval",
   "repli": "orthodromie x1.5 a 45 km/h, source='estime'",
   "stations": {
@@ -15,7 +15,7 @@
     45.9,
     6.55
    ],
-   "genere": "2026-12-14"
+   "genere": "2026-12-17"
   },
   "montagne": {
    "source": "DGALN, Communes de la loi Montagne au COG 2022 (data.gouv.fr), Licence Ouverte 2.0",
@@ -15186,7 +15186,7 @@
     "minutes": 29.0,
     "km": 21.4,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -15195,7 +15195,7 @@
     "minutes": 29.0,
     "km": 21.4,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -15204,7 +15204,7 @@
     "minutes": 29.0,
     "km": 21.4,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -15213,7 +15213,7 @@
     "minutes": 29.0,
     "km": 21.4,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -15781,8 +15781,8 @@
    },
    "station_haut": {
     "nom": "L'Alpe du Grand Serre",
-    "minutes": 49.2,
-    "km": 47.0,
+    "minutes": 49.3,
+    "km": 49.9,
     "source": "osrm",
     "remontees": 14,
     "km_pistes": 37.0,
@@ -16039,7 +16039,7 @@
     "minutes": 34.6,
     "km": 25.1,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -16048,7 +16048,7 @@
     "minutes": 34.6,
     "km": 25.1,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -16057,7 +16057,7 @@
     "minutes": 34.6,
     "km": 25.1,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -16066,7 +16066,7 @@
     "minutes": 34.6,
     "km": 25.1,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -20863,7 +20863,7 @@
     "minutes": 29.2,
     "km": 25.8,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -20872,7 +20872,7 @@
     "minutes": 29.2,
     "km": 25.8,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -20881,7 +20881,7 @@
     "minutes": 29.2,
     "km": 25.8,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -20890,7 +20890,7 @@
     "minutes": 29.2,
     "km": 25.8,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -21093,7 +21093,7 @@
     "minutes": 34.1,
     "km": 30.1,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -21102,7 +21102,7 @@
     "minutes": 34.1,
     "km": 30.1,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -21111,7 +21111,7 @@
     "minutes": 34.1,
     "km": 30.1,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -21120,7 +21120,7 @@
     "minutes": 34.1,
     "km": 30.1,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -26583,7 +26583,7 @@
     "minutes": 23.2,
     "km": 17.5,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -26592,7 +26592,7 @@
     "minutes": 23.2,
     "km": 17.5,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -26601,7 +26601,7 @@
     "minutes": 23.2,
     "km": 17.5,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -26610,7 +26610,7 @@
     "minutes": 23.2,
     "km": 17.5,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -29486,7 +29486,7 @@
     "minutes": 22.2,
     "km": 19.4,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -29495,7 +29495,7 @@
     "minutes": 22.2,
     "km": 19.4,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -29504,7 +29504,7 @@
     "minutes": 22.2,
     "km": 19.4,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -29513,7 +29513,7 @@
     "minutes": 22.2,
     "km": 19.4,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -36840,8 +36840,8 @@
    },
    "station_10": {
     "nom": "L'Alpe du Grand Serre",
-    "minutes": 42.8,
-    "km": 34.6,
+    "minutes": 43.0,
+    "km": 37.5,
     "source": "osrm",
     "remontees": 14,
     "km_pistes": 37.0,
@@ -36849,8 +36849,8 @@
    },
    "station_haut": {
     "nom": "L'Alpe du Grand Serre",
-    "minutes": 42.8,
-    "km": 34.6,
+    "minutes": 43.0,
+    "km": 37.5,
     "source": "osrm",
     "remontees": 14,
     "km_pistes": 37.0,
@@ -36875,7 +36875,7 @@
     ],
     [
      "L'Alpe du Grand Serre",
-     42.8
+     43.0
     ],
     [
      "Col de Porte",
@@ -38430,7 +38430,7 @@
     "minutes": 33.4,
     "km": 29.9,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -38439,7 +38439,7 @@
     "minutes": 33.4,
     "km": 29.9,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -38448,7 +38448,7 @@
     "minutes": 33.4,
     "km": 29.9,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -38457,7 +38457,7 @@
     "minutes": 33.4,
     "km": 29.9,
     "source": "osrm",
-    "remontees": 23,
+    "remontees": 21,
     "km_pistes": 70.0,
     "alt_max": 2494.0
    },
@@ -39655,8 +39655,8 @@
    },
    "station_haut": {
     "nom": "L'Alpe du Grand Serre",
-    "minutes": 50.6,
-    "km": 48.4,
+    "minutes": 50.8,
+    "km": 51.2,
     "source": "osrm",
     "remontees": 14,
     "km_pistes": 37.0,
@@ -40623,8 +40623,8 @@
    },
    "station_haut": {
     "nom": "L'Alpe du Grand Serre",
-    "minutes": 56.5,
-    "km": 52.1,
+    "minutes": 56.7,
+    "km": 55.0,
     "source": "osrm",
     "remontees": 14,
     "km_pistes": 37.0,
