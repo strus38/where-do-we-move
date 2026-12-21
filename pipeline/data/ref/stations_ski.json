@@ -11,7 +11,7 @@
    45.9,
    6.55
   ],
-  "genere": "2026-12-17"
+  "genere": "2026-12-21"
  },
  "stations": [
   {
@@ -265,8 +265,8 @@
   {
    "id": "075db540453d13b0e660135085f40523940b95ba",
    "nom": "Les Ménuires",
-   "lat": 45.332187,
-   "lon": 6.539116,
+   "lat": 45.332195,
+   "lon": 6.539097,
    "remontees": 33,
    "teleskis": 14,
    "km_pistes": 120.0,
@@ -404,11 +404,11 @@
   {
    "id": "8e5dbdde0808be45e5e47253e905635c9f867c3b",
    "nom": "Dévoluy",
-   "lat": 44.669599,
-   "lon": 5.907532,
+   "lat": 44.669574,
+   "lon": 5.9075,
    "remontees": 21,
    "teleskis": 15,
-   "km_pistes": 70.0,
+   "km_pistes": 71.0,
    "alt_min": 1458.0,
    "alt_max": 2494.0,
    "communes": "La Cluse",
@@ -1299,7 +1299,7 @@
    "lon": 3.747108,
    "remontees": 5,
    "teleskis": 5,
-   "km_pistes": 8.0,
+   "km_pistes": 7.0,
    "alt_min": 1361.0,
    "alt_max": 1570.0,
    "communes": "Chasseradès;Cubières",
