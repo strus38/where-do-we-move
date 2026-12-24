@@ -1,6 +1,6 @@
 {
  "meta": {
-  "date": "2026-12-21",
+  "date": "2026-12-24",
   "source_temps": "OSRM demo router.project-osrm.org (voiture, sans neige ni trafic), mairie -> gare aval",
   "repli": "orthodromie x1.5 a 45 km/h, source='estime'",
   "stations": {
@@ -15,7 +15,7 @@
     45.9,
     6.55
    ],
-   "genere": "2026-12-21"
+   "genere": "2026-12-24"
   },
   "montagne": {
    "source": "DGALN, Communes de la loi Montagne au COG 2022 (data.gouv.fr), Licence Ouverte 2.0",
@@ -3276,7 +3276,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 130.6,
+    "minutes": 130.5,
     "km": 148.3,
     "source": "osrm",
     "remontees": 25,
@@ -3285,7 +3285,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 130.6,
+    "minutes": 130.5,
     "km": 148.3,
     "source": "osrm",
     "remontees": 25,
@@ -5595,7 +5595,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 132.1,
+    "minutes": 132.0,
     "km": 150.3,
     "source": "osrm",
     "remontees": 25,
@@ -5604,7 +5604,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 132.1,
+    "minutes": 132.0,
     "km": 150.3,
     "source": "osrm",
     "remontees": 25,
@@ -7110,7 +7110,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 127.1,
+    "minutes": 127.0,
     "km": 145.0,
     "source": "osrm",
     "remontees": 25,
@@ -7119,7 +7119,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 127.1,
+    "minutes": 127.0,
     "km": 145.0,
     "source": "osrm",
     "remontees": 25,
@@ -16006,7 +16006,7 @@
    },
    "station_10": {
     "nom": "Saint-Pierre-de-Chartreuse",
-    "minutes": 50.6,
+    "minutes": 50.7,
     "km": 45.5,
     "source": "osrm",
     "remontees": 10,
@@ -23041,7 +23041,7 @@
    },
    "station_10": {
     "nom": "Saint-Pierre-de-Chartreuse",
-    "minutes": 68.5,
+    "minutes": 68.6,
     "km": 57.5,
     "source": "osrm",
     "remontees": 10,
@@ -24359,7 +24359,7 @@
    },
    "station_10": {
     "nom": "Saint-Pierre-de-Chartreuse",
-    "minutes": 57.5,
+    "minutes": 57.6,
     "km": 50.9,
     "source": "osrm",
     "remontees": 10,
@@ -29851,7 +29851,7 @@
    },
    "station_10": {
     "nom": "Saint-Pierre-de-Chartreuse",
-    "minutes": 63.3,
+    "minutes": 63.4,
     "km": 55.8,
     "source": "osrm",
     "remontees": 10,
@@ -31156,7 +31156,7 @@
    },
    "station_10": {
     "nom": "Saint-Pierre-de-Chartreuse",
-    "minutes": 51.6,
+    "minutes": 51.7,
     "km": 45.5,
     "source": "osrm",
     "remontees": 10,
@@ -36912,7 +36912,7 @@
    },
    "station_10": {
     "nom": "Saint-Pierre-de-Chartreuse",
-    "minutes": 62.2,
+    "minutes": 62.3,
     "km": 53.6,
     "source": "osrm",
     "remontees": 10,
@@ -39603,7 +39603,7 @@
    },
    "station_10": {
     "nom": "Saint-Pierre-de-Chartreuse",
-    "minutes": 58.1,
+    "minutes": 58.2,
     "km": 52.4,
     "source": "osrm",
     "remontees": 10,
@@ -43591,7 +43591,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 140.1,
+    "minutes": 140.0,
     "km": 150.1,
     "source": "osrm",
     "remontees": 25,
@@ -43600,7 +43600,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 140.1,
+    "minutes": 140.0,
     "km": 150.1,
     "source": "osrm",
     "remontees": 25,
@@ -43720,7 +43720,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 128.9,
+    "minutes": 128.8,
     "km": 147.6,
     "source": "osrm",
     "remontees": 25,
@@ -43729,7 +43729,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 128.9,
+    "minutes": 128.8,
     "km": 147.6,
     "source": "osrm",
     "remontees": 25,
@@ -43978,7 +43978,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 132.3,
+    "minutes": 132.2,
     "km": 144.0,
     "source": "osrm",
     "remontees": 25,
@@ -43987,7 +43987,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 132.3,
+    "minutes": 132.2,
     "km": 144.0,
     "source": "osrm",
     "remontees": 25,
@@ -44021,7 +44021,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 148.9,
+    "minutes": 148.8,
     "km": 166.4,
     "source": "osrm",
     "remontees": 25,
@@ -44030,7 +44030,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 148.9,
+    "minutes": 148.8,
     "km": 166.4,
     "source": "osrm",
     "remontees": 25,
@@ -44193,7 +44193,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 145.0,
+    "minutes": 144.9,
     "km": 163.7,
     "source": "osrm",
     "remontees": 25,
@@ -44202,7 +44202,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 145.0,
+    "minutes": 144.9,
     "km": 163.7,
     "source": "osrm",
     "remontees": 25,
@@ -44331,7 +44331,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 144.0,
+    "minutes": 143.9,
     "km": 161.8,
     "source": "osrm",
     "remontees": 25,
@@ -44666,7 +44666,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 140.1,
+    "minutes": 140.0,
     "km": 158.6,
     "source": "osrm",
     "remontees": 25,
@@ -44675,7 +44675,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 140.1,
+    "minutes": 140.0,
     "km": 158.6,
     "source": "osrm",
     "remontees": 25,
@@ -44752,7 +44752,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 129.8,
+    "minutes": 129.7,
     "km": 148.8,
     "source": "osrm",
     "remontees": 25,
@@ -44761,7 +44761,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 129.8,
+    "minutes": 129.7,
     "km": 148.8,
     "source": "osrm",
     "remontees": 25,
@@ -44795,7 +44795,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 143.1,
+    "minutes": 143.0,
     "km": 152.9,
     "source": "osrm",
     "remontees": 25,
@@ -44804,7 +44804,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 143.1,
+    "minutes": 143.0,
     "km": 152.9,
     "source": "osrm",
     "remontees": 25,
@@ -44881,7 +44881,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 130.4,
+    "minutes": 130.3,
     "km": 149.4,
     "source": "osrm",
     "remontees": 25,
@@ -44890,7 +44890,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 130.4,
+    "minutes": 130.3,
     "km": 149.4,
     "source": "osrm",
     "remontees": 25,
@@ -45053,7 +45053,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 129.4,
+    "minutes": 129.3,
     "km": 148.1,
     "source": "osrm",
     "remontees": 25,
@@ -45062,7 +45062,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 129.4,
+    "minutes": 129.3,
     "km": 148.1,
     "source": "osrm",
     "remontees": 25,
@@ -45192,7 +45192,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 149.5,
+    "minutes": 149.4,
     "km": 166.4,
     "source": "osrm",
     "remontees": 25,
@@ -45201,7 +45201,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 149.5,
+    "minutes": 149.4,
     "km": 166.4,
     "source": "osrm",
     "remontees": 25,
@@ -45374,7 +45374,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 152.4,
+    "minutes": 152.3,
     "km": 170.0,
     "source": "osrm",
     "remontees": 25,
@@ -45383,7 +45383,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 152.4,
+    "minutes": 152.3,
     "km": 170.0,
     "source": "osrm",
     "remontees": 25,
@@ -45470,7 +45470,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 154.6,
+    "minutes": 154.5,
     "km": 171.5,
     "source": "osrm",
     "remontees": 25,
@@ -45479,7 +45479,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 154.6,
+    "minutes": 154.5,
     "km": 171.5,
     "source": "osrm",
     "remontees": 25,
@@ -45513,7 +45513,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 140.4,
+    "minutes": 140.3,
     "km": 158.8,
     "source": "osrm",
     "remontees": 25,
@@ -45522,7 +45522,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 140.4,
+    "minutes": 140.3,
     "km": 158.8,
     "source": "osrm",
     "remontees": 25,
@@ -45690,7 +45690,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 155.5,
+    "minutes": 155.4,
     "km": 171.7,
     "source": "osrm",
     "remontees": 25,
@@ -45699,7 +45699,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 155.5,
+    "minutes": 155.4,
     "km": 171.7,
     "source": "osrm",
     "remontees": 25,
@@ -45733,7 +45733,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 149.0,
+    "minutes": 148.9,
     "km": 166.6,
     "source": "osrm",
     "remontees": 25,
@@ -45742,7 +45742,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 149.0,
+    "minutes": 148.9,
     "km": 166.6,
     "source": "osrm",
     "remontees": 25,
@@ -45785,7 +45785,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 154.5,
+    "minutes": 154.4,
     "km": 172.3,
     "source": "osrm",
     "remontees": 25,
