@@ -11,44 +11,9 @@
    45.9,
    6.55
   ],
-  "genere": "2026-12-24"
+  "genere": "2026-12-28"
  },
  "stations": [
-  {
-   "id": "0345d73f7a4bf0f49815ccb16306a3ec6371544b",
-   "nom": "Espace Diamant",
-   "lat": 45.77646,
-   "lon": 6.539887,
-   "remontees": 85,
-   "teleskis": 54,
-   "km_pistes": 199.0,
-   "alt_min": 1007.0,
-   "alt_max": 2048.0,
-   "communes": "Cohennoz;Crest-Voland;Flumet;Hauteluce;Megève;Notre-Dame-de-Bellecombe;Praz-sur-Arly;Villard-sur-Doron",
-   "sources": [
-    "https://www.openstreetmap.org/relation/5993384",
-    "https://www.skimap.org/SkiAreas/view/771"
-   ],
-   "openskimap": "https://openskimap.org/?obj=0345d73f7a4bf0f49815ccb16306a3ec6371544b",
-   "acces": [
-    [
-     45.82359,
-     6.54329,
-     1029
-    ],
-    [
-     45.80919,
-     6.51915,
-     1135
-    ],
-    [
-     45.79256,
-     6.50329,
-     1217
-    ]
-   ],
-   "doublons": []
-  },
   {
    "id": "1164f5d49e7b6c2d5f7ae7db3943116e7e15438e",
    "nom": "Alpe d'Huez Grand Domaine",
@@ -83,6 +48,44 @@
     ]
    ],
    "doublons": []
+  },
+  {
+   "id": "0345d73f7a4bf0f49815ccb16306a3ec6371544b",
+   "nom": "Espace Diamant",
+   "lat": 45.77646,
+   "lon": 6.539887,
+   "remontees": 79,
+   "teleskis": 49,
+   "km_pistes": 190.0,
+   "alt_min": 1007.0,
+   "alt_max": 2048.0,
+   "communes": "Cohennoz;Crest-Voland;Flumet;Hauteluce;Notre-Dame-de-Bellecombe;Praz-sur-Arly;Villard-sur-Doron",
+   "sources": [
+    "https://www.openstreetmap.org/relation/5993384",
+    "https://www.skimap.org/SkiAreas/view/771"
+   ],
+   "openskimap": "https://openskimap.org/?obj=0345d73f7a4bf0f49815ccb16306a3ec6371544b",
+   "acces": [
+    [
+     45.82359,
+     6.54329,
+     1029
+    ],
+    [
+     45.81313,
+     6.52074,
+     1136
+    ],
+    [
+     45.79256,
+     6.50329,
+     1217
+    ]
+   ],
+   "doublons": [
+    "Les Saisies",
+    "Crest-Voland Cohennoz"
+   ]
   },
   {
    "id": "775634f8f5f5b0724ecd27d82909b2008d58f7d5",
@@ -265,8 +268,8 @@
   {
    "id": "075db540453d13b0e660135085f40523940b95ba",
    "nom": "Les Ménuires",
-   "lat": 45.332195,
-   "lon": 6.539097,
+   "lat": 45.332189,
+   "lon": 6.539098,
    "remontees": 33,
    "teleskis": 14,
    "km_pistes": 120.0,

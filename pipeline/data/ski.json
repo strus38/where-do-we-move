@@ -1,6 +1,6 @@
 {
  "meta": {
-  "date": "2026-12-24",
+  "date": "2026-12-28",
   "source_temps": "OSRM demo router.project-osrm.org (voiture, sans neige ni trafic), mairie -> gare aval",
   "repli": "orthodromie x1.5 a 45 km/h, source='estime'",
   "stations": {
@@ -15,7 +15,7 @@
     45.9,
     6.55
    ],
-   "genere": "2026-12-24"
+   "genere": "2026-12-28"
   },
   "montagne": {
    "source": "DGALN, Communes de la loi Montagne au COG 2022 (data.gouv.fr), Licence Ouverte 2.0",
@@ -44,7 +44,7 @@
    "montagne": true,
    "station_tout": {
     "nom": "Les Estables",
-    "minutes": 45.6,
+    "minutes": 45.7,
     "km": 45.3,
     "source": "osrm",
     "remontees": 7,
@@ -53,7 +53,7 @@
    },
    "station_3": {
     "nom": "Les Estables",
-    "minutes": 45.6,
+    "minutes": 45.7,
     "km": 45.3,
     "source": "osrm",
     "remontees": 7,
@@ -2487,7 +2487,7 @@
    "montagne": false,
    "station_tout": {
     "nom": "Les Coulmes",
-    "minutes": 65.3,
+    "minutes": 65.4,
     "km": 76.8,
     "source": "osrm",
     "remontees": 3,
@@ -2496,7 +2496,7 @@
    },
    "station_3": {
     "nom": "Les Coulmes",
-    "minutes": 65.3,
+    "minutes": 65.4,
     "km": 76.8,
     "source": "osrm",
     "remontees": 3,
@@ -2505,7 +2505,7 @@
    },
    "station_10": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 77.8,
+    "minutes": 77.9,
     "km": 73.7,
     "source": "osrm",
     "remontees": 25,
@@ -2514,7 +2514,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 77.8,
+    "minutes": 77.9,
     "km": 73.7,
     "source": "osrm",
     "remontees": 25,
@@ -3473,7 +3473,7 @@
    "montagne": true,
    "station_tout": {
     "nom": "Les Estables",
-    "minutes": 60.4,
+    "minutes": 60.3,
     "km": 57.9,
     "source": "osrm",
     "remontees": 7,
@@ -3482,7 +3482,7 @@
    },
    "station_3": {
     "nom": "Les Estables",
-    "minutes": 60.4,
+    "minutes": 60.3,
     "km": 57.9,
     "source": "osrm",
     "remontees": 7,
@@ -4396,7 +4396,7 @@
    "montagne": false,
    "station_tout": {
     "nom": "Les Estables",
-    "minutes": 61.2,
+    "minutes": 61.1,
     "km": 61.8,
     "source": "osrm",
     "remontees": 7,
@@ -4405,7 +4405,7 @@
    },
    "station_3": {
     "nom": "Les Estables",
-    "minutes": 61.2,
+    "minutes": 61.1,
     "km": 61.8,
     "source": "osrm",
     "remontees": 7,
@@ -5931,7 +5931,7 @@
    "montagne": false,
    "station_tout": {
     "nom": "Les Estables",
-    "minutes": 67.9,
+    "minutes": 68.0,
     "km": 62.6,
     "source": "osrm",
     "remontees": 7,
@@ -5940,7 +5940,7 @@
    },
    "station_3": {
     "nom": "Les Estables",
-    "minutes": 67.9,
+    "minutes": 68.0,
     "km": 62.6,
     "source": "osrm",
     "remontees": 7,
@@ -7651,7 +7651,7 @@
    "montagne": false,
    "station_tout": {
     "nom": "Station du Col de Rousset",
-    "minutes": 71.8,
+    "minutes": 71.7,
     "km": 71.7,
     "source": "osrm",
     "remontees": 9,
@@ -7660,7 +7660,7 @@
    },
    "station_3": {
     "nom": "Station du Col de Rousset",
-    "minutes": 71.8,
+    "minutes": 71.7,
     "km": 71.7,
     "source": "osrm",
     "remontees": 9,
@@ -7952,7 +7952,7 @@
    "montagne": false,
    "station_tout": {
     "nom": "Station du Col de Rousset",
-    "minutes": 68.5,
+    "minutes": 68.4,
     "km": 64.5,
     "source": "osrm",
     "remontees": 9,
@@ -7961,7 +7961,7 @@
    },
    "station_3": {
     "nom": "Station du Col de Rousset",
-    "minutes": 68.5,
+    "minutes": 68.4,
     "km": 64.5,
     "source": "osrm",
     "remontees": 9,
@@ -8647,7 +8647,7 @@
     ],
     [
      "Station du Col de Rousset",
-     41.2
+     41.1
     ]
    ]
   },
@@ -8964,7 +8964,7 @@
    "montagne": true,
    "station_tout": {
     "nom": "Station du Col de Rousset",
-    "minutes": 20.2,
+    "minutes": 20.1,
     "km": 19.2,
     "source": "osrm",
     "remontees": 9,
@@ -8973,7 +8973,7 @@
    },
    "station_3": {
     "nom": "Station du Col de Rousset",
-    "minutes": 20.2,
+    "minutes": 20.1,
     "km": 19.2,
     "source": "osrm",
     "remontees": 9,
@@ -9001,7 +9001,7 @@
    "stations_45": [
     [
      "Station du Col de Rousset",
-     20.2
+     20.1
     ],
     [
      "Font d'Urle Chaud Clapier",
@@ -10046,7 +10046,7 @@
    "montagne": false,
    "station_tout": {
     "nom": "Station du Col de Rousset",
-    "minutes": 65.2,
+    "minutes": 65.1,
     "km": 64.1,
     "source": "osrm",
     "remontees": 9,
@@ -10055,7 +10055,7 @@
    },
    "station_3": {
     "nom": "Station du Col de Rousset",
-    "minutes": 65.2,
+    "minutes": 65.1,
     "km": 64.1,
     "source": "osrm",
     "remontees": 9,
@@ -10089,7 +10089,7 @@
    "montagne": true,
    "station_tout": {
     "nom": "Station du Col de Rousset",
-    "minutes": 57.6,
+    "minutes": 57.5,
     "km": 54.5,
     "source": "osrm",
     "remontees": 9,
@@ -10098,7 +10098,7 @@
    },
    "station_3": {
     "nom": "Station du Col de Rousset",
-    "minutes": 57.6,
+    "minutes": 57.5,
     "km": 54.5,
     "source": "osrm",
     "remontees": 9,
@@ -10309,7 +10309,7 @@
    "montagne": false,
    "station_tout": {
     "nom": "Station du Col de Rousset",
-    "minutes": 61.3,
+    "minutes": 61.2,
     "km": 55.0,
     "source": "osrm",
     "remontees": 9,
@@ -10318,7 +10318,7 @@
    },
    "station_3": {
     "nom": "Station du Col de Rousset",
-    "minutes": 61.3,
+    "minutes": 61.2,
     "km": 55.0,
     "source": "osrm",
     "remontees": 9,
@@ -11184,7 +11184,7 @@
    "montagne": false,
    "station_tout": {
     "nom": "Station du Col de Rousset",
-    "minutes": 52.4,
+    "minutes": 52.3,
     "km": 51.4,
     "source": "osrm",
     "remontees": 9,
@@ -11193,7 +11193,7 @@
    },
    "station_3": {
     "nom": "Station du Col de Rousset",
-    "minutes": 52.4,
+    "minutes": 52.3,
     "km": 51.4,
     "source": "osrm",
     "remontees": 9,
@@ -11313,7 +11313,7 @@
    "montagne": false,
    "station_tout": {
     "nom": "Station du Col de Rousset",
-    "minutes": 60.6,
+    "minutes": 60.5,
     "km": 55.8,
     "source": "osrm",
     "remontees": 9,
@@ -11322,7 +11322,7 @@
    },
    "station_3": {
     "nom": "Station du Col de Rousset",
-    "minutes": 60.6,
+    "minutes": 60.5,
     "km": 55.8,
     "source": "osrm",
     "remontees": 9,
@@ -12203,7 +12203,7 @@
    "montagne": false,
    "station_tout": {
     "nom": "Station du Col de Rousset",
-    "minutes": 28.8,
+    "minutes": 28.7,
     "km": 25.8,
     "source": "osrm",
     "remontees": 9,
@@ -12212,7 +12212,7 @@
    },
    "station_3": {
     "nom": "Station du Col de Rousset",
-    "minutes": 28.8,
+    "minutes": 28.7,
     "km": 25.8,
     "source": "osrm",
     "remontees": 9,
@@ -12240,7 +12240,7 @@
    "stations_45": [
     [
      "Station du Col de Rousset",
-     28.8
+     28.7
     ]
    ]
   },
@@ -12738,7 +12738,7 @@
    "montagne": true,
    "station_tout": {
     "nom": "Station du Col de Rousset",
-    "minutes": 15.7,
+    "minutes": 15.6,
     "km": 13.8,
     "source": "osrm",
     "remontees": 9,
@@ -12747,7 +12747,7 @@
    },
    "station_3": {
     "nom": "Station du Col de Rousset",
-    "minutes": 15.7,
+    "minutes": 15.6,
     "km": 13.8,
     "source": "osrm",
     "remontees": 9,
@@ -12775,7 +12775,7 @@
    "stations_45": [
     [
      "Station du Col de Rousset",
-     15.7
+     15.6
     ],
     [
      "Font d'Urle Chaud Clapier",
@@ -13026,7 +13026,7 @@
    "montagne": false,
    "station_tout": {
     "nom": "Station du Col de Rousset",
-    "minutes": 29.0,
+    "minutes": 28.9,
     "km": 27.8,
     "source": "osrm",
     "remontees": 9,
@@ -13035,7 +13035,7 @@
    },
    "station_3": {
     "nom": "Station du Col de Rousset",
-    "minutes": 29.0,
+    "minutes": 28.9,
     "km": 27.8,
     "source": "osrm",
     "remontees": 9,
@@ -13044,7 +13044,7 @@
    },
    "station_10": {
     "nom": "Font d'Urle Chaud Clapier",
-    "minutes": 55.3,
+    "minutes": 55.2,
     "km": 45.8,
     "source": "osrm",
     "remontees": 11,
@@ -13063,7 +13063,7 @@
    "stations_45": [
     [
      "Station du Col de Rousset",
-     29.0
+     28.9
     ]
    ]
   },
@@ -13170,7 +13170,7 @@
     ],
     [
      "Station du Col de Rousset",
-     37.5
+     37.4
     ],
     [
      "Font d'Urle Chaud Clapier",
@@ -13249,7 +13249,7 @@
    "montagne": false,
    "station_tout": {
     "nom": "Station du Col de Rousset",
-    "minutes": 40.5,
+    "minutes": 40.4,
     "km": 33.4,
     "source": "osrm",
     "remontees": 9,
@@ -13258,7 +13258,7 @@
    },
    "station_3": {
     "nom": "Station du Col de Rousset",
-    "minutes": 40.5,
+    "minutes": 40.4,
     "km": 33.4,
     "source": "osrm",
     "remontees": 9,
@@ -13286,7 +13286,7 @@
    "stations_45": [
     [
      "Station du Col de Rousset",
-     40.5
+     40.4
     ]
    ]
   },
@@ -13350,7 +13350,7 @@
     ],
     [
      "Station du Col de Rousset",
-     31.3
+     31.2
     ],
     [
      "Saint-Nizier-du-Moucherotte",
@@ -13473,7 +13473,7 @@
     ],
     [
      "Station du Col de Rousset",
-     41.0
+     40.9
     ]
    ]
   },
@@ -13891,7 +13891,7 @@
    "montagne": false,
    "station_tout": {
     "nom": "Station du Col de Rousset",
-    "minutes": 48.1,
+    "minutes": 48.0,
     "km": 46.5,
     "source": "osrm",
     "remontees": 9,
@@ -13900,7 +13900,7 @@
    },
    "station_3": {
     "nom": "Station du Col de Rousset",
-    "minutes": 48.1,
+    "minutes": 48.0,
     "km": 46.5,
     "source": "osrm",
     "remontees": 9,
@@ -13909,7 +13909,7 @@
    },
    "station_10": {
     "nom": "Font d'Urle Chaud Clapier",
-    "minutes": 74.4,
+    "minutes": 74.3,
     "km": 64.5,
     "source": "osrm",
     "remontees": 11,
@@ -14562,7 +14562,7 @@
    "montagne": true,
    "station_tout": {
     "nom": "Station du Col de Rousset",
-    "minutes": 9.3,
+    "minutes": 9.0,
     "km": 8.6,
     "source": "osrm",
     "remontees": 9,
@@ -14571,7 +14571,7 @@
    },
    "station_3": {
     "nom": "Station du Col de Rousset",
-    "minutes": 9.3,
+    "minutes": 9.0,
     "km": 8.6,
     "source": "osrm",
     "remontees": 9,
@@ -14580,7 +14580,7 @@
    },
    "station_10": {
     "nom": "Font d'Urle Chaud Clapier",
-    "minutes": 18.8,
+    "minutes": 18.6,
     "km": 9.8,
     "source": "osrm",
     "remontees": 11,
@@ -14589,7 +14589,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 47.4,
+    "minutes": 47.2,
     "km": 41.6,
     "source": "osrm",
     "remontees": 25,
@@ -14599,19 +14599,19 @@
    "stations_45": [
     [
      "Station du Col de Rousset",
-     9.3
+     9.0
     ],
     [
      "Font d'Urle Chaud Clapier",
-     18.8
+     18.6
     ],
     [
      "Les Coulmes",
-     41.7
+     41.6
     ],
     [
      "Colline des Bains",
-     43.0
+     42.9
     ]
    ]
   },
@@ -23050,7 +23050,7 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 70.9,
+    "minutes": 70.8,
     "km": 54.7,
     "source": "osrm",
     "remontees": 25,
@@ -31156,7 +31156,7 @@
    },
    "station_10": {
     "nom": "Saint-Pierre-de-Chartreuse",
-    "minutes": 51.7,
+    "minutes": 51.6,
     "km": 45.5,
     "source": "osrm",
     "remontees": 10,
@@ -31179,7 +31179,7 @@
     ],
     [
      "Sappey-en-Chartreuse",
-     45.0
+     44.9
     ]
    ]
   },
@@ -33402,7 +33402,7 @@
    "station_haut": {
     "nom": "Les 7 Laux",
     "minutes": 76.8,
-    "km": 91.3,
+    "km": 91.4,
     "source": "osrm",
     "remontees": 23,
     "km_pistes": 61.0,
@@ -40849,8 +40849,8 @@
    },
    "station_10": {
     "nom": "Saint-Pierre-de-Chartreuse",
-    "minutes": 54.1,
-    "km": 50.4,
+    "minutes": 54.6,
+    "km": 50.6,
     "source": "osrm",
     "remontees": 10,
     "km_pistes": 7.0,
@@ -40858,8 +40858,8 @@
    },
    "station_haut": {
     "nom": "Villard de Lans - Corrençon",
-    "minutes": 58.3,
-    "km": 55.0,
+    "minutes": 58.9,
+    "km": 55.2,
     "source": "osrm",
     "remontees": 25,
     "km_pistes": 62.0,
@@ -40872,11 +40872,7 @@
     ],
     [
      "Sappey-en-Chartreuse",
-     41.8
-    ],
-    [
-     "Saint-Nizier-du-Moucherotte",
-     44.5
+     42.4
     ]
    ]
   },
@@ -43352,7 +43348,7 @@
    },
    "station_haut": {
     "nom": "Les 7 Laux",
-    "minutes": 75.9,
+    "minutes": 75.8,
     "km": 79.0,
     "source": "osrm",
     "remontees": 23,
