@@ -11,7 +11,7 @@
    45.9,
    6.55
   ],
-  "genere": "2026-12-28"
+  "genere": "2026-12-31"
  },
  "stations": [
   {
@@ -90,11 +90,11 @@
   {
    "id": "775634f8f5f5b0724ecd27d82909b2008d58f7d5",
    "nom": "Les Sybelles",
-   "lat": 45.236543,
-   "lon": 6.237179,
+   "lat": 45.238254,
+   "lon": 6.233887,
    "remontees": 73,
    "teleskis": 44,
-   "km_pistes": 153.0,
+   "km_pistes": 149.0,
    "alt_min": 1083.0,
    "alt_max": 2587.0,
    "communes": "Fontcouverte-la-Toussuire;Saint-Colomban-Des-Villards;Saint-Jean-d'Arves;Saint-Pancrace;Saint-Sorlin-d'Arves;Villarembert",
@@ -268,8 +268,8 @@
   {
    "id": "075db540453d13b0e660135085f40523940b95ba",
    "nom": "Les Ménuires",
-   "lat": 45.332189,
-   "lon": 6.539098,
+   "lat": 45.332228,
+   "lon": 6.539145,
    "remontees": 33,
    "teleskis": 14,
    "km_pistes": 120.0,
